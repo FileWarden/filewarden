@@ -16,7 +16,7 @@ L’extension Imagick n’est pas nécessaire aux aperçus PDF. La présence d�
 
 ## Installer le paquet
 
-1. Télécharger le ZIP installable `filewarden-<version>.zip` dans les fichiers de la [dernière version stable](https://github.com/MikaPST/filewarden/releases/latest). Comparer son empreinte SHA-256 à celle fournie avec le ZIP.
+1. Télécharger le ZIP installable `filewarden-<version>.zip` dans les fichiers de la [dernière version stable](https://github.com/FileWarden/filewarden/releases/latest). Comparer son empreinte SHA-256 à celle fournie avec le ZIP.
 2. Dans **Extensions → Ajouter une extension → Téléverser une extension**, choisir le ZIP, puis installer et activer FileWarden.
 3. Sur la page **Extensions**, sélectionner **Configurer FileWarden** ou **Plus tard**. Ce choix ferme l’invitation du site. L’assistant reste disponible dans **FileWarden → Réglages → Stockage et sécurité**.
 

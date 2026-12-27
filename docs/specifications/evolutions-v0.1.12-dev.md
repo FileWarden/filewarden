@@ -2,7 +2,7 @@
 
 **Version cible :** `0.1.12-dev`  
 **Statut :** Spécifications validées — implémentation à vérifier  
-**Dépôt :** https://github.com/MikaPST/filewarden  
+**Dépôt :** https://github.com/FileWarden/filewarden<br />
 **Destinataire :** Codex / équipe de développement
 
 ## 1. Objectif et règles impératives

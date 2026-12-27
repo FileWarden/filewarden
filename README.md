@@ -4,18 +4,18 @@
 <p align="center"><strong>Your files. Your control.</strong><br />Bibliothèque documentaire privée et publication contrôlée pour WordPress.</p>
 
 <p align="center">
-  <a href="https://github.com/MikaPST/filewarden/actions/workflows/ci.yml"><img src="https://github.com/MikaPST/filewarden/actions/workflows/ci.yml/badge.svg?branch=main" alt="Contrôles qualité et sécurité GitHub Actions" /></a>
+  <a href="https://github.com/FileWarden/filewarden/actions/workflows/ci.yml"><img src="https://github.com/FileWarden/filewarden/actions/workflows/ci.yml/badge.svg?branch=main" alt="Contrôles qualité et sécurité GitHub Actions" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--2.0--or--later-1c2942" alt="Licence GPL-2.0-or-later" /></a>
   <img src="https://img.shields.io/badge/PHP-8.2%2B-777bb4" alt="PHP 8.2 minimum" />
   <img src="https://img.shields.io/badge/WordPress-6.8%2B-21759b" alt="WordPress 6.8 minimum" />
 </p>
 
-<p align="center"><strong>Français</strong> · <a href="https://github.com/MikaPST/filewarden/blob/main/README.en.md">English</a><br />
-<a href="https://github.com/MikaPST/filewarden/releases/latest">Télécharger la version stable</a> · <a href="https://filewarden.org/docs/index.html">Documentation</a> · <a href="docs/validation/v1.1.0.md">Rapport de tests</a> · <a href="https://github.com/MikaPST/filewarden/issues">Signaler un problème</a></p>
+<p align="center"><strong>Français</strong> · <a href="https://github.com/FileWarden/filewarden/blob/main/README.en.md">English</a><br />
+<a href="https://github.com/FileWarden/filewarden/releases/latest">Télécharger la version stable</a> · <a href="https://filewarden.org/docs/index.html">Documentation</a> · <a href="docs/validation/v1.1.0.md">Rapport de tests</a> · <a href="https://github.com/FileWarden/filewarden/issues">Signaler un problème</a></p>
 
 FileWarden est une extension WordPress libre qui permet de classer des documents privés, de publier un dossier sur une page, d’envoyer un fichier par lien temporaire ou d’en recevoir d’un partenaire. Les fichiers sont hébergés sur votre serveur. Vous choisissez qui peut les consulter.
 
-**[Télécharger le ZIP installable](https://github.com/MikaPST/filewarden/releases/latest)** · [Évolutions de la 1.1.0](docs/releases/v1.1.0.md) · [Guides du projet](https://filewarden.org/docs/index.html)
+**[Télécharger le ZIP installable](https://github.com/FileWarden/filewarden/releases/latest)** · [Évolutions de la 1.1.0](docs/releases/v1.1.0.md) · [Guides du projet](https://filewarden.org/docs/index.html)
 
 ## Quatre usages
 
@@ -28,9 +28,9 @@ FileWarden est une extension WordPress libre qui permet de classer des documents
 
 ## FileWarden en images
 
-![Diaporama — Bibliothèque, Dossier publié, Télécharger avec Send, Déposer avec Receive](https://raw.githubusercontent.com/MikaPST/filewarden/main/docs/images/tour/filewarden-fr.gif)
+![Diaporama — Bibliothèque, Dossier publié, Télécharger avec Send, Déposer avec Receive](https://raw.githubusercontent.com/FileWarden/filewarden/main/docs/images/tour/filewarden-fr.gif)
 
-Voir les captures en grand · [Bibliothèque](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/library-fr.png) · [Dossier publié](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/publication-fr.png) · [Télécharger avec Send](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/send-fr.png) · [Déposer avec Receive](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/receive-fr.png)
+Voir les captures en grand · [Bibliothèque](https://github.com/FileWarden/filewarden/blob/main/docs/images/tour/library-fr.png) · [Dossier publié](https://github.com/FileWarden/filewarden/blob/main/docs/images/tour/publication-fr.png) · [Télécharger avec Send](https://github.com/FileWarden/filewarden/blob/main/docs/images/tour/send-fr.png) · [Déposer avec Receive](https://github.com/FileWarden/filewarden/blob/main/docs/images/tour/receive-fr.png)
 
 ## Installer et configurer
 
@@ -52,6 +52,6 @@ Pour **mettre à jour** une installation, sauvegardez ensemble la base, le stock
 
 ## Contribuer et obtenir de l’aide
 
-Consultez les [instructions de contribution](CONTRIBUTING.md), le [guide des tests](docs/testing.md) et les [résultats de l’intégration continue](https://github.com/MikaPST/filewarden/actions/workflows/ci.yml). Pour un problème reproductible, [ouvrez une issue](https://github.com/MikaPST/filewarden/issues). Pour une vulnérabilité, utilisez le [signalement privé](https://github.com/MikaPST/filewarden/security/advisories/new). [Politique de sécurité](SECURITY.md)
+Consultez les [instructions de contribution](CONTRIBUTING.md), le [guide des tests](docs/testing.md) et les [résultats de l’intégration continue](https://github.com/FileWarden/filewarden/actions/workflows/ci.yml). Pour un problème reproductible, [ouvrez une issue](https://github.com/FileWarden/filewarden/issues). Pour une vulnérabilité, utilisez le [signalement privé](https://github.com/FileWarden/filewarden/security/advisories/new). [Politique de sécurité](SECURITY.md)
 
 FileWarden est gratuit, maintenu par **Michaël PASTOR** et distribué sous [GPL-2.0-or-later](LICENSE). [Site du projet](https://filewarden.org) · [Gouvernance](docs/GOVERNANCE.md) · [Crédits et licences tierces](docs/LICENSING.md) · [Soutenir le projet](https://github.com/sponsors/MikaPST)

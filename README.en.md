@@ -4,11 +4,11 @@
 <p align="center"><strong>Your files. Your control.</strong><br />Private document management and controlled folder publishing for WordPress.</p>
 
 <p align="center"><a href="README.md">Français</a> · <strong>English</strong><br />
-<a href="https://github.com/MikaPST/filewarden/releases/latest">Download the stable release</a> · <a href="https://filewarden.org/docs/index.en.html">Documentation</a> · <a href="docs/validation/v1.1.0.md">Validation report</a></p>
+<a href="https://github.com/FileWarden/filewarden/releases/latest">Download the stable release</a> · <a href="https://filewarden.org/docs/index.en.html">Documentation</a> · <a href="docs/validation/v1.1.0.md">Validation report</a></p>
 
 FileWarden is an open-source WordPress plugin for organizing private documents, publishing a folder on a page, sharing files through temporary links and collecting files from partners. The files stay on your server. You decide who can read them.
 
-**[Download the installable ZIP](https://github.com/MikaPST/filewarden/releases/latest)** · [What's new in 1.1.0](docs/releases/v1.1.0.md) · [Project guides](https://filewarden.org/docs/index.en.html)
+**[Download the installable ZIP](https://github.com/FileWarden/filewarden/releases/latest)** · [What's new in 1.1.0](docs/releases/v1.1.0.md) · [Project guides](https://filewarden.org/docs/index.en.html)
 
 ## What you can do
 
@@ -21,9 +21,9 @@ FileWarden is an open-source WordPress plugin for organizing private documents, 
 
 ## FileWarden in action
 
-![Slideshow — Document library, Published folder, Download with Send, Upload with Receive](https://raw.githubusercontent.com/MikaPST/filewarden/main/docs/images/tour/filewarden-en.gif)
+![Slideshow — Document library, Published folder, Download with Send, Upload with Receive](https://raw.githubusercontent.com/FileWarden/filewarden/main/docs/images/tour/filewarden-en.gif)
 
-Open a full-size screenshot · [Document library](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/library-en.png) · [Published folder](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/publication-en.png) · [Download with Send](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/send-en.png) · [Upload with Receive](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/receive-en.png)
+Open a full-size screenshot · [Document library](https://github.com/FileWarden/filewarden/blob/main/docs/images/tour/library-en.png) · [Published folder](https://github.com/FileWarden/filewarden/blob/main/docs/images/tour/publication-en.png) · [Download with Send](https://github.com/FileWarden/filewarden/blob/main/docs/images/tour/send-en.png) · [Upload with Receive](https://github.com/FileWarden/filewarden/blob/main/docs/images/tour/receive-en.png)
 
 ## Install and configure
 
@@ -45,6 +45,6 @@ To **update** an installation, back up the database, storage directory and WordP
 
 ## Contribute and get help
 
-Read the [contribution guidelines](CONTRIBUTING.md), [testing guide](docs/testing.md) and [continuous integration results](https://github.com/MikaPST/filewarden/actions/workflows/ci.yml). For a reproducible problem, [open an issue](https://github.com/MikaPST/filewarden/issues). For a vulnerability, use [private reporting](https://github.com/MikaPST/filewarden/security/advisories/new). [Security policy](SECURITY.md)
+Read the [contribution guidelines](CONTRIBUTING.md), [testing guide](docs/testing.md) and [continuous integration results](https://github.com/FileWarden/filewarden/actions/workflows/ci.yml). For a reproducible problem, [open an issue](https://github.com/FileWarden/filewarden/issues). For a vulnerability, use [private reporting](https://github.com/FileWarden/filewarden/security/advisories/new). [Security policy](SECURITY.md)
 
 FileWarden is free, maintained by **Michaël PASTOR** and distributed under [GPL-2.0-or-later](LICENSE). [Project website](https://filewarden.org) · [Governance](docs/GOVERNANCE.md) · [Credits and third-party licenses](docs/LICENSING.md) · [Support the project](https://github.com/sponsors/MikaPST)

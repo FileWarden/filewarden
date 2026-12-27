@@ -16,7 +16,7 @@ Les essais ont été exécutés sur des installations WordPress jetables avec de
 | Données | Documents, comptes et événements synthétiques ; aucun document personnel versionné. |
 | Hors périmètre | Hébergement de l’utilisateur, CDN, autres extensions, comptes réels et infrastructure de production. |
 
-La préparation de publication ajoute les contrôles GitHub Actions sur la révision distribuée. Leurs versions et résultats sont à lire dans [les exécutions du projet](https://github.com/MikaPST/filewarden/actions/workflows/ci.yml) et dans les preuves propres à cette publication ; ils ne sont pas assimilés aux résultats locaux.
+La préparation de publication ajoute les contrôles GitHub Actions sur la révision distribuée. Leurs versions et résultats sont à lire dans [les exécutions du projet](https://github.com/FileWarden/filewarden/actions/workflows/ci.yml) et dans les preuves propres à cette publication ; ils ne sont pas assimilés aux résultats locaux.
 
 ## Résultats locaux
 

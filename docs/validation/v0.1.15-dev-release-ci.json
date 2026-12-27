@@ -3,7 +3,7 @@
   "checked_on": "2026-11-15",
   "commit": "cd9efd77db506e9067dff4296ed1f082238e078b",
   "run_id": 43687379324,
-  "url": "https://github.com/MikaPST/filewarden/actions/runs/43687379324",
+  "url": "https://github.com/FileWarden/filewarden/actions/runs/43687379324",
   "status": "success",
   "jobs": [
     {
@@ -87,7 +87,7 @@
   ],
   "tested_candidate_artifact": {
     "id": 14150398366,
-    "url": "https://github.com/MikaPST/filewarden/actions/runs/43687379324/artifacts/14150398366",
+    "url": "https://github.com/FileWarden/filewarden/actions/runs/43687379324/artifacts/14150398366",
     "digest": "sha256:52901b63ecd59aeb4c10fe5577ff4f9890cd26258c9b9f71726500dd48f785e3"
   },
   "release_job_log_verified": "Release consumed filewarden-tested-candidate from this run and published the ZIP after successful integrity checking."

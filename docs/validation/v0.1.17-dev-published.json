@@ -3,14 +3,14 @@
   "tag": "v0.1.17-dev",
   "commit": "427c23b12fdfcf505be43b90a482f2455b36e560",
   "published_at": "2026-11-22T09:22:27Z",
-  "release_url": "https://github.com/MikaPST/filewarden/releases/tag/v0.1.17-dev",
+  "release_url": "https://github.com/FileWarden/filewarden/releases/tag/v0.1.17-dev",
   "prerelease": true,
   "archive": {
     "name": "filewarden-0.1.17-dev.zip",
     "files": 317,
     "bytes": 4296097,
     "sha256": "296109dc3d6d5b3662e6cd04d891827ca0ac340d7cab67916ccce966d0d41d1f",
-    "download_url": "https://github.com/MikaPST/filewarden/releases/download/v0.1.17-dev/filewarden-0.1.17-dev.zip",
+    "download_url": "https://github.com/FileWarden/filewarden/releases/download/v0.1.17-dev/filewarden-0.1.17-dev.zip",
     "github_digest": "sha256:296109dc3d6d5b3662e6cd04d891827ca0ac340d7cab67916ccce966d0d41d1f"
   },
   "tested_artifact": {

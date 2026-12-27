@@ -1,7 +1,7 @@
 {
   "tag": "v1.0.0-rc.1",
   "commit": "4645564a80880f9886d058bd88e56c96e42beb34",
-  "release_url": "https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.1",
+  "release_url": "https://github.com/FileWarden/filewarden/releases/tag/v1.0.0-rc.1",
   "prerelease": true,
   "zip": "filewarden-1.0.0-rc.1.zip",
   "bytes": 4481593,
@@ -11,7 +11,7 @@
   "every_member_matches_git_tag": true,
   "public_checksum_verified": true,
   "checked_on": "2026-11-29",
-  "ci_run": "https://github.com/MikaPST/filewarden/actions/runs/46275403891",
+  "ci_run": "https://github.com/FileWarden/filewarden/actions/runs/46275403891",
   "ci_source_commit": "1afef7364f10ba1e891a41f826b35a3b88b64924",
   "ci_successful_jobs": 23,
   "ci_failed_jobs": 0,

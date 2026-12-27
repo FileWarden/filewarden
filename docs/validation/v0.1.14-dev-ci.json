@@ -1,12 +1,12 @@
 {
   "version": "0.1.14-dev",
   "date": "2026-11-14",
-  "repository": "MikaPST/filewarden",
+  "repository": "FileWarden/filewarden",
   "branch": "main",
   "commit": "58f6cfee0963270897bea3ce7ef0fbba0b97478d",
   "run": {
     "id": 43616653528,
-    "url": "https://github.com/MikaPST/filewarden/actions/runs/43616653528",
+    "url": "https://github.com/FileWarden/filewarden/actions/runs/43616653528",
     "status": "completed",
     "conclusion": "success"
   },
@@ -103,7 +103,7 @@
   "tested_artifact": {
     "id": 14122811563,
     "name": "filewarden-tested-candidate",
-    "url": "https://github.com/MikaPST/filewarden/actions/runs/43616653528/artifacts/14122811563",
+    "url": "https://github.com/FileWarden/filewarden/actions/runs/43616653528/artifacts/14122811563",
     "archive_digest": "sha256:83d8aba83df960d1b7360a22fa8b76de1a8b75b41da8a171b7124dd25a1903d1",
     "digest_scope": "GitHub Actions artifact wrapper, not the inner plugin ZIP"
   },

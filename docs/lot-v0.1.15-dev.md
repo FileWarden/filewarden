@@ -36,7 +36,7 @@ La suppression de dossier conserve son contrôle transactionnel, ses capacités,
 
 ## Validation
 
-**Lot publié le 15 novembre 2026** : [release et ZIP](https://github.com/MikaPST/filewarden/releases/tag/v0.1.15-dev), tag annoté au commit cd9efd77db506e9067dff4296ed1f082238e078b. [CI main : 12/12 jobs réussis](https://github.com/MikaPST/filewarden/actions/runs/43641557456), [workflow du tag : 13/13 réussis, publication comprise](https://github.com/MikaPST/filewarden/actions/runs/43687379324), tous deux à la première tentative. PHP 8.2–8.4, WordPress 6.8/7.1.4 et MySQL 8.0.46 vérifiés. [Preuve CI](validation/v0.1.15-dev-ci.json), [preuve du workflow de publication](validation/v0.1.15-dev-release-ci.json).
+**Lot publié le 15 novembre 2026** : [release et ZIP](https://github.com/FileWarden/filewarden/releases/tag/v0.1.15-dev), tag annoté au commit cd9efd77db506e9067dff4296ed1f082238e078b. [CI main : 12/12 jobs réussis](https://github.com/FileWarden/filewarden/actions/runs/43641557456), [workflow du tag : 13/13 réussis, publication comprise](https://github.com/FileWarden/filewarden/actions/runs/43687379324), tous deux à la première tentative. PHP 8.2–8.4, WordPress 6.8/7.1.4 et MySQL 8.0.46 vérifiés. [Preuve CI](validation/v0.1.15-dev-ci.json), [preuve du workflow de publication](validation/v0.1.15-dev-release-ci.json).
 
 Le ZIP public téléchargé contient 290 fichiers identiques au tag. Version, schéma 6, PNG original, notes de release, fichier SHA-256 et empreinte GitHub vérifiés. SHA-256 : **db4a3d80811ef6b8bed1fee58a6bd4178f37f1899c38b18531a0810b0a842fa0**. [Preuve de l’archive publiée](validation/v0.1.15-dev-published.json). Les paragraphes suivants conservent l’historique des candidats et des corrections.
 

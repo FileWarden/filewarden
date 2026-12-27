@@ -15,7 +15,7 @@ La référence est [le document fonctionnel et UI/UX fourni par le propriétaire
 
 ## Matrice de conformité
 
-**Les dix évolutions sont implémentées et leurs tests passent dans WordPress jetable.** La réception technique du code runtime `84223dd` est documentée par la [matrice réussie](https://github.com/MikaPST/filewarden/actions/runs/43535617352). Ceci ne vaut pas recette de l’hébergement réel ni autorisation de release.
+**Les dix évolutions sont implémentées et leurs tests passent dans WordPress jetable.** La réception technique du code runtime `84223dd` est documentée par la [matrice réussie](https://github.com/FileWarden/filewarden/actions/runs/43535617352). Ceci ne vaut pas recette de l’hébergement réel ni autorisation de release.
 
 | Évolution originale | Fonctionnel et UI/UX développés | Sécurité et non-régression | Preuves ciblées | État |
 |---|---|---|---|---|
@@ -61,7 +61,7 @@ La construction exclut `.git`, `.tools`, les tests, les documents personnels et 
 
 ## Preuves de réception
 
-- [CI réussie du runtime 84223dd](https://github.com/MikaPST/filewarden/actions/runs/43535617352) : les huit jobs passent (trois PHP, JavaScript, quatre mises à jour WordPress).
+- [CI réussie du runtime 84223dd](https://github.com/FileWarden/filewarden/actions/runs/43535617352) : les huit jobs passent (trois PHP, JavaScript, quatre mises à jour WordPress).
 - Notifications : succès encore visible à 10 s, disparition après 12 s hors interaction ; erreur persistante à 60 s, fermeture clavier et restitution du focus ; information/avertissement avec icônes. Les notifications sont replacées sous l’en-tête complet pour rester lisibles sur mobile.
 - Compteur : zéro vérifié sur l’extension installée avant préparation des données, +3 documents, exclusion de la corbeille, diminution après classement ; compteur français visible dans les captures.
 - ZIP/formats : les neuf nouveaux formats passent les vrais ajouts et téléchargements HTTP, le contrôle du MIME, l’identité des octets et le refus anonyme. Les fichiers hostiles passent les tests négatifs du validateur.

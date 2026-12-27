@@ -3,7 +3,7 @@
   "checked_on": "2026-11-15",
   "commit": "cd9efd77db506e9067dff4296ed1f082238e078b",
   "run_id": 43641557456,
-  "url": "https://github.com/MikaPST/filewarden/actions/runs/43641557456",
+  "url": "https://github.com/FileWarden/filewarden/actions/runs/43641557456",
   "status": "success",
   "attempt": 1,
   "jobs": [
@@ -208,7 +208,7 @@
   ],
   "tested_candidate_artifact": {
     "id": 14132521260,
-    "url": "https://github.com/MikaPST/filewarden/actions/runs/43641557456/artifacts/14132521260"
+    "url": "https://github.com/FileWarden/filewarden/actions/runs/43641557456/artifacts/14132521260"
   },
   "previous_initial_failure": "v0.1.15-dev-ci-initial.json",
   "publication": "Published v0.1.15-dev after all 12 main CI jobs and all 13 release workflow jobs succeeded; downloaded public ZIP verified against the exact tag. See v0.1.15-dev-published.json.",

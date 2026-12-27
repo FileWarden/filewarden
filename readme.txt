@@ -43,7 +43,7 @@ Optional notifications use WordPress mail or an HTTPS webhook endpoint selected 
 
 == Source code ==
 
-FileWarden source and guides: https://github.com/MikaPST/filewarden
+FileWarden source and guides: https://github.com/FileWarden/filewarden
 The viewer uses the local PDF.js 6.5.438 distribution from Mozilla. Upstream source: https://github.com/mozilla/pdf.js/tree/v6.5.438
 The packaged assets/pdfjs/README.md lists the distribution archive, integrity value and build files. See docs/LICENSING.md for component notices.
 
@@ -68,7 +68,7 @@ Restored content becomes private and reserved to administration, subject to the 
 No. Automated checks do not replace hosting, security, accessibility and recovery acceptance. Test on a staging site and verify that you can restore a backup before using confidential documents.
 
 = How do I report a security issue? =
-Use private GitHub vulnerability reporting at https://github.com/MikaPST/filewarden/security/advisories/new . Do not post sensitive documents or exploitation details in a public issue.
+Use private GitHub vulnerability reporting at https://github.com/FileWarden/filewarden/security/advisories/new . Do not post sensitive documents or exploitation details in a public issue.
 
 == Changelog ==
 

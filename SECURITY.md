@@ -4,7 +4,7 @@ FileWarden 1.0.0-rc.2 is a Release Candidate, with GitHub publication approved b
 
 ## Report a vulnerability privately
 
-Use [GitHub private vulnerability reporting](https://github.com/MikaPST/filewarden/security/advisories/new), or open the repository's Security → Advisories page and choose Report a vulnerability. This feature was enabled and verified on 29 November 2026 at the owner's request. No test report was submitted.
+Use [GitHub private vulnerability reporting](https://github.com/FileWarden/filewarden/security/advisories/new), or open the repository's Security → Advisories page and choose Report a vulnerability. This feature was enabled and verified on 29 November 2026 at the owner's request. No test report was submitted.
 
 Provide the affected version, environment, steps to reproduce, expected/observed behavior and impact, using synthetic files and minimal redacted evidence. Do not publish exploit details in public issues or include live credentials, session cookies, nonces, encryption keys, passwords or personal documents.
 

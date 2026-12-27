@@ -35,7 +35,7 @@ No PHP warnings/fatal/parse errors were found in the three final server logs. Sc
 
 ## Published 0.1.16-dev — 2026-11-20
 
-Code [ed43ab8](https://github.com/MikaPST/filewarden/commit/ed43ab88a2317a9c8dde19496ac02e58efb08d28) passed the complete [source CI](https://github.com/MikaPST/filewarden/actions/runs/44777904156): all 15 jobs succeeded. Recorded versions: PHP 8.2.36, 8.3.37, 8.4.28, MySQL 8.0.46, WordPress 6.8, 7.1.5. All ten upgrade combinations, fresh installation, integration/HTTP and Chromium/Firefox EN/FR passed; PHPUnit 76 tests/140 assertions per PHP, eight JS tests, 393 current translation entries, syntax/PHPCS and dependency audits passed. [Structured CI proof](validation/v0.1.16-dev-ci.json).
+Code [ed43ab8](https://github.com/FileWarden/filewarden/commit/ed43ab88a2317a9c8dde19496ac02e58efb08d28) passed the complete [source CI](https://github.com/FileWarden/filewarden/actions/runs/44777904156): all 15 jobs succeeded. Recorded versions: PHP 8.2.36, 8.3.37, 8.4.28, MySQL 8.0.46, WordPress 6.8, 7.1.5. All ten upgrade combinations, fresh installation, integration/HTTP and Chromium/Firefox EN/FR passed; PHPUnit 76 tests/140 assertions per PHP, eight JS tests, 393 current translation entries, syntax/PHPCS and dependency audits passed. [Structured CI proof](validation/v0.1.16-dev-ci.json).
 
 The separate tag-publication workflow did not pass: some runners could not install WP-CLI before tests; browser installers also stalled. Its three attempts and cancellation are retained. Publication promoted the exact installed/tested candidate from the successful complete source CI after rechecking every job, the immutable remote tag and each runtime blob. Assets were uploaded to a draft, their sizes/digests verified, then published and downloaded again. No application test assertion was waived. Do not describe the duplicate publication workflow as 16/16 green. [Initial infrastructure failure](validation/v0.1.16-dev-release-ci-initial.json), [promotion and history](validation/v0.1.16-dev-publication.json).
 
@@ -53,11 +53,11 @@ Initial Firefox failures were reproduced as native WordPress users/me requests a
 
 ## Published 0.1.15-dev — 2026-11-15
 
-The final annotated tag points to **cd9efd77db506e9067dff4296ed1f082238e078b**. [Main CI, 12 successful jobs](https://github.com/MikaPST/filewarden/actions/runs/43641557456) and [release workflow, 13 successful jobs](https://github.com/MikaPST/filewarden/actions/runs/43687379324) both passed on attempt 1. This supersedes pending statuses in the historical candidate records below.
+The final annotated tag points to **cd9efd77db506e9067dff4296ed1f082238e078b**. [Main CI, 12 successful jobs](https://github.com/FileWarden/filewarden/actions/runs/43641557456) and [release workflow, 13 successful jobs](https://github.com/FileWarden/filewarden/actions/runs/43687379324) both passed on attempt 1. This supersedes pending statuses in the historical candidate records below.
 
 Actual CI coverage: PHP 8.2.35/8.3.36/8.4.27 (75 tests/130 assertions each), eight JavaScript tests, syntax/PHPCS/Composer audit; eight actual ZIP upgrade paths from 0.1.11/12/13/14-dev across WordPress 6.8 and 7.1.4, MySQL 8.0.46, HTTP/security integration and Chromium/Firefox EN/FR including French repair at 375/320px. Initial failed candidates and subsequent corrections remain recorded separately. [Main evidence](validation/v0.1.15-dev-ci.json), [release jobs and tested artifact](validation/v0.1.15-dev-release-ci.json).
 
-The [public release](https://github.com/MikaPST/filewarden/releases/tag/v0.1.15-dev) ZIP was downloaded and verified: all 290 files match the tagged Git blobs byte-for-byte; exact runtime allowlist, version, schema 6, original PNG and release notes match. SHA-256 **db4a3d80811ef6b8bed1fee58a6bd4178f37f1899c38b18531a0810b0a842fa0** agrees with the attached checksum and GitHub asset digest. The release job consumed the same workflow’s installed-and-tested WordPress 6.8 upgrade artifact, without rebuilding. [Public archive evidence](validation/v0.1.15-dev-published.json).
+The [public release](https://github.com/FileWarden/filewarden/releases/tag/v0.1.15-dev) ZIP was downloaded and verified: all 290 files match the tagged Git blobs byte-for-byte; exact runtime allowlist, version, schema 6, original PNG and release notes match. SHA-256 **db4a3d80811ef6b8bed1fee58a6bd4178f37f1899c38b18531a0810b0a842fa0** agrees with the attached checksum and GitHub asset digest. The release job consumed the same workflow’s installed-and-tested WordPress 6.8 upgrade artifact, without rebuilding. [Public archive evidence](validation/v0.1.15-dev-published.json).
 
 No installation or database conversion was performed on the owner's site. Existing MyISAM tables require backup and explicit repair through Settings/Storage and security; no silent conversion is claimed. Target-host acceptance and full human screen-reader review remain separate.
 
@@ -68,7 +68,7 @@ No installation or database conversion was performed on the owner's site. Existi
 
 ## 0.1.15-dev — initial CI failure and corrective acceptance
 
-[Initial CI 43639555618](https://github.com/MikaPST/filewarden/actions/runs/43639555618), commit f7db9f4, passed PHP 8.2.35/8.3.36/8.4.27 (75 tests/130 assertions each), JS, and real MySQL 8.0.46 database/upgrade integration. Browser jobs failed: five at French repair width 320px in Firefox/Linux, one at a stale publication preview after rapid changes and two at restoration navigation synchronization. No release/tag was created. [Preserved failure summary](validation/v0.1.15-dev-ci-initial.json).
+[Initial CI 43639555618](https://github.com/FileWarden/filewarden/actions/runs/43639555618), commit f7db9f4, passed PHP 8.2.35/8.3.36/8.4.27 (75 tests/130 assertions each), JS, and real MySQL 8.0.46 database/upgrade integration. Browser jobs failed: five at French repair width 320px in Firefox/Linux, one at a stale publication preview after rapid changes and two at restoration navigation synchronization. No release/tag was created. [Preserved failure summary](validation/v0.1.15-dev-ci-initial.json).
 
 The corrective candidate constrains timestamps and repair buttons, makes only administration previews eager and coalesces rapid form changes before frame navigation. Tests retain the original assertions, await actual preview/restore navigation, exercise rapid final-choice rendering and preserve overflow diagnostics/screenshots. A new complete WordPress 6.8 ZIP-upgrade/integration/HTTP/Chromium/Firefox EN/FR run and five-cycle rapid-preview stress in both browsers passed locally. A new independent 7.1.4 fixture and the corrected CI matrix are pending at this stage. Earlier local evidence below describes the first Windows candidate and remains unchanged.
 
@@ -82,13 +82,13 @@ Preliminary browser failures were test-harness issues: cross-context simulated-c
 
 ## Published 0.1.14-dev — 2026-11-14
 
-Tag v0.1.14-dev points to c51f6e5, with the same runtime as validated code 58f6cfe. [Main CI](https://github.com/MikaPST/filewarden/actions/runs/43623671639) and [release workflow](https://github.com/MikaPST/filewarden/actions/runs/43623671643) succeeded. The first release attempt failed only at Firefox clock.pauseAt (Cannot fast-forward to the past); requested failed-job rerun succeeded on attempt 2 without runtime changes. Preserve this trace and stabilize the test clock separately.
+Tag v0.1.14-dev points to c51f6e5, with the same runtime as validated code 58f6cfe. [Main CI](https://github.com/FileWarden/filewarden/actions/runs/43623671639) and [release workflow](https://github.com/FileWarden/filewarden/actions/runs/43623671643) succeeded. The first release attempt failed only at Firefox clock.pauseAt (Cannot fast-forward to the past); requested failed-job rerun succeeded on attempt 2 without runtime changes. Preserve this trace and stabilize the test clock separately.
 
 The public release ZIP was downloaded: 279 runtime files match the tag byte-for-byte, version/schema and release notes verified. Its SHA-256 is 9a887e3bca9dc7e9ab9ec0505fb6c3eb4efac9c714934f8500a4c3b7fb91023b, confirmed against the attached checksum and GitHub asset digest. [Published evidence](validation/v0.1.14-dev-published.json). Hosting-specific deletion refusal remains open for 0.1.15-dev diagnosis; no deployment or human screen-reader acceptance claimed.
 
 ## GitHub CI 0.1.14-dev — 2026-11-14
 
-Code commit [58f6cfe](https://github.com/MikaPST/filewarden/commit/58f6cfee0963270897bea3ce7ef0fbba0b97478d) was pushed to main with owner approval. [CI run 43616653528](https://github.com/MikaPST/filewarden/actions/runs/43616653528) completed successfully: ten jobs, PHP 8.2–8.4 (75 tests / 130 assertions each), eight JavaScript tests, six actual ZIP upgrades from 0.1.11/12/13-dev across WordPress 6.8 and 7.1.4, MySQL 8.0, integration/HTTP and Chromium/Firefox EN/FR. The [exact tested ZIP](https://github.com/MikaPST/filewarden/actions/runs/43616653528/artifacts/14122811563) is preserved as an Actions artifact. See [structured evidence](validation/v0.1.14-dev-ci.json). Documentation tracking follows without runtime changes; no tag, release or user-hosting deployment was authorized or performed. Historical local evidence below is retained unchanged in scope.
+Code commit [58f6cfe](https://github.com/FileWarden/filewarden/commit/58f6cfee0963270897bea3ce7ef0fbba0b97478d) was pushed to main with owner approval. [CI run 43616653528](https://github.com/FileWarden/filewarden/actions/runs/43616653528) completed successfully: ten jobs, PHP 8.2–8.4 (75 tests / 130 assertions each), eight JavaScript tests, six actual ZIP upgrades from 0.1.11/12/13-dev across WordPress 6.8 and 7.1.4, MySQL 8.0, integration/HTTP and Chromium/Firefox EN/FR. The [exact tested ZIP](https://github.com/FileWarden/filewarden/actions/runs/43616653528/artifacts/14122811563) is preserved as an Actions artifact. See [structured evidence](validation/v0.1.14-dev-ci.json). Documentation tracking follows without runtime changes; no tag, release or user-hosting deployment was authorized or performed. Historical local evidence below is retained unchanged in scope.
 
 ## Corrective acceptance 0.1.14-dev — 2026-11-14
 
@@ -102,13 +102,13 @@ Les trois améliorations UI/UX et leurs non-régressions ont été testées sur 
 
 ## Lot 0.1.12-dev — 2026-11-13
 
-- [CI finale du code b6968e4](https://github.com/MikaPST/filewarden/actions/runs/43488511977) : tous les jobs réussis.
+- [CI finale du code b6968e4](https://github.com/FileWarden/filewarden/actions/runs/43488511977) : tous les jobs réussis.
 - PHP 8.2–8.4 : 50 tests unitaires, 71 assertions ; syntaxe, PHPCS, audit Composer et génération du ZIP réussis. 8 tests JavaScript réussis.
 - WordPress 6.8 et version courante (7.1.4 lors de cette exécution), MySQL 8.0 : migrations, HTTP, ACL et parcours Chromium/Firefox réussis dans des installations jetables.
 - Nouveaux contrôles : migration du journal 4 vers 5 sans perte, login WordPress mémorisé, rapprochement historique, filtre hostile, accès à l’audit sans droit de purge ni noms de documents privés, exports CSV/TXT/JSONL de 1 005 événements et exports sans résultat, refus des nonces/capacités et retour d’erreur navigateur.
 - Captures ordinateur/mobile inspectées ; ZIP local inspecté (265 entrées runtime), version et schéma vérifiés, outils de développement exclus, licence des pictogrammes incluse.
 - Les parcours attendent explicitement la navigation du panneau avant de manipuler ses formulaires et conservent des captures/diagnostics en cas d’échec. Les échecs intermédiaires restent consultables dans les exécutions précédentes de la branche de validation.
-- [CI sur main](https://github.com/MikaPST/filewarden/actions/runs/43489443735) et [validation de release](https://github.com/MikaPST/filewarden/actions/runs/43489504775) également réussies ; préversion v0.1.12-dev publiée. ZIP publié téléchargé et inspecté, empreinte vérifiée contre le fichier `.sha256` et les métadonnées GitHub : `9d83b8116631ff1fa32047a52ea8a3c9ae5c62399f14c9f228f94931232b324d`. Réception sur l’hébergement utilisateur toujours distincte.
+- [CI sur main](https://github.com/FileWarden/filewarden/actions/runs/43489443735) et [validation de release](https://github.com/FileWarden/filewarden/actions/runs/43489504775) également réussies ; préversion v0.1.12-dev publiée. ZIP publié téléchargé et inspecté, empreinte vérifiée contre le fichier `.sha256` et les métadonnées GitHub : `9d83b8116631ff1fa32047a52ea8a3c9ae5c62399f14c9f228f94931232b324d`. Réception sur l’hébergement utilisateur toujours distincte.
 
 
 ## Local results — 2026-11-07

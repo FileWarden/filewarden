@@ -2,7 +2,7 @@
   "version": "0.1.16-dev",
   "commit": "fcf6e8ab600730669547635c08dd51d3bae7a02d",
   "run_id": 43719040600,
-  "url": "https://github.com/MikaPST/filewarden/actions/runs/43719040600",
+  "url": "https://github.com/FileWarden/filewarden/actions/runs/43719040600",
   "date": "2026-11-15",
   "conclusion": "failure",
   "passed_jobs": 14,

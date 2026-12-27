@@ -27,7 +27,7 @@
 - [ ] Mauvais mot de passe, paquet altéré, interruption/reprise, destination invalide et capacité insuffisante : refus propre, aucun état partiel activé.
 - [ ] Diagnostic : Sodium absent, tables non transactionnelles, stockage inaccessible ; conseils précis et migration volontaire uniquement.
 - [x] Plugin Check officiel 2.2.0 en CLI sur le paquet installé (WordPress 7.1.5) : zéro erreur et zéro avertissement, aucune exclusion.
-- [x] CI RC2 : 23/23 contrôles source et 24/24 publication, ZIP public comparé au tag et SHA-256 vérifié ; voir [les preuves RC2](https://github.com/MikaPST/filewarden/blob/main/docs/validation/v1.0.0-rc.2-published.json). Les résultats historiques ne sont pas réétiquetés.
+- [x] CI RC2 : 23/23 contrôles source et 24/24 publication, ZIP public comparé au tag et SHA-256 vérifié ; voir [les preuves RC2](https://github.com/FileWarden/filewarden/blob/main/docs/validation/v1.0.0-rc.2-published.json). Les résultats historiques ne sont pas réétiquetés.
 
 ## Recette humaine et hébergement
 

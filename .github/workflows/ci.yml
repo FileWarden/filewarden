@@ -189,8 +189,8 @@ jobs:
           wp language core install fr_FR de_DE fr_CA --path=/tmp/fw-wordpress
           wp i18n make-pot "$GITHUB_WORKSPACE" /tmp/filewarden-current.pot --exclude=.tools,build,vendor,tests,assets/pdfjs,site --skip-js --skip-audit
           python3 tools/translation-catalogs.py --check --pot /tmp/filewarden-current.pot
-          curl --fail --location --retry 3 https://github.com/MikaPST/filewarden/releases/download/v${{ matrix.previous.version }}/filewarden-${{ matrix.previous.version }}.zip -o /tmp/filewarden-${{ matrix.previous.version }}.zip
-          curl --fail --location --retry 3 https://github.com/MikaPST/filewarden/releases/download/v${{ matrix.previous.version }}/filewarden-${{ matrix.previous.version }}.zip.sha256 -o /tmp/filewarden-${{ matrix.previous.version }}.zip.sha256
+          curl --fail --location --retry 3 https://github.com/FileWarden/filewarden/releases/download/v${{ matrix.previous.version }}/filewarden-${{ matrix.previous.version }}.zip -o /tmp/filewarden-${{ matrix.previous.version }}.zip
+          curl --fail --location --retry 3 https://github.com/FileWarden/filewarden/releases/download/v${{ matrix.previous.version }}/filewarden-${{ matrix.previous.version }}.zip.sha256 -o /tmp/filewarden-${{ matrix.previous.version }}.zip.sha256
           (cd /tmp && sha256sum --check filewarden-${{ matrix.previous.version }}.zip.sha256)
           wp plugin install /tmp/filewarden-${{ matrix.previous.version }}.zip --activate --path=/tmp/fw-wordpress
           FILEWARDEN_UPGRADE_STAGE=before wp eval-file "$GITHUB_WORKSPACE/tests/upgrade-fixture.php" --path=/tmp/fw-wordpress

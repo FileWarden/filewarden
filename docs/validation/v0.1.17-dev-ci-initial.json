@@ -3,7 +3,7 @@
   "initial_runs": [
     {
       "run_id": 45005063475,
-      "url": "https://github.com/MikaPST/filewarden/actions/runs/45005063475",
+      "url": "https://github.com/FileWarden/filewarden/actions/runs/45005063475",
       "commit": "bd9dd0a50d9677a527932df863dc9d83b74b50e9",
       "conclusion": "failure",
       "passed": 5,
@@ -102,7 +102,7 @@
     },
     {
       "run_id": 45005487818,
-      "url": "https://github.com/MikaPST/filewarden/actions/runs/45005487818",
+      "url": "https://github.com/FileWarden/filewarden/actions/runs/45005487818",
       "commit": "3a0476bc39d078ece4b6f61ae9223cddd87d3999",
       "conclusion": "failure",
       "passed": 11,
