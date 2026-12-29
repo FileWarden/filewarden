@@ -4636,3 +4636,24 @@ msgstr "La sélection a été enregistrée et vérifiée dans ce dossier."
 
 msgid "Import complete"
 msgstr "Import terminé"
+
+msgid "By default, the subfolder inherits the parent folder’s access rules. You can restrict access further."
+msgstr "Par défaut, le sous-dossier hérite des droits du dossier parent. Vous pouvez restreindre davantage l’accès."
+
+msgid "Creation not confirmed. Check the parent folder before trying again."
+msgstr "Création non confirmée. Vérifiez le contenu du dossier parent avant de réessayer."
+
+msgid "Request refused. Refresh the page and check your session, permissions and server security logs."
+msgstr "Requête refusée. Actualisez la page et vérifiez votre session, vos droits et les journaux de sécurité du serveur."
+
+msgid "Check the folder name and select at least one role if access is restricted to selected roles."
+msgstr "Vérifiez le nom du dossier. Si vous limitez l’accès à certains rôles, sélectionnez au moins un rôle."
+
+msgid "Public access by folder"
+msgstr "Accès public par dossier"
+
+msgid "Read access"
+msgstr "Accès en lecture"
+
+msgid "Everyone"
+msgstr "Tout le monde"

@@ -107,8 +107,13 @@ module.exports = async ({ page, context, base, fixture, name }) => {
     await page.locator('.fw-creation-actions').getByRole('link', { name: 'Create subfolder', exact: true }).click();
     await page.locator('#fw-name').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#fw-name').count(), 1);
-    assert.equal(await page.locator('form[data-filewarden-upload]').count(), 0);
+    assert.ok(await page.locator('.fw-subfolder-dialog[open]').isVisible());
+    assert.equal(page.url(), workspaceURL);
+    assert.equal(await page.locator('form[data-filewarden-upload]').isVisible(), false);
     await page.setViewportSize({ width: 375, height: 812 });
+    assert.ok(await page.locator('.fw-subfolder-dialog .fw-task').evaluate(n => n.scrollWidth <= n.clientWidth + 1));
+    await page.keyboard.press('Escape');
+    await page.locator('.fw-subfolder-dialog').waitFor({ state: 'hidden' });
     await page.goto(workspaceURL);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: 'build/screenshots/workspace-mobile-' + name + '.png', fullPage: true });

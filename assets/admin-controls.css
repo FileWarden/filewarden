@@ -572,24 +572,24 @@
 .fw-workspace .fw-description-match{display:block;flex-basis:100%;font-weight:400;color:var(--fw-brand-slate);margin-top:4px}
 .fw-workspace .fw-document-name:has(.fw-description-match){flex-wrap:wrap}
 .fw-workspace .fw-document-name>.fw-document-details{flex:1;min-width:0}
-.fw-workspace .fw-upload-dialog {
+.fw-workspace .fw-creation-dialog {
   box-sizing:border-box;width:min(800px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);
   padding:0;border:1px solid var(--fw-line);border-radius:16px;background:#fff;color:var(--fw-brand-navy);
   box-shadow:0 20px 70px rgb(11 22 44 / 22%);overflow:hidden
 }
-.fw-upload-dialog p{font-size:13px;line-height:1.55}
-.fw-workspace .fw-upload-dialog:not([open]){display:none}
-.fw-workspace .fw-upload-dialog[open]{display:flex;flex-direction:column}
-.fw-upload-dialog::backdrop{background:rgb(11 22 44 / 56%)}
-html:has(.fw-upload-dialog[open]){overflow:hidden}
-.fw-workspace .fw-upload-dialog .fw-editor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 24px 16px;margin:0}
-.fw-upload-dialog .fw-editor-heading>div{min-width:0}
-.fw-workspace .fw-upload-dialog .fw-editor-heading h2{margin:0;font-size:20px;line-height:1.35;outline:0}
-#fw-import-destination{color:var(--fw-brand-slate);margin:6px 0 0;overflow-wrap:anywhere}
-#fw-import-destination span{vertical-align:middle;margin-right:6px}
-.fw-workspace .fw-upload-dialog .fw-task{box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:0 24px;min-height:0;max-width:none;scroll-padding-bottom:85px}
-.fw-upload-dialog .fw-task form{margin:18px 0 0}
-.fw-upload-dialog .fw-task fieldset{min-width:0}
+.fw-creation-dialog p{font-size:13px;line-height:1.55}
+.fw-workspace .fw-creation-dialog:not([open]){display:none}
+.fw-workspace .fw-creation-dialog[open]{display:flex;flex-direction:column}
+.fw-creation-dialog::backdrop{background:rgb(11 22 44 / 56%)}
+html:has(.fw-creation-dialog[open]){overflow:hidden}
+.fw-workspace .fw-creation-dialog .fw-editor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 24px 16px;margin:0}
+.fw-creation-dialog .fw-editor-heading>div{min-width:0}
+.fw-workspace .fw-creation-dialog .fw-editor-heading h2{margin:0;font-size:20px;line-height:1.35;outline:0}
+:is(#fw-import-destination,#fw-subfolder-parent){color:var(--fw-brand-slate);margin:6px 0 0;overflow-wrap:anywhere}
+:is(#fw-import-destination,#fw-subfolder-parent) span{vertical-align:middle;margin-right:6px}
+.fw-workspace .fw-creation-dialog .fw-task{box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:0 24px;min-height:0;max-width:none;scroll-padding-bottom:85px}
+.fw-creation-dialog .fw-task form{margin:18px 0 0}
+.fw-creation-dialog .fw-task fieldset{min-width:0}
 .fw-upload-dialog .fw-task .filewarden-sources,.fw-upload-dialog .fw-task [data-filewarden-source]{margin-bottom:16px}
 .fw-upload-dialog .fw-task .filewarden-sources label{padding:10px 14px;min-width:0}
 .fw-upload-dialog .fw-task [data-filewarden-source]{padding:10px 16px;overflow-wrap:anywhere}
@@ -597,8 +597,8 @@ html:has(.fw-upload-dialog[open]){overflow:hidden}
 .fw-upload-dialog .fw-task input[type=file]{padding:4px 0}
 .fw-upload-dialog .fw-task .fw-format-notice{margin:0 0 14px;padding:10px 14px}
 .fw-upload-dialog .fw-task .fw-format-notice p{margin-bottom:0}
-.fw-upload-dialog .fw-task .fw-role-options label{display:inline-block;margin:4px 12px 4px 0}
-.fw-upload-dialog .fw-task .submit{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;background:#fff;margin:6px 0 0;padding:16px 0;border-top:1px solid var(--fw-line)}
+.fw-creation-dialog .fw-task .fw-role-options label{display:inline-block;margin:4px 12px 4px 0}
+.fw-creation-dialog .fw-task .submit{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;background:#fff;margin:6px 0 0;padding:16px 0;border-top:1px solid var(--fw-line)}
 .fw-upload-dialog .fw-task .submit~[role=status]:empty{display:none}
 .fw-workspace .fw-queue{container:fw-queue / inline-size;margin:16px 0 20px;border:1px solid var(--fw-line,#d5dfec);border-radius:12px;background:#fff;color:var(--fw-brand-navy);min-width:0}
 .fw-workspace .fw-queue[hidden],.fw-workspace .fw-queue [hidden]{display:none!important}
@@ -654,12 +654,18 @@ html:has(.fw-upload-dialog[open]){overflow:hidden}
   .fw-queue-description summary{padding:6px 0}
   .fw-queue-problem,.fw-queue .fw-duplicate-review{grid-column:1/-1}
 }
+.fw-workspace .fw-subfolder-dialog{width:min(580px,calc(100vw - 32px))}
+.fw-subfolder-dialog .fw-task .description{margin:8px 0 20px}
+.fw-subfolder-dialog .fw-task .fw-role-options{overflow-wrap:anywhere}
+.fw-subfolder-dialog [role=alert]:empty{display:none}
+.fw-subfolder-dialog [role=alert]{padding:12px 14px;border-left:3px solid var(--fw-danger,#b42318);border-radius:8px;background:#fff4f2;overflow-wrap:anywhere}
+.fw-subfolder-dialog form[aria-busy=true]{cursor:progress}
 @media(max-width:600px){
-  .fw-workspace .fw-upload-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:12px}
-  .fw-workspace .fw-upload-dialog .fw-editor-heading{padding:14px}
-  .fw-workspace .fw-upload-dialog .fw-task{padding:0 14px;scroll-padding-bottom:125px}
-  .fw-upload-dialog .fw-task .submit{padding:10px 0;gap:6px}
-  .wp-core-ui .fw-workspace .fw-upload-dialog .button{min-height:44px;white-space:normal}
+  .fw-workspace .fw-creation-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:12px}
+  .fw-workspace .fw-creation-dialog .fw-editor-heading{padding:14px}
+  .fw-workspace .fw-creation-dialog .fw-task{padding:0 14px;scroll-padding-bottom:125px}
+  .fw-creation-dialog .fw-task .submit{padding:10px 0;gap:6px}
+  .wp-core-ui .fw-workspace .fw-creation-dialog .button{min-height:44px;white-space:normal}
 }
 .fw-workspace .fw-duplicate-review{padding:16px!important;margin-top:12px;overflow-wrap:anywhere}
 .fw-workspace .fw-duplicate-review>a{display:inline-block;margin:8px 16px 8px 0}

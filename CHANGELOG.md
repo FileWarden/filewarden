@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.1
+
+### Library
+
+- Create a subfolder from the current folder in a keyboard-accessible dialog. Show the fixed parent and default to inherited access. Refresh the parent after confirmation and keep the standalone form available without JavaScript.
+- Preserve form input on errors. If confirmation is lost, ask the user to check the folder before retrying to avoid duplicate submissions.
+- Display explicit and inherited public access in the same comparison table used for role-based rules. A restricted parent still limits access to its descendants.
+
+### Upgrade
+
+- No database schema or storage changes from 1.2.0. Add 1.2.0 to the upgrade test matrix.
+
 ## 1.2.0
 
 ### Library

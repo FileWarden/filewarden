@@ -214,6 +214,7 @@ final class AdminController {
 		$created   = null;
 		$operation = '';
 		$queued    = false;
+		$subfolder = false;
 		try {
 			$this->service->require_capability( 'filewarden_manage_settings' );
 			check_admin_referer( 'filewarden_admin' );
@@ -225,7 +226,8 @@ final class AdminController {
 				}
 				$operation = $source;
 			}
-			$queued = in_array( $operation, array( 'upload', 'import' ), true ) && isset( $_POST['fw_queue'] ) && '1' === $_POST['fw_queue'];
+			$queued    = in_array( $operation, array( 'upload', 'import' ), true ) && isset( $_POST['fw_queue'] ) && '1' === $_POST['fw_queue'];
+			$subfolder = 'folder' === $operation && isset( $_POST['fw_dialog'] ) && '1' === $_POST['fw_dialog'];
 			if ( 'database_repair' === $operation ) {
 				$page = 'filewarden-settings';
 				DatabaseUpgrade::repair( isset( $_POST['backup_confirmed'] ) && '1' === $_POST['backup_confirmed'] );
@@ -292,8 +294,15 @@ final class AdminController {
 						throw new \InvalidArgumentException( 'Invalid document.' ); }
 					$folder = $this->service->change_policy( 'document', $uuid, $policy );
 				} elseif ( 'folder' === $operation ) {
-					$name   = isset( $_POST['name'] ) && is_string( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
-					$folder = $this->service->create_folder( $name, $folder, $policy );
+					if ( $subfolder && $folder < 1 ) {
+						throw new \InvalidArgumentException( 'Missing parent folder.' );
+					}
+					$name  = isset( $_POST['name'] ) && is_string( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+					$child = $this->service->create_folder( $name, $folder, $policy );
+					// The modal refreshes its parent. The standalone form opens the new folder.
+					if ( ! $subfolder ) {
+						$folder = $child;
+					}
 				} elseif ( 'upload' === $operation ) {
 					// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Upload service validates the original PHP upload structure, provenance, MIME and size.
 					$created = $this->service->upload( $_FILES['file'] ?? array(), $folder, $policy, $this->import_options() );
@@ -354,6 +363,24 @@ final class AdminController {
 		} catch ( \Throwable $error ) {
 			$result = 'failed';
 		}
+		if ( $subfolder ) {
+			nocache_headers();
+			if ( 'success' === $result ) {
+				wp_send_json(
+					array(
+						'saved'    => true,
+						'feedback' => Notice::receipt( 'success', 'folder', $folder ),
+					)
+				);
+			}
+			$message = match ( $result ) {
+				'denied' => __( 'You do not have permission to perform this operation.', 'filewarden' ),
+				'invalid' => __( 'Check the folder name and select at least one role if access is restricted to selected roles.', 'filewarden' ),
+				'busy' => __( 'Another operation is using this folder. Try again in a moment.', 'filewarden' ),
+				default => __( 'Operation refused or unavailable. Check permissions, inputs and storage configuration.', 'filewarden' ),
+			};
+			wp_send_json( array( 'error' => $message ) );
+		}
 		if ( $queued && isset( $error ) ) {
 			$code = ImportFeedback::code( $error, $result );
 			nocache_headers();
@@ -394,7 +421,12 @@ final class AdminController {
 	public function form_start( $operation, $multipart = false ) {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"' . ( 'database_repair' === $operation ? ' id="fw-database-repair"' : '' ) . ( $multipart ? ' enctype="multipart/form-data" data-filewarden-upload="true"' : '' ) . '>';
 		echo '<input type="hidden" name="action" value="filewarden_admin"><input type="hidden" name="operation" value="' . esc_attr( $operation ) . '">';
-		wp_nonce_field( 'filewarden_admin' );
+		if ( 'folder' === $operation ) {
+			// The import form on this same page already owns the default _wpnonce HTML ID.
+			echo '<input type="hidden" name="_wpnonce" value="' . esc_attr( wp_create_nonce( 'filewarden_admin' ) ) . '">';
+		} else {
+			wp_nonce_field( 'filewarden_admin' );
+		}
 	}
 
 	/** Read import options after submit() checked its nonce.
@@ -458,7 +490,11 @@ final class AdminController {
 		foreach ( wp_roles()->roles as $key => $role ) {
 			echo '<label><input type="checkbox" name="roles[]" value="' . esc_attr( $key ) . '"' . checked( in_array( $key, $policy['roles'] ?? array(), true ), true, false ) . '> ' . esc_html( translate_user_role( $role['name'] ) ) . '</label> ';
 		}
-		echo '</fieldset><p class="description">' . esc_html__( 'The most restrictive rules apply: those of the file and its folder. A Public file stays private when its folder is restricted.', 'filewarden' ) . '</p>';
+		echo '</fieldset>';
+		if ( 'subfolder' === $prefix ) {
+			return;
+		}
+		echo '<p class="description">' . esc_html__( 'The most restrictive rules apply: those of the file and its folder. A Public file stays private when its folder is restricted.', 'filewarden' ) . '</p>';
 		if ( $document ) {
 			echo '<p class="description">' . esc_html__( 'Inherit: automatically follow the folder rules.', 'filewarden' ) . '</p>';
 		}

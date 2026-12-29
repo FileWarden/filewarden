@@ -69,7 +69,7 @@ final class FolderAccess {
 			default                              => __( 'One role checked in every column that lists roles is enough to read this folder.', 'filewarden' ),
 		};
 		echo '<div class="fw-folder-access-body"><p><span class="fw-action-icon fw-icon-info" aria-hidden="true"></span>' . esc_html( $reason ) . '</p>';
-		if ( $summary['roles'] ) {
+		if ( $summary['roles'] || 'public' === $summary['type'] ) {
 			self::matrix( $path, $summary['roles'] );
 		} elseif ( count( $path ) > 1 ) {
 			echo '<dl>';
@@ -84,31 +84,58 @@ final class FolderAccess {
 		echo '</div></details>';
 	}
 
-	/** Compare each role once by ID. Display duplicate names with their IDs.
+	/** Use the same ordered folder columns for public and role-based access.
 	 *
 	 * @param array $path Authorized folders, starting with the current one.
-	 * @param array $roles Unique role IDs across all folders.
+	 * @param array $roles Unique role IDs, empty only for a public audience.
 	 */
 	private static function matrix( array $path, array $roles ) {
-		$names  = array_map( array( AccessSummary::class, 'role_name' ), $roles );
-		$counts = array_count_values( $names );
-		$sets   = array();
-		$deep   = count( $path ) > 2;
+		$columns = array_reverse( $path, true );
+		$caption = $roles ? __( 'Folder access by role', 'filewarden' ) : __( 'Public access by folder', 'filewarden' );
+		$heading = $roles ? __( 'WordPress role', 'filewarden' ) : __( 'Read access', 'filewarden' );
+		$deep    = count( $path ) > 2;
 		if ( $deep ) {
 			echo '<p class="fw-folder-access-hint">' . esc_html__( 'Scroll horizontally to compare the folder levels.', 'filewarden' ) . '</p>';
 		}
-		echo '<div class="fw-folder-access-table"' . ( $deep ? ' tabindex="0" role="region" aria-label="' . esc_attr__( 'Folder access by role', 'filewarden' ) . '"' : '' ) . '>';
-		echo '<table><caption class="screen-reader-text">' . esc_html__( 'Folder access by role', 'filewarden' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'WordPress role', 'filewarden' ) . '</th>';
-		foreach ( array_reverse( $path, true ) as $depth => $folder ) {
+		echo '<div class="fw-folder-access-table"' . ( $deep ? ' tabindex="0" role="region" aria-label="' . esc_attr( $caption ) . '"' : '' ) . '>';
+		echo '<table><caption class="screen-reader-text">' . esc_html( $caption ) . '</caption><thead><tr><th scope="col">' . esc_html( $heading ) . '</th>';
+		foreach ( $columns as $depth => $folder ) {
 			$title = match ( $depth ) {
 				0       => __( 'Current folder', 'filewarden' ),
 				1       => __( 'Parent folder', 'filewarden' ),
 				default => __( 'Higher level', 'filewarden' ),
 			};
-			$sets[ $depth ] = 'roles' === $folder['policy']['type'] ? array_fill_keys( $folder['policy']['roles'], true ) : null;
 			echo '<th scope="col"><small>' . esc_html( $title ) . '</small>' . esc_html( $folder['name'] ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
+		if ( $roles ) {
+			self::role_rows( $columns, $roles );
+		} else {
+			echo '<tr><th scope="row">' . esc_html__( 'Everyone', 'filewarden' ) . '</th>';
+			foreach ( $columns as $folder ) {
+				if ( 'public' === $folder['policy']['type'] ) {
+					echo '<td><span class="fw-role-yes" aria-hidden="true">✓</span> ' . esc_html__( 'Public', 'filewarden' ) . '</td>';
+				} else {
+					echo '<td>' . esc_html__( 'Inherited', 'filewarden' ) . '</td>';
+				}
+			}
+			echo '</tr>';
+		}
+		echo '</tbody></table></div>';
+	}
+
+	/** Compare each role once by ID. Display duplicate names with their IDs.
+	 *
+	 * @param array $columns Authorized folders in display order, indexed by depth.
+	 * @param array $roles Unique role IDs across all folders.
+	 */
+	private static function role_rows( array $columns, array $roles ) {
+		$names  = array_map( array( AccessSummary::class, 'role_name' ), $roles );
+		$counts = array_count_values( $names );
+		$sets   = array();
+		foreach ( $columns as $depth => $folder ) {
+			$sets[ $depth ] = 'roles' === $folder['policy']['type'] ? array_fill_keys( $folder['policy']['roles'], true ) : null;
+		}
 		foreach ( $roles as $index => $role ) {
 			$name = $names[ $index ];
 			echo '<tr><th scope="row">' . esc_html( $name );
@@ -119,7 +146,7 @@ final class FolderAccess {
 			foreach ( $sets as $depth => $set ) {
 				if ( null === $set ) {
 					if ( 0 === $index ) {
-						$rule = $path[ $depth ]['policy'];
+						$rule = $columns[ $depth ]['policy'];
 						echo '<td rowspan="' . esc_attr( count( $roles ) ) . '">' . esc_html( 'inherit' === $rule['type'] ? __( 'Inherited', 'filewarden' ) : AccessSummary::label( $rule ) ) . '</td>';
 					}
 					continue;
@@ -132,6 +159,5 @@ final class FolderAccess {
 			}
 			echo '</tr>';
 		}
-		echo '</tbody></table></div>';
 	}
 }

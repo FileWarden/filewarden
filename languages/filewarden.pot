@@ -5661,3 +5661,24 @@ msgstr ""
 
 msgid "Import complete"
 msgstr ""
+
+msgid "By default, the subfolder inherits the parent folder’s access rules. You can restrict access further."
+msgstr ""
+
+msgid "Creation not confirmed. Check the parent folder before trying again."
+msgstr ""
+
+msgid "Request refused. Refresh the page and check your session, permissions and server security logs."
+msgstr ""
+
+msgid "Check the folder name and select at least one role if access is restricted to selected roles."
+msgstr ""
+
+msgid "Public access by folder"
+msgstr ""
+
+msgid "Read access"
+msgstr ""
+
+msgid "Everyone"
+msgstr ""

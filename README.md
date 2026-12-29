@@ -11,15 +11,16 @@
 </p>
 
 <p align="center"><strong>Français</strong> · <a href="https://github.com/FileWarden/filewarden/blob/main/README.en.md">English</a><br />
-<a href="https://github.com/FileWarden/filewarden/releases/latest">Télécharger la version stable</a> · <a href="https://filewarden.org/docs/index.html">Documentation</a> · <a href="docs/validation/v1.2.0.md">Rapport de tests</a> · <a href="https://github.com/FileWarden/filewarden/issues">Signaler un problème</a></p>
+<a href="https://github.com/FileWarden/filewarden/releases/latest">Télécharger la version stable</a> · <a href="https://filewarden.org/docs/index.html">Documentation</a> · <a href="docs/validation/v1.2.1.md">Rapport de tests</a> · <a href="https://github.com/FileWarden/filewarden/issues">Signaler un problème</a></p>
 
 FileWarden est une extension WordPress libre qui permet de classer des documents privés, de publier un dossier sur une page, d’envoyer un fichier par lien temporaire ou d’en recevoir d’un partenaire. Les fichiers sont hébergés sur votre serveur. Vous choisissez qui peut les consulter.
 
-**[Télécharger le ZIP installable](https://github.com/FileWarden/filewarden/releases/latest)** · [Évolutions de la 1.2.0](docs/releases/v1.2.0.md) · [Guides du projet](https://filewarden.org/docs/index.html)
+**[Télécharger le ZIP installable](https://github.com/FileWarden/filewarden/releases/latest)** · [Évolutions de la 1.2.1](docs/releases/v1.2.1.md) · [Guides du projet](https://filewarden.org/docs/index.html)
 
 ## Dans la Bibliothèque
 
-- **Qui peut lire ce dossier ?** La pastille résume les conditions d’accès. Ouvrez **Comprendre l’accès** pour comparer les règles du dossier et de ses parents. Quand elles se croisent, le tableau montre les conditions à réunir, y compris pour un compte qui cumule plusieurs rôles.
+- **Qui peut lire ce dossier ?** La pastille résume les conditions d’accès. Ouvrez **Comprendre l’accès** pour comparer les règles du dossier et de ses parents. Quand elles se croisent, le tableau montre les conditions à réunir, y compris pour un compte qui cumule plusieurs rôles. Pour un dossier public, la ligne **Tout le monde** distingue l’accès public explicite de l’accès hérité.
+- **Créer un sous-dossier** ouvre une fenêtre dans le dossier courant. Saisissez un nom, gardez les droits hérités ou choisissez une règle plus restrictive. Dès que le serveur confirme la création, le nouveau sous-dossier apparaît dans le dossier parent.
 - **Ajouter des documents** ouvre une fenêtre dans le dossier courant. Vérifiez la destination et les droits, puis suivez chaque fichier. Le dossier se recharge quand tous les ajouts sont confirmés. Si un résultat reste incertain, vérifiez le dossier avant de renvoyer le fichier.
 
 ## Quatre usages

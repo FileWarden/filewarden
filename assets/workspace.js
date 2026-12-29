@@ -106,6 +106,101 @@
             sync(false);
         }
     }
+    const subfolder = workspace.querySelector('.fw-subfolder-dialog');
+    const create = workspace.querySelector('[data-fw-open-subfolder]');
+    if (create && typeof subfolder?.showModal === 'function' && window.fetch && window.FormData) {
+        const form = subfolder.querySelector('form');
+        const name = form.elements.namedItem('name');
+        const policy = form.elements.namedItem('policy_type');
+        const error = form.querySelector('[role=alert]');
+        const submit = form.querySelector('[type=submit]');
+        const dismiss = subfolder.querySelectorAll('[data-fw-cancel-subfolder]');
+        const action = new URL(form.getAttribute('action'), location.href);
+        const destination = new URL(subfolder.dataset.folderUrl, location.href);
+        const dirty = () => name.value || policy.value !== 'inherit' || form.querySelector('[name="roles[]"]:checked');
+        let busy = false;
+        let uncertain = false;
+        const guard = event => {
+            if (busy || dirty()) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        };
+        const close = () => {
+            window.removeEventListener('beforeunload', guard);
+            subfolder.close();
+            create.focus({ preventScroll: true });
+        };
+        const cancel = event => {
+            event.preventDefault();
+            if (busy || (dirty() && !window.confirm(globalThis.filewardenWorkspace.leave))) return;
+            close();
+            if (uncertain) {
+                location.replace(destination.href);
+                return;
+            }
+            form.reset();
+            policy.dispatchEvent(new Event('change'));
+            error.textContent = '';
+        };
+        create.setAttribute('aria-haspopup', 'dialog');
+        create.addEventListener('click', event => {
+            if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            if (destination.origin !== location.origin || action.origin !== location.origin) return;
+            event.preventDefault();
+            if (subfolder.open) return;
+            subfolder.showModal();
+            name.focus({ preventScroll: true });
+            subfolder.querySelector('.fw-task').scrollTop = 0;
+            window.addEventListener('beforeunload', guard);
+        });
+        subfolder.addEventListener('cancel', cancel);
+        dismiss.forEach(button => button.addEventListener('click', cancel));
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (busy || uncertain) return;
+            const fields = new URLSearchParams(new FormData(form));
+            fields.set('fw_dialog', '1');
+            busy = true;
+            error.textContent = '';
+            form.setAttribute('aria-busy', 'true');
+            form.inert = true;
+            dismiss.forEach(button => { button.disabled = true; });
+            submit.disabled = true;
+            try {
+                const response = await fetch(action, {
+                    method: 'POST', credentials: 'same-origin', mode: 'same-origin', redirect: 'error',
+                    body: fields, signal: AbortSignal.timeout?.(45000)
+                });
+                if (response.status === 401 || response.status === 403) {
+                    error.textContent = error.dataset.forbidden;
+                } else {
+                    const result = response.ok && await response.json();
+                    if (result?.saved === true && typeof result.feedback === 'string' && /^[a-zA-Z0-9]{10}$/.test(result.feedback)) {
+                        destination.searchParams.set('result', 'success');
+                        destination.searchParams.set('fw_operation', 'folder');
+                        destination.searchParams.set('fw_feedback', result.feedback);
+                        close();
+                        location.replace(destination.href);
+                        return;
+                    }
+                    if (typeof result?.error !== 'string' || !result.error) throw new Error();
+                    error.textContent = result.error;
+                }
+            } catch {
+                // A missing acknowledgement can follow a committed write. Never replay it blindly.
+                uncertain = true;
+                error.textContent = error.dataset.unconfirmed;
+            } finally {
+                busy = false;
+                form.inert = false;
+                form.removeAttribute('aria-busy');
+                dismiss.forEach(button => { button.disabled = false; });
+                submit.disabled = uncertain;
+                if (subfolder.open) error.focus();
+            }
+        });
+    }
     const heading = workspace.querySelector('.fw-inspector h2');
 
     // Rule notes are attached to each relevant row and never change its ACL.
@@ -140,7 +235,7 @@
     // Keep entered fields when a navigation is cancelled, without trapping POSTs.
     let dirty = false;
     workspace.querySelectorAll('.fw-task form').forEach(form => {
-        if (form.closest('.fw-upload-dialog')) return; // The modal tracks its own selection and in-flight requests.
+        if (form.closest('.fw-creation-dialog')) return; // Each dialog guards its own unsaved work.
         form.addEventListener('input', () => { dirty = true; });
         form.addEventListener('change', () => { dirty = true; });
         form.addEventListener('submit', () => { dirty = false; }, true);

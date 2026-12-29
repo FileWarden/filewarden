@@ -4,15 +4,16 @@
 <p align="center"><strong>Your files. Your control.</strong><br />Private document management and controlled folder publishing for WordPress.</p>
 
 <p align="center"><a href="README.md">Français</a> · <strong>English</strong><br />
-<a href="https://github.com/FileWarden/filewarden/releases/latest">Download the stable release</a> · <a href="https://filewarden.org/docs/index.en.html">Documentation</a> · <a href="docs/validation/v1.2.0.md">Validation report</a></p>
+<a href="https://github.com/FileWarden/filewarden/releases/latest">Download the stable release</a> · <a href="https://filewarden.org/docs/index.en.html">Documentation</a> · <a href="docs/validation/v1.2.1.md">Validation report</a></p>
 
 FileWarden is an open-source WordPress plugin for organizing private documents, publishing a folder on a page, sharing files through temporary links and collecting files from partners. The files stay on your server. You decide who can read them.
 
-**[Download the installable ZIP](https://github.com/FileWarden/filewarden/releases/latest)** · [What's new in 1.2.0](docs/releases/v1.2.0.md) · [Project guides](https://filewarden.org/docs/index.en.html)
+**[Download the installable ZIP](https://github.com/FileWarden/filewarden/releases/latest)** · [What's new in 1.2.1](docs/releases/v1.2.1.md) · [Project guides](https://filewarden.org/docs/index.en.html)
 
 ## In the Library
 
-- **Who can read this folder?** Open the access summary to compare the rules of the current folder and its parents. When role lists overlap, the table shows which conditions an account must meet, including accounts with more than one role.
+- **Who can read this folder?** Open the access summary to compare the rules of the current folder and its parents. When role lists overlap, the table shows which conditions an account must meet, including accounts with more than one role. For public folders, the **Everyone** row shows where public access was set and where it was inherited.
+- **Create subfolder** opens a dialog in the current folder. Enter a name, keep inherited permissions or select a more restrictive rule. Once the server confirms creation, the parent folder refreshes to show the new subfolder.
 - **Add documents** opens a dialog in the current folder. Check the destination and permissions, then follow each file’s progress. The folder refreshes when all additions are confirmed. If an outcome is uncertain, check the folder before sending the file again.
 
 ## What you can do

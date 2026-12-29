@@ -257,6 +257,9 @@ final class AdminWorkspace {
 				if ( isset( $tasks['add'] ) && ( ! $overview || 'all' !== $this->input( 'scope' ) ) ) {
 					$this->import_dialog( $this->folder ? $current['name'] : __( 'Documents to classify', 'filewarden' ) );
 				}
+				if ( $this->folder && isset( $tasks['folder'] ) ) {
+					$this->subfolder_dialog( $current['name'] );
+				}
 			} elseif ( 'add' === $this->tab ) {
 				echo '<section class="fw-task"><h2>' . esc_html__( 'Add documents', 'filewarden' ) . '</h2><p>' . esc_html__( 'Choose a source, then check the destination and access rules.', 'filewarden' ) . '</p>';
 				try {
@@ -269,8 +272,7 @@ final class AdminWorkspace {
 				echo '</section>';
 			} else {
 				echo '<section class="fw-task"><h2>' . esc_html( ! $this->folder && ! $has_folders ? __( 'Create your first folder', 'filewarden' ) : __( 'Create folder', 'filewarden' ) ) . '</h2>';
-				$this->ui->form_start( 'folder' );
-				echo '<p><label for="fw-name">' . esc_html__( 'Folder name', 'filewarden' ) . '</label><input id="fw-name" name="name" maxlength="255" required></p>';
+				$this->start_folder_form();
 				if ( $this->folder ) {
 					$this->ui->policy_fields( 'folder', $this->folder );
 				} else {
@@ -331,7 +333,7 @@ final class AdminWorkspace {
 			) . '"><span class="fw-action-icon fw-icon-file-plus-2" aria-hidden="true"></span>' . esc_html__( 'Add documents', 'filewarden' ) . '</a>';
 		}
 		if ( $this->folder && isset( $tasks['folder'] ) ) {
-			echo '<a class="button" href="' . esc_url(
+			echo '<a class="button" data-fw-open-subfolder href="' . esc_url(
 				$this->url(
 					array(
 						'tab'   => 'folder',
@@ -350,13 +352,40 @@ final class AdminWorkspace {
 	 * @param string $destination Name of the authorized folder.
 	 */
 	private function import_dialog( $destination ) {
-		echo '<dialog class="fw-upload-dialog" aria-labelledby="fw-import-title" aria-describedby="fw-import-destination">';
+		echo '<dialog class="fw-upload-dialog fw-creation-dialog" aria-labelledby="fw-import-title" aria-describedby="fw-import-destination">';
 		echo '<header class="fw-editor-heading"><div><h2 id="fw-import-title" tabindex="-1">' . esc_html__( 'Add documents', 'filewarden' ) . '</h2>';
 		echo '<p id="fw-import-destination"><span class="fw-action-icon fw-icon-folder-open" aria-hidden="true"></span>' . esc_html__( 'Destination', 'filewarden' ) . ' · <strong>' . esc_html( $destination ) . '</strong></p></div>';
 		echo '<button type="button" class="button fw-modal-close" data-fw-cancel-import aria-label="' . esc_attr__( 'Close', 'filewarden' ) . '">×</button></header>';
 		echo '<section class="fw-task">';
 		$this->ui->document_form( $this->folder, true, true );
 		echo '</section></dialog>';
+	}
+
+	/** Share the name field and the existing folder operation with the standalone task. */
+	private function start_folder_form() {
+		$this->ui->form_start( 'folder' );
+		echo '<p><label for="fw-name">' . esc_html__( 'Folder name', 'filewarden' ) . '</label><input id="fw-name" type="text" name="name" maxlength="255" required></p>';
+	}
+
+	/**
+	 * Keep the current parent explicit without querying the whole tree on every listing.
+	 *
+	 * @param string $parent_name Name of the authorized parent.
+	 */
+	private function subfolder_dialog( $parent_name ) {
+		echo '<dialog class="fw-subfolder-dialog fw-creation-dialog" aria-labelledby="fw-subfolder-title" aria-describedby="fw-subfolder-parent" data-folder-url="' . esc_url( $this->folder_url( $this->folder ) ) . '">';
+		echo '<header class="fw-editor-heading"><div><h2 id="fw-subfolder-title">' . esc_html__( 'Create subfolder', 'filewarden' ) . '</h2>';
+		echo '<p id="fw-subfolder-parent"><span class="fw-action-icon fw-icon-folder-open" aria-hidden="true"></span>' . esc_html__( 'Parent folder', 'filewarden' ) . ' · <strong>' . esc_html( $parent_name ) . '</strong></p></div>';
+		echo '<button type="button" class="button fw-modal-close" data-fw-cancel-subfolder aria-label="' . esc_attr__( 'Close', 'filewarden' ) . '">×</button></header>';
+		echo '<section class="fw-task">';
+		$this->start_folder_form();
+		echo '<input type="hidden" name="folder_id" value="' . esc_attr( $this->folder ) . '">';
+		$this->ui->policy_controls( 'subfolder', array( 'type' => 'inherit' ), true );
+		echo '<p class="description">' . esc_html__( 'By default, the subfolder inherits the parent folder’s access rules. You can restrict access further.', 'filewarden' ) . '</p>';
+		echo '<p role="alert" tabindex="-1" data-unconfirmed="' . esc_attr__( 'Creation not confirmed. Check the parent folder before trying again.', 'filewarden' ) . '" data-forbidden="' . esc_attr__( 'Request refused. Refresh the page and check your session, permissions and server security logs.', 'filewarden' ) . '"></p>';
+		echo '<p class="submit"><button type="button" class="button" data-fw-cancel-subfolder>' . esc_html__( 'Cancel', 'filewarden' ) . '</button>';
+		echo '<button class="button button-primary" type="submit"><span class="fw-action-icon fw-icon-folder-plus" aria-hidden="true"></span>' . esc_html__( 'Create subfolder', 'filewarden' ) . '</button></p>';
+		echo '</form></section></dialog>';
 	}
 
 	/** Restore the selected folder or welcome after cancelling a creation form. */

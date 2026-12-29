@@ -30,6 +30,12 @@ Le chiffrement des sauvegardes et les transactions SQL ne rendent pas les fichie
 
 Le JS améliore les formulaires et interfaces existants ; le serveur reste autoritaire. Les routes REST utilisent `filewarden/v1` et les contenus passent par des routes protégées. Les fenêtres et cadres ne transmettent pas les documents à un service de visualisation externe.
 
+### Bibliothèque et accès aux dossiers
+
+« Comprendre l’accès » utilise le chemin déjà autorisé pour le fil d’Ariane. Le tableau d’un dossier public distingue les règles publiques explicites des niveaux qui héritent. Un parent restreint conserve la priorité même si un descendant a une règle publique. L’affichage ne participe jamais à la décision d’autorisation.
+
+La modale « Créer un sous-dossier » indique le parent courant et propose l’héritage. Le formulaire envoie la même opération que la page de création. Le serveur vérifie la session, le jeton du formulaire, les capacités et l’accès au parent avant l’enregistrement audité. La modale exige un parent non nul. Après confirmation, elle affiche le parent actualisé et la nouvelle carte. En cas de réponse incertaine, elle bloque le renvoi et invite à vérifier le parent. Sans JavaScript, le lien ouvre la page de création avec le sélecteur de parent.
+
 ## Maintenir cette référence
 
 Ne pas transformer une préparation documentaire en refactorisation des droits, du stockage ou de la migration. Toute évolution fonctionnelle suit un lot approuvé et sa recette. [Périmètre](specifications/requirements.md) · [Permissions](permissions.md) · [Sécurité](security.md) · [Tests](testing.md).
