@@ -3,7 +3,7 @@ Contributors: mikatchu
 Tags: documents, file management, access control
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -72,6 +72,11 @@ Use private GitHub vulnerability reporting at https://github.com/FileWarden/file
 
 == Changelog ==
 
+= 1.2.0 =
+* See how each folder contributes to access rules, including overlapping role lists. Permissions and inheritance stay unchanged.
+* Add documents in a dialog from the current folder. Review each file, add descriptions and undo removals before uploading.
+* See why individual files failed, retry eligible files and check the folder before repeating an unconfirmed upload.
+
 = 1.1.0 =
 * Verify database requirements in the setup wizard. Review and convert eligible WordPress tables individually in Diagnostic.
 * Move existing managed files into protected WordPress uploads with an administrator-confirmed, resumable copy and verification.
@@ -87,6 +92,9 @@ Use private GitHub vulnerability reporting at https://github.com/FileWarden/file
 * First stable release based on RC5, with guided setup and encryption by default in custom private storage.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Back up your database, configuration, keys and files together. When upgrading from 1.1.0, your folder permissions and storage settings stay in place. Check the destination before retrying an unconfirmed upload.
 
 = 1.1.0 =
 Back up the database, keys and files together. Pause writes, allow space for a second copy, and complete any managed storage migration in Settings > Storage and security.

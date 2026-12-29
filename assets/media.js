@@ -11,9 +11,21 @@ document.addEventListener('DOMContentLoaded', () => {
 	picker.on('select', () => {
 		const attachment = picker.state().get('selection').first();
 		if (attachment) {
-			document.getElementById('fw-media-id').value = attachment.id;
+			const id = document.getElementById('fw-media-id');
+			id.value = attachment.id;
 			document.getElementById('fw-media-title').textContent = attachment.get('filename');
+			id.dispatchEvent(new Event('change', { bubbles: true }));
 		}
 	});
-	button.addEventListener('click', () => picker.open());
+	// WordPress mounts its picker under body, outside the native dialog's focus scope.
+	const dialog = button.closest('.fw-upload-dialog');
+	picker.on('close', () => {
+		if (!dialog || dialog.open || !dialog.isConnected) return;
+		dialog.showModal();
+		button.focus();
+	});
+	button.addEventListener('click', () => {
+		if (dialog?.open) dialog.close();
+		picker.open();
+	});
 });

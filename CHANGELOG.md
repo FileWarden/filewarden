@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.2.0
+
+### Library
+
+- Explain folder access with a compact badge and a table of inherited and local rules. Distinguish roles that have the same display name. Show multiple conditions when a count would misrepresent access for users with several roles. Existing permissions and inheritance are unchanged.
+- Add documents from the computer or WordPress Media Library without leaving the folder. Support drag and drop, optional descriptions and undo for removals. Keep the standalone form available.
+- Show a single batch summary and a reason and next step for each failed file. Keep completed items, retry only eligible items and flag uncertain outcomes for a manual check.
+- Close the dialog once all additions are confirmed and reload the destination without stale filters. Protect an unfinished selection from accidental dismissal and support keyboard navigation.
+
+### Verification
+
+- Cover access summaries, import outcomes, interrupted requests, partial success and Media Library uploads. Include upgrades from 1.1.0 in the WordPress test matrix.
+- Refresh the bundled English and French translations. This release keeps database schema 9.
+
+## 1.1.0
+
+- Add guided InnoDB conversion and resumable migration to protected managed storage. Improve prerequisites, sharing links, request checks and asset loading.
+
+## 1.0.1
+
+- Improve folder navigation, document previews, PDF startup, publishing and the Send picker. Clarify temporary blocking settings.
+
+## 1.0.0
+
+- First stable release with guided setup and encryption by default in custom private storage.
+
 ## 1.0.0-rc.2 — local security review, 2026-11-29
 
 - Roll back document/folder mutations and plugin setting changes if required audit writes fail; nested operations use savepoints instead of prematurely committing a selection.

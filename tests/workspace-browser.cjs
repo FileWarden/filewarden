@@ -99,8 +99,11 @@ module.exports = async ({ page, context, base, fixture, name }) => {
     await page.locator('.fw-creation-actions').getByRole('link', { name: 'Add documents', exact: true }).click();
     await page.locator('form[data-filewarden-upload]').waitFor({ state: 'visible' });
     assert.equal(await page.locator('form[data-filewarden-upload]').count(), 1);
-    assert.equal(await page.locator('.filewarden-documents').count(), 0);
+    assert.ok(await page.locator('.fw-upload-dialog[open]').isVisible());
+    assert.equal(page.url(), workspaceURL);
     await page.screenshot({ path: 'build/screenshots/workspace-add-' + name + '.png', fullPage: true });
+    await page.keyboard.press('Escape');
+    await page.locator('.fw-upload-dialog').waitFor({ state: 'hidden' });
     await page.locator('.fw-creation-actions').getByRole('link', { name: 'Create subfolder', exact: true }).click();
     await page.locator('#fw-name').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#fw-name').count(), 1);

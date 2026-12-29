@@ -223,10 +223,18 @@ final class DocumentService {
 	 * @return mixed Operation result.
 	 */
 	public function upload( array $file, $folder, $policy, array $options = array() ) {
-		if ( in_array( $file['error'] ?? null, array( UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE ), true ) ) {
-			throw new \InvalidArgumentException( 'Upload exceeds server limit.' );
+		if ( UPLOAD_ERR_OK !== ( $file['error'] ?? null ) ) {
+			$reason = match ( $file['error'] ?? null ) {
+				UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Upload exceeds server limit.',
+				UPLOAD_ERR_PARTIAL => 'Incomplete upload.',
+				UPLOAD_ERR_NO_TMP_DIR, UPLOAD_ERR_CANT_WRITE => 'Temporary upload storage unavailable.',
+				UPLOAD_ERR_EXTENSION => 'Upload stopped by PHP extension.',
+				default => 'Invalid upload.',
+			};
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Fixed internal messages mapped by the controller.
+			throw new \InvalidArgumentException( $reason );
 		}
-		if ( ! isset( $file['error'], $file['tmp_name'], $file['name'] ) || UPLOAD_ERR_OK !== $file['error'] || ! is_string( $file['tmp_name'] ) || ! is_string( $file['name'] ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
+		if ( ! isset( $file['tmp_name'], $file['name'] ) || ! is_string( $file['tmp_name'] ) || ! is_string( $file['name'] ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
 			throw new \InvalidArgumentException( 'Invalid upload.' );
 		}
 		return $this->store( $file, $folder, $policy, $options );
@@ -332,8 +340,17 @@ final class DocumentService {
 		}
 		$size  = FileIO::attempt( fn() => filesize( $file['tmp_name'] ) );
 		$limit = min( max( 1, (int) get_option( 'filewarden_upload_mb', 50 ) ) * MB_IN_BYTES, wp_max_upload_size() );
-		if ( '' === $name || strlen( $name ) > 255 || false === $size || $size < 1 || $size > $limit ) {
-			throw new \InvalidArgumentException( 'Invalid filename or file size.' );
+		if ( '' === $name || strlen( $name ) > 255 ) {
+			throw new \InvalidArgumentException( 'Invalid filename.' );
+		}
+		if ( false === $size ) {
+			throw new \InvalidArgumentException( 'Invalid upload.' );
+		}
+		if ( $size < 1 ) {
+			throw new \InvalidArgumentException( 'Empty file.' );
+		}
+		if ( $size > $limit ) {
+			throw new \InvalidArgumentException( 'Upload exceeds server limit.' );
 		}
 		$extension = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
 		$mime      = FileIO::attempt( fn() => ImportPolicy::mime( $file['tmp_name'], $extension ) );

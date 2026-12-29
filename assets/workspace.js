@@ -140,6 +140,7 @@
     // Keep entered fields when a navigation is cancelled, without trapping POSTs.
     let dirty = false;
     workspace.querySelectorAll('.fw-task form').forEach(form => {
+        if (form.closest('.fw-upload-dialog')) return; // The modal tracks its own selection and in-flight requests.
         form.addEventListener('input', () => { dirty = true; });
         form.addEventListener('change', () => { dirty = true; });
         form.addEventListener('submit', () => { dirty = false; }, true);

@@ -29,13 +29,15 @@ module.exports=async({context,base,name,fixture})=>{
   assert.equal(await page.locator('.fw-breadcrumbs [aria-current=page]').textContent(),'V17 nested folder');
   const searchTop=await page.locator('.fw-search').evaluate(el=>el.getBoundingClientRect().top);
   assert.ok(await page.locator('.fw-creation-actions').evaluate(el=>el.getBoundingClientRect().top>=el.previousElementSibling.getBoundingClientRect().bottom));
-  await Promise.all([page.waitForNavigation(),page.locator('.fw-creation-actions a[href*="tab=add"]').click({noWaitAfter:true})]);await ready();
+  await page.locator('.fw-creation-actions a[href*="tab=add"]').click();
+  await page.locator('.fw-upload-dialog[open]').waitFor();
   assert.equal(await page.locator('form[data-filewarden-upload] input[name=folder_id]').inputValue(),String(fixture.v17_child_id));
   assert.equal(await page.locator('#document-parent').count(),0);
   assert.ok(Math.abs(await page.locator('.fw-search').evaluate(el=>el.getBoundingClientRect().top)-searchTop)<1);
   assert.equal(await page.locator('.fw-format-notice details').getAttribute('open'),null);
   await page.screenshot({path:`build/screenshots/v17-inline-add-${name}.png`,fullPage:true});
-  await Promise.all([page.waitForNavigation(),page.locator('.fw-task-cancel').click({noWaitAfter:true})]);await ready();
+  await page.locator('.fw-upload-dialog .fw-modal-close').click();
+  await page.locator('.fw-upload-dialog').waitFor({state:'hidden'});
   await Promise.all([page.waitForNavigation(),page.locator('.fw-tree-create').click({noWaitAfter:true})]);await ready();
   assert.equal(await page.locator('form:has(#fw-name) input[name=folder_id]').inputValue(),'0');
   assert.equal(await page.locator('#folder-parent').count(),0);

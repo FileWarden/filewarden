@@ -10,6 +10,15 @@ namespace FileWarden;
 /** Describe stored policies without implying that inheritance is bypassed. */
 final class AccessSummary {
 
+	/** Translate a registered role without confusing its display name with its ID.
+	 *
+	 * @param string $slug WordPress role ID.
+	 * @return string Unescaped label.
+	 */
+	public static function role_name( $slug ) {
+		return isset( wp_roles()->roles[ $slug ] ) ? translate_user_role( wp_roles()->roles[ $slug ]['name'] ) : $slug;
+	}
+
 	/**
 	 * Describe one rule. Escape at the output boundary.
 	 *
@@ -33,7 +42,7 @@ final class AccessSummary {
 					if ( ! is_string( $slug ) ) {
 						return __( 'Access unavailable', 'filewarden' );
 					}
-					$roles[] = isset( wp_roles()->roles[ $slug ] ) ? translate_user_role( wp_roles()->roles[ $slug ]['name'] ) : $slug;
+					$roles[] = self::role_name( $slug );
 				}
 				return __( 'Selected roles:', 'filewarden' ) . ' ' . implode( ', ', $roles );
 			default:

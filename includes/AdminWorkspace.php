@@ -200,18 +200,25 @@ final class AdminWorkspace {
 			echo '</aside><section class="fw-content">';
 			$parent = null;
 			if ( ! $overview ) {
-				$parent = $this->breadcrumbs();
+				$path   = $this->breadcrumbs();
+				$parent = $path ? ( $path[1] ?? array( 'id' => 0 ) ) : null;
 				echo '<div class="fw-folder-heading"><div class="fw-folder-title"><h2>' . esc_html( $current['name'] ) . '</h2>';
 				if ( $this->folder ) {
 					LibraryConsole::rename_button( 'folder', $this->folder, $current['name'] );
 				}
-				echo '</div><div class="filewarden-access"><span class="filewarden-policy">' . esc_html( $this->folder ? AccessSummary::effective( $current, $this->service->repository )['label'] : __( 'Not published', 'filewarden' ) ) . '</span>';
+				echo '</div><div class="fw-folder-actions">';
 				if ( $this->folder && current_user_can( 'filewarden_manage_permissions' ) ) {
 					echo '<a class="button" href="' . esc_url( $this->url( array( 'panel' => 'folder_rights' ) ) ) . '"><span class="fw-action-icon fw-icon-shield-check" aria-hidden="true"></span>' . esc_html__( 'Edit access rules', 'filewarden' ) . '</a>';
 				}
 				if ( $this->folder && $this->can_action( 'delete_folder' ) ) {
 					echo '<a class="button" href="' . esc_url( $this->url( array( 'panel' => 'delete_folder' ) ) ) . '"><span class="fw-action-icon fw-icon-trash-2" aria-hidden="true"></span>' . esc_html__( 'Delete folder', 'filewarden' ) . '</a>'; }
-				echo '</div></div>';
+				echo '</div>';
+				if ( $this->folder ) {
+					FolderAccess::render( $path );
+				} else {
+					echo '<span class="filewarden-policy">' . esc_html__( 'Not published', 'filewarden' ) . '</span>';
+				}
+				echo '</div>';
 				$this->search_form();
 				$this->creation_actions( $tasks );
 			}
@@ -222,7 +229,7 @@ final class AdminWorkspace {
 					if ( isset( $tasks['folder'] ) ) {
 						echo '<a class="button button-primary" href="' . esc_url( $this->url( array( 'tab' => 'folder' ) ) ) . '"><span class="fw-action-icon fw-icon-folder-plus" aria-hidden="true"></span>' . esc_html__( 'Create folder', 'filewarden' ) . '</a>'; }
 					if ( isset( $tasks['add'] ) ) {
-						echo '<a class="button fw-button-accent" href="' . esc_url(
+						echo '<a class="button fw-button-accent" data-fw-open-import href="' . esc_url(
 							$this->url(
 								array(
 									'tab'        => 'add',
@@ -246,6 +253,9 @@ final class AdminWorkspace {
 						echo '</section></div>';
 					}
 					$this->listing_footer();
+				}
+				if ( isset( $tasks['add'] ) && ( ! $overview || 'all' !== $this->input( 'scope' ) ) ) {
+					$this->import_dialog( $this->folder ? $current['name'] : __( 'Documents to classify', 'filewarden' ) );
 				}
 			} elseif ( 'add' === $this->tab ) {
 				echo '<section class="fw-task"><h2>' . esc_html__( 'Add documents', 'filewarden' ) . '</h2><p>' . esc_html__( 'Choose a source, then check the destination and access rules.', 'filewarden' ) . '</p>';
@@ -311,7 +321,7 @@ final class AdminWorkspace {
 	private function creation_actions( array $tasks ) {
 		echo '<div class="fw-creation-actions">';
 		if ( isset( $tasks['add'] ) ) {
-			echo '<a class="button button-primary" href="' . esc_url(
+			echo '<a class="button button-primary" data-fw-open-import href="' . esc_url(
 				$this->url(
 					array(
 						'tab'   => 'add',
@@ -333,6 +343,22 @@ final class AdminWorkspace {
 		echo '</div>';
 	}
 
+	/**
+	 * Reuse the contextual form. The link still serves the standalone task without JS.
+	 * Storage checks run on submission, never on a read-only folder listing.
+	 *
+	 * @param string $destination Name of the authorized folder.
+	 */
+	private function import_dialog( $destination ) {
+		echo '<dialog class="fw-upload-dialog" aria-labelledby="fw-import-title" aria-describedby="fw-import-destination">';
+		echo '<header class="fw-editor-heading"><div><h2 id="fw-import-title" tabindex="-1">' . esc_html__( 'Add documents', 'filewarden' ) . '</h2>';
+		echo '<p id="fw-import-destination"><span class="fw-action-icon fw-icon-folder-open" aria-hidden="true"></span>' . esc_html__( 'Destination', 'filewarden' ) . ' · <strong>' . esc_html( $destination ) . '</strong></p></div>';
+		echo '<button type="button" class="button fw-modal-close" data-fw-cancel-import aria-label="' . esc_attr__( 'Close', 'filewarden' ) . '">×</button></header>';
+		echo '<section class="fw-task">';
+		$this->ui->document_form( $this->folder, true, true );
+		echo '</section></dialog>';
+	}
+
 	/** Restore the selected folder or welcome after cancelling a creation form. */
 	private function cancel_task() {
 		echo '<a class="fw-task-cancel" href="' . esc_url(
@@ -347,7 +373,7 @@ final class AdminWorkspace {
 
 	/** Resolve only authorized ancestors; never expose an unreadable parent.
 	 *
-	 * @return array|null Immediate authorized parent, virtual root, or null on incomplete ancestry.
+	 * @return array|null Authorized folder path, current folder first, or null on incomplete ancestry.
 	 */
 	private function breadcrumbs() {
 		$path  = array();
@@ -377,7 +403,7 @@ final class AdminWorkspace {
 			echo '</li>';
 		}
 		echo '</ol></nav>';
-		return $path[1] ?? array( 'id' => 0 );
+		return $path;
 	}
 
 	/** Render the one-level navigation using the same readable folders as the tree.
@@ -436,6 +462,9 @@ final class AdminWorkspace {
 			return; }
 		$message = $success ? __( 'Operation completed.', 'filewarden' ) : __( 'Operation refused. Check your permissions, the destination, filename and storage settings.', 'filewarden' );
 		$message = $messages[ $result ] ?? $message;
+		if ( $success && 'import_selection' === $this->input( 'fw_operation' ) ) {
+			$message = __( 'The selection was saved and verified in this folder.', 'filewarden' );
+		}
 		if ( 'policy_saved' === $result ) {
 			$message = __( 'Access rules saved. The most restrictive rules apply immediately.', 'filewarden' );
 		} elseif ( 'duplicate' === $result ) {
@@ -474,6 +503,7 @@ final class AdminWorkspace {
 		return match ( $this->input( 'fw_operation' ) ) {
 			'folder' => __( 'Folder created', 'filewarden' ),
 			'upload', 'import' => __( 'Document added', 'filewarden' ),
+			'import_selection' => __( 'Import complete', 'filewarden' ),
 			'folder_policy', 'document_policy' => __( 'Access rules saved', 'filewarden' ),
 			'move' => __( 'Document moved', 'filewarden' ),
 			'copy' => __( 'Document copied', 'filewarden' ),

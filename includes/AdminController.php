@@ -153,30 +153,6 @@ final class AdminController {
 		wp_enqueue_script( 'filewarden-workspace', plugins_url( 'assets/workspace.js', FILEWARDEN_PATH . 'filewarden.php' ), array( 'filewarden-notices' ), self::asset_version( 'assets/workspace.js' ), true );
 		wp_localize_script( 'filewarden-workspace', 'filewardenWorkspace', array( 'leave' => __( 'Leave this form without saving your changes?', 'filewarden' ) ) );
 		wp_enqueue_script( 'filewarden-upload', plugins_url( 'assets/admin.js', FILEWARDEN_PATH . 'filewarden.php' ), array( 'filewarden-notices' ), self::asset_version( 'assets/admin.js' ), true );
-		wp_enqueue_script( 'filewarden-upload-queue', plugins_url( 'assets/upload-queue.js', FILEWARDEN_PATH . 'filewarden.php' ), array( 'filewarden-upload' ), self::asset_version( 'assets/upload-queue.js' ), true );
-		wp_localize_script(
-			'filewarden-upload-queue',
-			'filewardenQueue',
-			array(
-				'description'   => __( 'Description (optional)', 'filewarden' ),
-				'duplicate'     => __( 'This document already exists', 'filewarden' ),
-				'duplicateHelp' => __( 'A file with identical content is already available. You can keep an independent copy.', 'filewarden' ),
-				'viewExisting'  => __( 'View the existing document', 'filewarden' ),
-				'keepCopy'      => __( 'Import anyway', 'filewarden' ),
-				'importAs'      => __( 'Copy filename:', 'filewarden' ),
-				'remove'        => __( 'Remove from selection', 'filewarden' ),
-				'maxBytes'      => min( (int) get_option( 'filewarden_upload_mb', 50 ) * MB_IN_BYTES, wp_max_upload_size() ),
-				'allowAllTypes' => ImportPolicy::unrestricted(),
-				'kilobytes'     => __( 'KB', 'filewarden' ),
-				'invalid'       => __( 'Invalid extension, empty file or size limit exceeded.', 'filewarden' ),
-				'ready'         => __( 'Ready for server validation', 'filewarden' ),
-				'sending'       => __( 'Uploading and validating…', 'filewarden' ),
-				'saved'         => __( 'Saved and verified', 'filewarden' ),
-				'failed'        => __( 'Upload failed. Check the file, permissions and connection, then retry.', 'filewarden' ),
-				'savedTitle'    => __( 'Document added', 'filewarden' ),
-				'failedTitle'   => __( 'Document not added', 'filewarden' ),
-			)
-		);
 		wp_localize_script(
 			'filewarden-upload',
 			'filewardenUpload',
@@ -237,6 +213,7 @@ final class AdminController {
 		$page      = 'filewarden';
 		$created   = null;
 		$operation = '';
+		$queued    = false;
 		try {
 			$this->service->require_capability( 'filewarden_manage_settings' );
 			check_admin_referer( 'filewarden_admin' );
@@ -248,6 +225,7 @@ final class AdminController {
 				}
 				$operation = $source;
 			}
+			$queued = in_array( $operation, array( 'upload', 'import' ), true ) && isset( $_POST['fw_queue'] ) && '1' === $_POST['fw_queue'];
 			if ( 'database_repair' === $operation ) {
 				$page = 'filewarden-settings';
 				DatabaseUpgrade::repair( isset( $_POST['backup_confirmed'] ) && '1' === $_POST['backup_confirmed'] );
@@ -327,23 +305,23 @@ final class AdminController {
 					throw new \InvalidArgumentException( 'Invalid operation.' );
 				}
 			}
-			if ( in_array( $operation, array( 'upload', 'import' ), true ) && isset( $_POST['fw_queue'] ) && '1' === $_POST['fw_queue'] ) {
+			if ( $queued ) {
 				nocache_headers();
-				wp_send_json( array( 'saved' => true ) );
+				$response = array( 'saved' => true );
+				if ( isset( $_POST['fw_dialog'] ) && '1' === $_POST['fw_dialog'] ) {
+					$response['feedback'] = Notice::receipt( 'success', 'import_selection', $folder );
+				}
+				wp_send_json( $response );
 			}
 			$result = 'database_repair' === $operation ? 'database_repaired' : ( in_array( $operation, array( 'folder_policy', 'document_policy' ), true ) ? 'policy_saved' : 'success' );
 		} catch ( DuplicateContent $error ) {
 			nocache_headers();
-			if ( isset( $_POST['fw_queue'] ) && '1' === $_POST['fw_queue'] ) {
+			if ( $queued ) {
 				wp_send_json( array( 'duplicate' => $error->review ) );
 			}
 			set_transient( 'filewarden_duplicate_' . get_current_user_id(), $error->review, 5 * MINUTE_IN_SECONDS );
 			$result = 'duplicate';
 		} catch ( \UnexpectedValueException $error ) {
-			if ( in_array( $operation, array( 'upload', 'import' ), true ) && isset( $_POST['fw_queue'] ) && '1' === $_POST['fw_queue'] ) {
-				nocache_headers();
-				wp_send_json( array( 'error' => __( 'This filename is already used in this folder. Choose another name before importing. No existing document was replaced.', 'filewarden' ) ) );
-			}
 			$result = 'duplicate';
 		} catch ( \DomainException $error ) {
 			$result = 'Remove subfolders first.' === $error->getMessage() ? 'subfolders' : 'denied';
@@ -352,9 +330,9 @@ final class AdminController {
 				'Transactional storage required.', 'Transactional WordPress options required.' => 'transaction',
 				'Recovery transaction unavailable.', 'Recovery read failed.', 'Recovery write failed.', 'Folder deletion failed.', 'Recovery commit failed.', 'Recovery rules invalid.' => 'recovery',
 				'Destination rules changed. Review again.' => 'review',
-				'Invalid filename or file size.', 'Upload exceeds server limit.' => 'size',
+				'Empty file.', 'Upload exceeds server limit.' => 'size',
 				'Unsupported file type.', 'Invalid image.', 'Invalid PDF.' => 'format',
-				'Invalid upload.' => 'missing_file',
+				'Invalid upload.', 'Incomplete upload.', 'Temporary upload storage unavailable.', 'Upload stopped by PHP extension.' => 'missing_file',
 				'Active text content is not allowed.', 'Active spreadsheet formulas are not allowed.', 'Nested ZIP archives are not allowed.', 'Invalid ZIP container.', 'Archive entry limit exceeded.', 'Unsafe archive path.', 'Encrypted archives and symbolic links are not allowed.', 'Archive expansion limit exceeded.', 'Active archive content is not allowed.', 'Unreadable archive member.', 'Archive integrity check failed.', 'Unsupported Office container member.', 'Active Office content is not allowed.', 'Office container does not match its extension.', 'Invalid Office container.', 'Invalid Office XML.' => 'unsafe_file',
 				'ZIP validation requires the PHP ZIP extension.', 'Private archive inspection unavailable.', 'Archive inspection write failed.' => 'inspection',
 				'Media unavailable.', 'Media is not a readable local file in WordPress uploads.' => 'media',
@@ -375,6 +353,16 @@ final class AdminController {
 			};
 		} catch ( \Throwable $error ) {
 			$result = 'failed';
+		}
+		if ( $queued && isset( $error ) ) {
+			$code = ImportFeedback::code( $error, $result );
+			nocache_headers();
+			wp_send_json(
+				array(
+					'code'  => $code,
+					'error' => ImportFeedback::problems()[ $code ][1],
+				)
+			);
 		}
 		if ( 'database_repair' === $operation && 'database_repaired' !== $result ) {
 			$result = 'database_failed'; }
@@ -510,11 +498,64 @@ final class AdminController {
 	 *
 	 * @param int  $folder Current folder.
 	 * @param bool $contextual Whether the destination is fixed by the open folder.
+	 * @param bool $in_dialog Whether the form is embedded in the folder listing.
 	 */
-	public function document_form( $folder, $contextual = false ) {
+	public function document_form( $folder, $contextual = false, $in_dialog = false ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only preselection; the POST has its own nonce.
 		$id    = isset( $_GET['media_id'] ) ? absint( $_GET['media_id'] ) : 0;
 		$title = current_user_can( 'upload_files' ) && $id && 'attachment' === get_post_type( $id ) && current_user_can( 'edit_post', $id ) ? get_the_title( $id ) : '';
+		wp_enqueue_script( 'filewarden-upload-queue', plugins_url( 'assets/upload-queue.js', FILEWARDEN_PATH . 'filewarden.php' ), array( 'filewarden-upload' ), self::asset_version( 'assets/upload-queue.js' ), true );
+		wp_localize_script(
+			'filewarden-upload-queue',
+			'filewardenQueue',
+			array(
+				'description'   => __( 'Description (optional)', 'filewarden' ),
+				'duplicate'     => __( 'This document already exists', 'filewarden' ),
+				'duplicateHelp' => __( 'A file with identical content is already available. You can keep an independent copy.', 'filewarden' ),
+				'viewExisting'  => __( 'View the existing document', 'filewarden' ),
+				'keepCopy'      => __( 'Import anyway', 'filewarden' ),
+				'importAs'      => __( 'Copy filename:', 'filewarden' ),
+				'remove'        => __( 'Remove from selection', 'filewarden' ),
+				'maxBytes'      => min( max( 1, (int) get_option( 'filewarden_upload_mb', 50 ) ) * MB_IN_BYTES, wp_max_upload_size() ),
+				'allowAllTypes' => ImportPolicy::unrestricted(),
+				'icons'         => trailingslashit( plugins_url( 'assets/icons', FILEWARDEN_PATH . 'filewarden.php' ) ),
+				'locale'        => str_replace( '_', '-', Language::locale() ),
+				'formats'       => array_keys( FileValidator::MIMES ),
+				'folderUrl'     => add_query_arg(
+					array(
+						'page'       => 'filewarden',
+						'folder_id'  => $folder,
+						'collection' => $folder ? false : 'unfiled',
+					),
+					admin_url( 'admin.php' )
+				),
+				'problems'      => ImportFeedback::problems(),
+				'kilobytes'     => __( 'KB', 'filewarden' ),
+				'megabytes'     => __( 'MB', 'filewarden' ),
+				'bytes'         => __( 'bytes', 'filewarden' ),
+				'ready'         => __( 'Ready for server validation', 'filewarden' ),
+				'pending'       => __( 'To verify', 'filewarden' ),
+				'sending'       => __( 'Uploading and validating…', 'filewarden' ),
+				'saved'         => __( 'Saved and verified', 'filewarden' ),
+				'selection'     => __( 'Selected files', 'filewarden' ),
+				'file'          => __( 'file', 'filewarden' ),
+				'files'         => __( 'files', 'filewarden' ),
+				'undo'          => __( 'Undo removal', 'filewarden' ),
+				'removed'       => __( 'Removed from selection', 'filewarden' ),
+				'addNote'       => __( 'Description', 'filewarden' ),
+				'withNote'      => __( 'Description added', 'filewarden' ),
+				'retry'         => __( 'Retry', 'filewarden' ),
+				'verifyFolder'  => __( 'Check the folder', 'filewarden' ),
+				'discard'       => __( 'Close and discard the remaining selection? Files already added will stay in the folder.', 'filewarden' ),
+				'needsReview'   => __( 'Needs review', 'filewarden' ),
+				'notAdded'      => __( 'Not added', 'filewarden' ),
+				'unconfirmed'   => __( 'Not confirmed', 'filewarden' ),
+				/* translators: 1: number of successful uploads, 2: number of files selected. */
+				'added'         => __( 'Files added: %1$s of %2$s', 'filewarden' ),
+				/* translators: 1: selected file size, 2: effective upload limit. */
+				'overLimit'     => __( 'This file is %1$s. The limit is %2$s per file.', 'filewarden' ),
+			)
+		);
 		$this->form_start( 'add_document', true );
 		echo '<fieldset class="filewarden-sources"><legend>' . esc_html__( 'Choose a source', 'filewarden' ) . '</legend>';
 		echo '<label><input type="radio" name="source" value="upload"' . checked( ! $title, true, false ) . '><span class="fw-action-icon fw-icon-laptop-minimal" aria-hidden="true"></span>' . esc_html__( 'From my computer', 'filewarden' ) . '</label>';
@@ -532,21 +573,22 @@ final class AdminController {
 		echo '<fieldset data-filewarden-source="upload" class="fw-dropzone"><legend>' . esc_html__( 'Drop your documents here or select files', 'filewarden' ) . '</legend>';
 		/* translators: %s: effective maximum file size. */
 		echo '<p>' . esc_html( sprintf( __( 'Maximum file size: %s. Saving is confirmed only after storage and destination verification.', 'filewarden' ), size_format( min( max( 1, (int) get_option( 'filewarden_upload_mb', 50 ) ) * MB_IN_BYTES, wp_max_upload_size() ) ) ) ) . '</p>';
-		echo '<p><label for="fw-file">' . esc_html__( 'File', 'filewarden' ) . '</label> <input type="file" id="fw-file" name="file" ' . ( ImportPolicy::unrestricted() ? '' : 'accept=".pdf,.jpg,.jpeg,.png,.txt,.csv,.zip,.docx,.xlsx,.pptx,.odt,.ods,.odp"' ) . '></p><ul class="fw-upload-selection" aria-live="polite"></ul></fieldset>';
+		echo '<p><label for="fw-file">' . esc_html__( 'File', 'filewarden' ) . '</label> <input type="file" id="fw-file" name="file" ' . ( ImportPolicy::unrestricted() ? '' : 'accept=".pdf,.jpg,.jpeg,.png,.txt,.csv,.zip,.docx,.xlsx,.pptx,.odt,.ods,.odp"' ) . '></p></fieldset>';
 		if ( current_user_can( 'upload_files' ) ) {
 			echo '<fieldset data-filewarden-source="import"><legend>' . esc_html__( 'Choose an existing document', 'filewarden' ) . '</legend>';
 			echo '<p>' . esc_html__( 'FileWarden creates a protected copy. The original stays in WordPress Media and may remain publicly accessible.', 'filewarden' ) . '</p>';
 			echo '<input type="hidden" id="fw-media-id" name="media_id" value="' . esc_attr( $title ? $id : 0 ) . '">';
 			echo '<p><button type="button" class="button fw-button-accent" id="fw-media-picker"><span class="fw-action-icon fw-icon-library-big" aria-hidden="true"></span>' . esc_html__( 'Choose a media file', 'filewarden' ) . '</button> <span id="fw-media-title" role="status">' . esc_html( $title ) . '</span></p></fieldset>';
 		}
+		echo '<ul class="fw-upload-selection" hidden></ul>';
 		if ( $contextual ) {
 			echo '<input type="hidden" name="folder_id" value="' . esc_attr( $folder ) . '">';
-			$this->policy_controls( 'document', array( 'type' => 'inherit' ), true );
+			$this->policy_controls( $in_dialog ? 'fw-import' : 'document', array( 'type' => 'inherit' ), true );
 		} else {
 			$this->policy_fields( 'document', $folder );
 		}
 		echo '<details class="fw-import-description"><summary>' . esc_html__( 'Description (optional)', 'filewarden' ) . '</summary><label for="fw-import-description" class="screen-reader-text">' . esc_html__( 'Description (optional)', 'filewarden' ) . '</label><textarea id="fw-import-description" name="description" data-description rows="3"></textarea><output class="fw-description-count">0 / 400</output></details>';
-		$duplicate = get_transient( 'filewarden_duplicate_' . get_current_user_id() );
+		$duplicate = $in_dialog ? null : get_transient( 'filewarden_duplicate_' . get_current_user_id() );
 		$existing  = is_array( $duplicate ) ? $this->service->repository->document( $duplicate['uuid'] ?? '' ) : null;
 		if ( ! $existing || ! $this->service->permissions->can_read( $existing, wp_get_current_user() ) ) {
 			$duplicate = null;
@@ -558,7 +600,11 @@ final class AdminController {
 			}
 			echo '<div class="fw-warning"><strong>' . esc_html__( 'This document already exists', 'filewarden' ) . '</strong><p>' . esc_html( $duplicate['name'] ) . '</p><p>' . esc_html__( 'Select the same file again and submit to import an independent copy.', 'filewarden' ) . '</p><input type="hidden" name="duplicate_proof" value="' . esc_attr( $duplicate['proof'] ) . '"></div>';
 		}
-		echo '<p class="submit"><button class="button button-primary" type="submit" name="filewarden_save"><span class="fw-action-icon fw-icon-file-plus-2" aria-hidden="true"></span>' . esc_html__( 'Add to this folder', 'filewarden' ) . '</button></p>';
+		echo '<p class="submit">';
+		if ( $in_dialog ) {
+			echo '<button class="button" type="button" data-fw-cancel-import>' . esc_html__( 'Cancel', 'filewarden' ) . '</button>';
+		}
+		echo '<button class="button button-primary" type="submit" name="filewarden_save"><span class="fw-action-icon fw-icon-file-plus-2" aria-hidden="true"></span>' . esc_html__( 'Add to this folder', 'filewarden' ) . '</button></p>';
 		echo '</form>';
 	}
 

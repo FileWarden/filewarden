@@ -69,8 +69,9 @@ module.exports = async ({ page, context, base, fixture, name, filename }) => {
     await page.goto(publicFolder + '&tab=add');
     await page.locator('#fw-file').setInputFiles({ name: 'unsafe-' + uploadName + '.zip', mimeType: 'application/zip', buffer: Buffer.from(fixture.unsafe_zip_base64, 'base64') });
     await page.locator('[name=filewarden_save]').click();
-    await page.waitForURL(/result=unsafe_file/);
-    assert.ok((await page.locator('.fw-notice-error').textContent()).includes('Scripts, macros'));
+    await page.locator('.fw-upload-item[data-state=failed] .fw-queue-problem').waitFor();
+    assert.ok((await page.locator('.fw-queue-problem').textContent()).includes('Scripts, macros'));
+    assert.match(await page.locator('.fw-queue-report').textContent(), /0 of 1/);
     // Drop two files into the real drop target; a rejected member does not prevent a valid upload.
     await page.locator('.fw-dropzone').evaluate((zone, files) => {
         const transfer = new DataTransfer();

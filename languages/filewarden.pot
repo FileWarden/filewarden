@@ -5413,3 +5413,251 @@ msgstr ""
 
 msgid "Your encrypted files need to be migrated. Open Storage and security to copy and verify them before resuming file operations."
 msgstr ""
+
+msgid "Restricted access"
+msgstr ""
+
+msgid "Multiple conditions"
+msgstr ""
+
+msgid "Hide details"
+msgstr ""
+
+msgid "Anyone can read this folder, even without an account."
+msgstr ""
+
+msgid "You must be signed in to read this folder."
+msgstr ""
+
+msgid "Each column that lists roles requires a match. One account can meet these conditions with different roles."
+msgstr ""
+
+msgid "Any one of the checked roles is enough to read this folder."
+msgstr ""
+
+msgid "One role checked in every column that lists roles is enough to read this folder."
+msgstr ""
+
+msgid "Accounts with global read access can still read this folder."
+msgstr ""
+
+msgid "Folder access by role"
+msgstr ""
+
+msgid "Inherited"
+msgstr ""
+
+msgid "Role selected"
+msgstr ""
+
+msgid "Role not selected"
+msgstr ""
+
+#, php-format
+msgid "%s role"
+msgid_plural "%s roles"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Higher level"
+msgstr ""
+
+msgid "Scroll horizontally to compare the folder levels."
+msgstr ""
+
+msgid "Too large"
+msgstr ""
+
+msgid "The file exceeds the upload limit. Choose a smaller file."
+msgstr ""
+
+msgid "Empty file"
+msgstr ""
+
+msgid "This file contains no data. Check the original and select it again."
+msgstr ""
+
+msgid "Invalid name"
+msgstr ""
+
+msgid "Use a shorter filename with a valid extension."
+msgstr ""
+
+msgid "Name in use"
+msgstr ""
+
+msgid "Invalid format"
+msgstr ""
+
+msgid "Check the accepted formats and make sure the file contents match its extension."
+msgstr ""
+
+msgid "Content refused"
+msgstr ""
+
+msgid "Inspection unavailable"
+msgstr ""
+
+msgid "Media unavailable"
+msgstr ""
+
+msgid "Invalid description"
+msgstr ""
+
+msgid "Check the description and keep it within 400 characters."
+msgstr ""
+
+msgid "Check settings"
+msgstr ""
+
+msgid "Check your access to this folder and your permission to add documents."
+msgstr ""
+
+msgid "File missing"
+msgstr ""
+
+msgid "Incomplete transfer"
+msgstr ""
+
+msgid "Only part of this file reached the server. Check your connection and retry."
+msgstr ""
+
+msgid "Temporary storage"
+msgstr ""
+
+msgid "PHP could not store the upload. Check the temporary directory and available space with your host."
+msgstr ""
+
+msgid "Transfer stopped"
+msgstr ""
+
+msgid "A PHP extension stopped the upload. Ask your host to check the server logs."
+msgstr ""
+
+msgid "Operation in progress"
+msgstr ""
+
+msgid "Storage failed"
+msgstr ""
+
+msgid "The file could not be written or verified. Check private storage and available space in Diagnostics."
+msgstr ""
+
+msgid "Check the private directory and server write permissions in Storage and security."
+msgstr ""
+
+msgid "HTTPS check failed"
+msgstr ""
+
+msgid "FileWarden could not confirm that private storage is protected. Run Diagnostics before retrying."
+msgstr ""
+
+msgid "Encryption unavailable"
+msgstr ""
+
+msgid "Check encryption in Diagnostics. Keep the existing key and your backup."
+msgstr ""
+
+msgid "Storage check required"
+msgstr ""
+
+msgid "Check the storage location and migration status in Storage and security before importing."
+msgstr ""
+
+msgid "Comparison failed"
+msgstr ""
+
+msgid "FileWarden could not check for duplicates. Verify access to stored files in Diagnostics."
+msgstr ""
+
+msgid "Database unavailable"
+msgstr ""
+
+msgid "Database checks prevented this import. Review the database section in Diagnostics."
+msgstr ""
+
+msgid "Database error"
+msgstr ""
+
+msgid "Audit error"
+msgstr ""
+
+msgid "Request refused"
+msgstr ""
+
+msgid "The server refused the request. Refresh the page and check your session and permissions."
+msgstr ""
+
+msgid "Request too large"
+msgstr ""
+
+msgid "The server refused the size of the request. Check the web server and PHP upload limits."
+msgstr ""
+
+msgid "Not confirmed"
+msgstr ""
+
+msgid "The connection was interrupted. Check the folder before sending this file again."
+msgstr ""
+
+msgid "The server did not confirm the import. Check the folder before sending this file again."
+msgstr ""
+
+msgid "MB"
+msgstr ""
+
+msgid "bytes"
+msgstr ""
+
+msgid "To verify"
+msgstr ""
+
+msgid "Selected files"
+msgstr ""
+
+msgid "file"
+msgstr ""
+
+msgid "files"
+msgstr ""
+
+msgid "Undo removal"
+msgstr ""
+
+msgid "Removed from selection"
+msgstr ""
+
+msgid "Description added"
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "Check the folder"
+msgstr ""
+
+msgid "Close and discard the remaining selection? Files already added will stay in the folder."
+msgstr ""
+
+msgid "Needs review"
+msgstr ""
+
+msgid "Not added"
+msgstr ""
+
+#, php-format
+msgid "Files added: %1$s of %2$s"
+msgstr ""
+
+#, php-format
+msgid "This file is %1$s. The limit is %2$s per file."
+msgstr ""
+
+msgid "Destination"
+msgstr ""
+
+msgid "The selection was saved and verified in this folder."
+msgstr ""
+
+msgid "Import complete"
+msgstr ""

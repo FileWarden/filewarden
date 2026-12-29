@@ -4388,3 +4388,248 @@ msgstr "Copy and verify files"
 
 msgid "Your encrypted files need to be migrated. Open Storage and security to copy and verify them before resuming file operations."
 msgstr "Your encrypted files need to be migrated. Open Storage and security to copy and verify them before resuming file operations."
+
+msgid "Restricted access"
+msgstr "Restricted access"
+
+msgid "Multiple conditions"
+msgstr "Multiple conditions"
+
+msgid "Hide details"
+msgstr "Hide details"
+
+msgid "Anyone can read this folder, even without an account."
+msgstr "Anyone can read this folder, even without an account."
+
+msgid "You must be signed in to read this folder."
+msgstr "You must be signed in to read this folder."
+
+msgid "Each column that lists roles requires a match. One account can meet these conditions with different roles."
+msgstr "Each column that lists roles requires a match. One account can meet these conditions with different roles."
+
+msgid "Any one of the checked roles is enough to read this folder."
+msgstr "Any one of the checked roles is enough to read this folder."
+
+msgid "One role checked in every column that lists roles is enough to read this folder."
+msgstr "One role checked in every column that lists roles is enough to read this folder."
+
+msgid "Accounts with global read access can still read this folder."
+msgstr "Accounts with global read access can still read this folder."
+
+msgid "Folder access by role"
+msgstr "Folder access by role"
+
+msgid "Inherited"
+msgstr "Inherited"
+
+msgid "Role selected"
+msgstr "Role selected"
+
+msgid "Role not selected"
+msgstr "Role not selected"
+
+msgid "%s role"
+msgid_plural "%s roles"
+msgstr[0] "%s role"
+msgstr[1] "%s roles"
+
+msgid "Higher level"
+msgstr "Higher level"
+
+msgid "Scroll horizontally to compare the folder levels."
+msgstr "Scroll horizontally to compare the folder levels."
+
+msgid "Too large"
+msgstr "Too large"
+
+msgid "The file exceeds the upload limit. Choose a smaller file."
+msgstr "The file exceeds the upload limit. Choose a smaller file."
+
+msgid "Empty file"
+msgstr "Empty file"
+
+msgid "This file contains no data. Check the original and select it again."
+msgstr "This file contains no data. Check the original and select it again."
+
+msgid "Invalid name"
+msgstr "Invalid name"
+
+msgid "Use a shorter filename with a valid extension."
+msgstr "Use a shorter filename with a valid extension."
+
+msgid "Name in use"
+msgstr "Name in use"
+
+msgid "Invalid format"
+msgstr "Invalid format"
+
+msgid "Check the accepted formats and make sure the file contents match its extension."
+msgstr "Check the accepted formats and make sure the file contents match its extension."
+
+msgid "Content refused"
+msgstr "Content refused"
+
+msgid "Inspection unavailable"
+msgstr "Inspection unavailable"
+
+msgid "Media unavailable"
+msgstr "Media unavailable"
+
+msgid "Invalid description"
+msgstr "Invalid description"
+
+msgid "Check the description and keep it within 400 characters."
+msgstr "Check the description and keep it within 400 characters."
+
+msgid "Check settings"
+msgstr "Check settings"
+
+msgid "Check your access to this folder and your permission to add documents."
+msgstr "Check your access to this folder and your permission to add documents."
+
+msgid "File missing"
+msgstr "File missing"
+
+msgid "Incomplete transfer"
+msgstr "Incomplete transfer"
+
+msgid "Only part of this file reached the server. Check your connection and retry."
+msgstr "Only part of this file reached the server. Check your connection and retry."
+
+msgid "Temporary storage"
+msgstr "Temporary storage"
+
+msgid "PHP could not store the upload. Check the temporary directory and available space with your host."
+msgstr "PHP could not store the upload. Check the temporary directory and available space with your host."
+
+msgid "Transfer stopped"
+msgstr "Transfer stopped"
+
+msgid "A PHP extension stopped the upload. Ask your host to check the server logs."
+msgstr "A PHP extension stopped the upload. Ask your host to check the server logs."
+
+msgid "Operation in progress"
+msgstr "Operation in progress"
+
+msgid "Storage failed"
+msgstr "Storage failed"
+
+msgid "The file could not be written or verified. Check private storage and available space in Diagnostics."
+msgstr "The file could not be written or verified. Check private storage and available space in Diagnostics."
+
+msgid "Check the private directory and server write permissions in Storage and security."
+msgstr "Check the private directory and server write permissions in Storage and security."
+
+msgid "HTTPS check failed"
+msgstr "HTTPS check failed"
+
+msgid "FileWarden could not confirm that private storage is protected. Run Diagnostics before retrying."
+msgstr "FileWarden could not confirm that private storage is protected. Run Diagnostics before retrying."
+
+msgid "Encryption unavailable"
+msgstr "Encryption unavailable"
+
+msgid "Check encryption in Diagnostics. Keep the existing key and your backup."
+msgstr "Check encryption in Diagnostics. Keep the existing key and your backup."
+
+msgid "Storage check required"
+msgstr "Storage check required"
+
+msgid "Check the storage location and migration status in Storage and security before importing."
+msgstr "Check the storage location and migration status in Storage and security before importing."
+
+msgid "Comparison failed"
+msgstr "Comparison failed"
+
+msgid "FileWarden could not check for duplicates. Verify access to stored files in Diagnostics."
+msgstr "FileWarden could not check for duplicates. Verify access to stored files in Diagnostics."
+
+msgid "Database unavailable"
+msgstr "Database unavailable"
+
+msgid "Database checks prevented this import. Review the database section in Diagnostics."
+msgstr "Database checks prevented this import. Review the database section in Diagnostics."
+
+msgid "Database error"
+msgstr "Database error"
+
+msgid "Audit error"
+msgstr "Audit error"
+
+msgid "Request refused"
+msgstr "Request refused"
+
+msgid "The server refused the request. Refresh the page and check your session and permissions."
+msgstr "The server refused the request. Refresh the page and check your session and permissions."
+
+msgid "Request too large"
+msgstr "Request too large"
+
+msgid "The server refused the size of the request. Check the web server and PHP upload limits."
+msgstr "The server refused the size of the request. Check the web server and PHP upload limits."
+
+msgid "Not confirmed"
+msgstr "Not confirmed"
+
+msgid "The connection was interrupted. Check the folder before sending this file again."
+msgstr "The connection was interrupted. Check the folder before sending this file again."
+
+msgid "The server did not confirm the import. Check the folder before sending this file again."
+msgstr "The server did not confirm the import. Check the folder before sending this file again."
+
+msgid "MB"
+msgstr "MB"
+
+msgid "bytes"
+msgstr "bytes"
+
+msgid "To verify"
+msgstr "To verify"
+
+msgid "Selected files"
+msgstr "Selected files"
+
+msgid "file"
+msgstr "file"
+
+msgid "files"
+msgstr "files"
+
+msgid "Undo removal"
+msgstr "Undo removal"
+
+msgid "Removed from selection"
+msgstr "Removed from selection"
+
+msgid "Description added"
+msgstr "Description added"
+
+msgid "Retry"
+msgstr "Retry"
+
+msgid "Check the folder"
+msgstr "Check the folder"
+
+msgid "Close and discard the remaining selection? Files already added will stay in the folder."
+msgstr "Close and discard the remaining selection? Files already added will stay in the folder."
+
+msgid "Needs review"
+msgstr "Needs review"
+
+msgid "Not added"
+msgstr "Not added"
+
+msgid "Files added: %1$s of %2$s"
+msgstr "Files added: %1$s of %2$s"
+
+msgid "This file is %1$s. The limit is %2$s per file."
+msgstr "This file is %1$s. The limit is %2$s per file."
+
+msgid "Destination"
+msgstr "Destination"
+
+msgid "The selection was saved and verified in this folder."
+msgstr "The selection was saved and verified in this folder."
+
+msgid "Import complete"
+msgstr "Import complete"

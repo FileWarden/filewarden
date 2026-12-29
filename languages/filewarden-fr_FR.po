@@ -4388,3 +4388,251 @@ msgstr "Copier et vérifier les fichiers"
 
 msgid "Your encrypted files need to be migrated. Open Storage and security to copy and verify them before resuming file operations."
 msgstr "Vos fichiers chiffrés doivent être migrés. Ouvrez « Stockage et sécurité » pour les copier et les vérifier avant de reprendre les opérations sur les fichiers."
+
+msgid "Restricted access"
+msgstr "Accès restreint"
+
+msgid "Multiple conditions"
+msgstr "Plusieurs conditions"
+
+msgid "Hide details"
+msgstr "Masquer le détail"
+
+msgid "Anyone can read this folder, even without an account."
+msgstr "Tout le monde peut lire ce dossier, même sans compte."
+
+msgid "You must be signed in to read this folder."
+msgstr "Vous devez être connecté pour lire ce dossier."
+
+msgid "Each column that lists roles requires a match. One account can meet these conditions with different roles."
+msgstr "Il faut au moins un rôle coché dans chaque colonne qui impose des rôles. Un même compte peut remplir ces conditions avec des rôles différents."
+
+msgid "Any one of the checked roles is enough to read this folder."
+msgstr "Un seul des rôles cochés suffit pour lire ce dossier."
+
+msgid "One role checked in every column that lists roles is enough to read this folder."
+msgstr "Pour lire ce dossier, il suffit d’avoir un rôle coché dans toutes les colonnes qui imposent des rôles."
+
+msgid "Accounts with global read access can still read this folder."
+msgstr "Les comptes disposant du droit de lecture globale conservent l’accès à ce dossier."
+
+msgid "Folder access by role"
+msgstr "Accès au dossier par rôle"
+
+msgid "Inherited"
+msgstr "Hérité"
+
+msgid "Role selected"
+msgstr "Rôle sélectionné"
+
+msgid "Role not selected"
+msgstr "Rôle non sélectionné"
+
+#, php-format
+msgid "%s role"
+msgid_plural "%s roles"
+msgstr[0] "%s rôle"
+msgstr[1] "%s rôles"
+
+msgid "Higher level"
+msgstr "Niveau supérieur"
+
+msgid "Scroll horizontally to compare the folder levels."
+msgstr "Faites défiler le tableau horizontalement pour comparer les niveaux."
+
+msgid "Too large"
+msgstr "Trop volumineux"
+
+msgid "The file exceeds the upload limit. Choose a smaller file."
+msgstr "Ce fichier dépasse la limite d’envoi. Sélectionnez un fichier plus petit."
+
+msgid "Empty file"
+msgstr "Fichier vide"
+
+msgid "This file contains no data. Check the original and select it again."
+msgstr "Ce fichier ne contient aucune donnée. Vérifiez l’original et sélectionnez-le à nouveau."
+
+msgid "Invalid name"
+msgstr "Nom invalide"
+
+msgid "Use a shorter filename with a valid extension."
+msgstr "Utilisez un nom de fichier plus court avec une extension valide."
+
+msgid "Name in use"
+msgstr "Nom déjà utilisé"
+
+msgid "Invalid format"
+msgstr "Format invalide"
+
+msgid "Check the accepted formats and make sure the file contents match its extension."
+msgstr "Vérifiez les formats acceptés et assurez-vous que le contenu du fichier correspond à son extension."
+
+msgid "Content refused"
+msgstr "Contenu refusé"
+
+msgid "Inspection unavailable"
+msgstr "Contrôle indisponible"
+
+msgid "Media unavailable"
+msgstr "Média indisponible"
+
+msgid "Invalid description"
+msgstr "Description invalide"
+
+msgid "Check the description and keep it within 400 characters."
+msgstr "Vérifiez la description et limitez-la à 400 caractères."
+
+msgid "Check settings"
+msgstr "Réglages à vérifier"
+
+msgid "Check your access to this folder and your permission to add documents."
+msgstr "Vérifiez votre accès à ce dossier et votre autorisation d’ajouter des documents."
+
+msgid "File missing"
+msgstr "Fichier manquant"
+
+msgid "Incomplete transfer"
+msgstr "Envoi incomplet"
+
+msgid "Only part of this file reached the server. Check your connection and retry."
+msgstr "Le serveur a reçu une partie du fichier. Vérifiez votre connexion et réessayez."
+
+msgid "Temporary storage"
+msgstr "Stockage temporaire"
+
+msgid "PHP could not store the upload. Check the temporary directory and available space with your host."
+msgstr "PHP n’a pas pu enregistrer l’envoi. Vérifiez le dossier temporaire et l’espace disponible avec votre hébergeur."
+
+msgid "Transfer stopped"
+msgstr "Envoi interrompu"
+
+msgid "A PHP extension stopped the upload. Ask your host to check the server logs."
+msgstr "Une extension PHP a interrompu l’envoi. Demandez à votre hébergeur de vérifier les journaux du serveur."
+
+msgid "Operation in progress"
+msgstr "Opération en cours"
+
+msgid "Storage failed"
+msgstr "Échec du stockage"
+
+msgid "The file could not be written or verified. Check private storage and available space in Diagnostics."
+msgstr "Impossible d’écrire ou de vérifier le fichier. Contrôlez le stockage privé et l’espace disponible dans Diagnostic."
+
+msgid "Check the private directory and server write permissions in Storage and security."
+msgstr "Vérifiez le dossier privé et les droits d’écriture du serveur dans Stockage et sécurité."
+
+msgid "HTTPS check failed"
+msgstr "Échec du contrôle HTTPS"
+
+msgid "FileWarden could not confirm that private storage is protected. Run Diagnostics before retrying."
+msgstr "FileWarden n’a pas pu confirmer la protection du stockage privé. Lancez le diagnostic avant de réessayer."
+
+msgid "Encryption unavailable"
+msgstr "Chiffrement indisponible"
+
+msgid "Check encryption in Diagnostics. Keep the existing key and your backup."
+msgstr "Vérifiez le chiffrement dans Diagnostic. Conservez la clé actuelle et votre sauvegarde."
+
+msgid "Storage check required"
+msgstr "Stockage à vérifier"
+
+msgid "Check the storage location and migration status in Storage and security before importing."
+msgstr "Vérifiez l’emplacement du stockage et l’état de la migration dans Stockage et sécurité avant d’importer."
+
+msgid "Comparison failed"
+msgstr "Échec de la comparaison"
+
+msgid "FileWarden could not check for duplicates. Verify access to stored files in Diagnostics."
+msgstr "FileWarden n’a pas pu rechercher les doublons. Vérifiez l’accès aux fichiers stockés dans Diagnostic."
+
+msgid "Database unavailable"
+msgstr "Base indisponible"
+
+msgid "Database checks prevented this import. Review the database section in Diagnostics."
+msgstr "Les contrôles de la base de données ont bloqué cet import. Consultez la rubrique Base de données dans Diagnostic."
+
+msgid "Database error"
+msgstr "Erreur de base de données"
+
+msgid "Audit error"
+msgstr "Erreur du journal d’audit"
+
+msgid "Request refused"
+msgstr "Requête refusée"
+
+msgid "The server refused the request. Refresh the page and check your session and permissions."
+msgstr "Le serveur a refusé la requête. Actualisez la page et vérifiez votre session et vos droits."
+
+msgid "Request too large"
+msgstr "Requête trop volumineuse"
+
+msgid "The server refused the size of the request. Check the web server and PHP upload limits."
+msgstr "Le serveur a refusé la taille de l’envoi. Vérifiez les limites du serveur web et de PHP."
+
+msgid "Not confirmed"
+msgstr "Non confirmé"
+
+msgid "The connection was interrupted. Check the folder before sending this file again."
+msgstr "La connexion a été interrompue. Vérifiez le dossier avant de renvoyer ce fichier."
+
+msgid "The server did not confirm the import. Check the folder before sending this file again."
+msgstr "Le serveur n’a pas confirmé l’import. Vérifiez le dossier avant de renvoyer ce fichier."
+
+msgid "MB"
+msgstr "Mo"
+
+msgid "bytes"
+msgstr "octets"
+
+msgid "To verify"
+msgstr "À vérifier"
+
+msgid "Selected files"
+msgstr "Fichiers sélectionnés"
+
+msgid "file"
+msgstr "fichier"
+
+msgid "files"
+msgstr "fichiers"
+
+msgid "Undo removal"
+msgstr "Annuler le retrait"
+
+msgid "Removed from selection"
+msgstr "Retiré de la sélection"
+
+msgid "Description added"
+msgstr "Description ajoutée"
+
+msgid "Retry"
+msgstr "Réessayer"
+
+msgid "Check the folder"
+msgstr "Vérifier le dossier"
+
+msgid "Close and discard the remaining selection? Files already added will stay in the folder."
+msgstr "Fermer et abandonner le reste de la sélection ? Les fichiers déjà ajoutés resteront dans le dossier."
+
+msgid "Needs review"
+msgstr "À examiner"
+
+msgid "Not added"
+msgstr "Non ajoutés"
+
+#, php-format
+msgid "Files added: %1$s of %2$s"
+msgstr "Fichiers ajoutés : %1$s sur %2$s"
+
+#, php-format
+msgid "This file is %1$s. The limit is %2$s per file."
+msgstr "Ce fichier pèse %1$s. La limite est de %2$s par fichier."
+
+msgid "Destination"
+msgstr "Destination"
+
+msgid "The selection was saved and verified in this folder."
+msgstr "La sélection a été enregistrée et vérifiée dans ce dossier."
+
+msgid "Import complete"
+msgstr "Import terminé"

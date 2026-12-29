@@ -1,5 +1,9 @@
 # Droits et accès effectif
 
+Dans la Bibliothèque, ouvrez **Comprendre l’accès** sous le nom du dossier. Chaque ligne représente un rôle WordPress. Lorsque deux rôles portent le même nom, leur identifiant permet de les distinguer. Chaque colonne indique la règle du dossier correspondant. Une coche indique un rôle sélectionné à ce niveau.
+
+La pastille compte les rôles qui suffisent à eux seuls quand cette liste décrit exactement la restriction. **Plusieurs conditions** indique qu’un compte peut aussi satisfaire les règles en combinant des rôles différents. Ce résumé concerne la lecture du dossier. Un document peut avoir une restriction supplémentaire. Le droit de lecture globale reste une exception.
+
 Un document ordinaire est accessible seulement si la règle du fichier et toutes les règles applicables de ses dossiers/ancêtres sont satisfaites. Une règle Public n’annule pas une restriction ailleurs dans cette chaîne. Un ancêtre manquant ou un cycle provoque un refus.
 
 ## Règles documentaires
