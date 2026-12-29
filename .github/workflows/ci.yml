@@ -52,7 +52,7 @@ jobs:
         image: mysql:8.0
         env:
           MYSQL_ROOT_PASSWORD: disposable-db-password
-          MYSQL_DATABASE: filewarden_fresh_rc3
+          MYSQL_DATABASE: filewarden_fresh_assets
         ports: ['3306:3306']
         options: --health-cmd="mysqladmin ping -pdisposable-db-password" --health-interval=10s --health-timeout=5s --health-retries=10
     env:
@@ -70,7 +70,7 @@ jobs:
           mkdir -p /tmp/fw-fresh /tmp/fw-fresh-private
           chmod 700 /tmp/fw-fresh-private
           wp core download --path=/tmp/fw-fresh --version=6.8
-          wp config create --path=/tmp/fw-fresh --dbname=filewarden_fresh_rc3 --dbuser=root --dbpass=disposable-db-password --dbhost=127.0.0.1:3306 --dbprefix=fwfresh_
+          wp config create --path=/tmp/fw-fresh --dbname=filewarden_fresh_assets --dbuser=root --dbpass=disposable-db-password --dbhost=127.0.0.1:3306 --dbprefix=fwfresh_
           wp config set FILEWARDEN_STORAGE_DIR /tmp/fw-fresh-private --path=/tmp/fw-fresh
           wp config set FILEWARDEN_STORAGE_VERIFIED true --raw --path=/tmp/fw-fresh
           wp core install --path=/tmp/fw-fresh --url=http://127.0.0.1:8080 --title=FileWarden --admin_user=fw_admin --admin_password=disposable-test-password --admin_email=admin@example.test --skip-email
@@ -101,6 +101,31 @@ jobs:
           FILEWARDEN_WP_LOAD=/tmp/fw-fresh/wp-load.php php tests/rc4-notification-delivery.php
           FILEWARDEN_URL=http://127.0.0.1:8080 NODE_PATH=/tmp/fw-browser/node_modules node tests/rc4-notification-browser.cjs
           FILEWARDEN_URL=http://127.0.0.1:8080 NODE_PATH=/tmp/fw-browser/node_modules node tests/rc4-attempt-guard.cjs
+      - name: Test folder imports, partial failures and lost confirmations in both languages
+        shell: bash
+        env:
+          FILEWARDEN_URL: http://127.0.0.1:8082
+          NODE_PATH: /tmp/fw-browser/node_modules
+        run: |
+          set -euo pipefail
+          export FW_TEST_ROOT="$(mktemp -d)"
+          site="$FW_TEST_ROOT/wordpress"
+          mkdir -m 700 "$site" "$FW_TEST_ROOT/private"
+          wp core download --path="$site" --version=latest
+          wp config create --path="$site" --dbname=filewarden_fresh_assets --dbuser=root --dbpass=disposable-db-password --dbhost=127.0.0.1:3306 --dbprefix=fwimport_
+          wp config set FILEWARDEN_STORAGE_DIR "$FW_TEST_ROOT/private" --path="$site"
+          wp config set FILEWARDEN_STORAGE_VERIFIED true --raw --path="$site"
+          wp config set DISABLE_WP_CRON true --raw --path="$site"
+          wp core install --path="$site" --url="$FILEWARDEN_URL" --title=FileWarden --admin_user=fw_admin --admin_password=disposable-test-password --admin_email=admin@example.test --skip-email
+          wp plugin install "$GITHUB_WORKSPACE/build/$(basename build/filewarden-*.zip)" --activate --path="$site"
+          wp eval-file "$GITHUB_WORKSPACE/tests/import-queue-fixture.php" --path="$site"
+          php -S 127.0.0.1:8082 -t "$site" > "$FW_TEST_ROOT/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for locale in fr_FR en_US; do
+            wp option update filewarden_language "$locale" --path="$site"
+            QA_LANG="$locale" node tests/import-queue-browser.cjs
+          done
       - name: Check the installed ZIP with official Plugin Check
         run: |
           wp plugin install plugin-check --version=2.2.0 --path=/tmp/fw-fresh

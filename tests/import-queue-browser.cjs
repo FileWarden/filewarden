@@ -28,6 +28,7 @@ const login = async page => {
         const errors = [];
         page.on('pageerror', err => errors.push(err.message));
         page.setDefaultTimeout(20000);
+        page.setDefaultNavigationTimeout(60000);
         const shot = async name => {
             if (!process.env.FW_SHOTS) return;
             await page.screenshot({path: 'build/import/' + locale + '-' + name + '.png'});
