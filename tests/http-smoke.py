@@ -8,6 +8,7 @@ import urllib.parse
 import urllib.request
 import uuid
 from html import unescape
+from html.parser import HTMLParser
 
 assert os.environ.get("FILEWARDEN_TESTING") == "1"
 base = os.environ.get("FILEWARDEN_URL", "http://127.0.0.1:8080")
@@ -120,12 +121,42 @@ def upload(name, payload, folder=None, acknowledge=True, review=None):
     return result
 
 
-def preview_link(listing, filename):
-    # Filename now opens the sheet. Binary/preview tests must follow the actual eye action.
-    row = next(row for row in re.findall(rb'<tr\b.*?</tr>', listing, re.S) if filename.encode() in row)
-    match = re.search(rb'<a\b[^>]*data-filewarden-preview[^>]*href="([^"]+)"', row)
-    assert match, "Protected preview action missing"
-    return unescape(match.group(1).decode()).removeprefix(base)
+class PreviewLinks(HTMLParser):
+    """Keep the document row distinct from the nested access table in its template."""
+
+    def __init__(self):
+        super().__init__()
+        self.rows = []
+        self.links = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.rows.append(None)
+        if not self.rows:
+            return
+        attrs = dict(attrs)
+        if tag == "input" and "data-document-selection" in attrs:
+            self.rows[-1] = (attrs["aria-label"], attrs["value"])
+        if tag == "a" and "data-filewarden-preview" in attrs and self.rows[-1]:
+            self.links.setdefault(self.rows[-1], set()).add(attrs["href"])
+
+    def handle_endtag(self, tag):
+        if tag == "tr" and self.rows:
+            self.rows.pop()
+
+
+def preview_link(listing, filename, document_id):
+    parser = PreviewLinks()
+    parser.feed(listing.decode("utf-8"))
+    parser.close()
+    links = parser.links.get((filename, document_id), set())
+    assert len(links) == 1, "Missing or inconsistent protected preview action"
+    link = next(iter(links)).removeprefix(base)
+    target = urllib.parse.urlsplit(link)
+    query = urllib.parse.parse_qs(target.query)
+    assert not target.scheme and not target.netloc and target.path == "/wp-admin/admin-post.php"
+    assert query.get("action") == ["filewarden_content"] and query.get("document") == [document_id]
+    return link
 
 
 pdf = b"%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\n%%EOF\n"
@@ -134,7 +165,7 @@ assert status == 200 and "result=success" in root_url
 root_document = urllib.parse.parse_qs(urllib.parse.urlsplit(root_url).query)["created"][0]
 root_binary = "/wp-admin/admin-post.php?" + urllib.parse.urlencode({"action": "filewarden_content", "document": root_document, "download": "1"})
 assert request(admin, root_binary)[0] == 404, "Recovery download accepted a publication URL without its management nonce"
-root_binary = preview_link(listing, "root-unpublished.pdf") + "&download=1"
+root_binary = preview_link(listing, "root-unpublished.pdf", root_document) + "&download=1"
 assert request(admin, root_binary)[2] == pdf, "Unpublished upload bytes were not preserved"
 assert request(anon, root_binary)[0] == 404 and request(reader, root_binary)[0] == 404, "Unpublished document became accessible to ordinary readers"
 assert "result=success" in upload("upload-test.pdf", pdf)[3]
@@ -178,7 +209,8 @@ if "result=duplicate" in url:
     }).encode())
 assert status == 200 and "result=success" in url and "folder_id=" + str(fixtures["folder_id"]) in url
 assert b"filewarden-fixture.png saved and verified in Restricted / Public child" in page
-detail = urllib.parse.urlsplit(preview_link(page, "filewarden-fixture.png"))
+imported = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["created"][0]
+detail = urllib.parse.urlsplit(preview_link(page, "filewarden-fixture.png", imported))
 preview = detail.path + "?" + detail.query + "&preview=1"
 assert request(anon, preview)[0] == 404
 status, headers, pixels, _ = request(editor, preview)
