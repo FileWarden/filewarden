@@ -4,7 +4,7 @@
 
 Depuis la racine du projet, exécuter `.\tools\test-release.ps1` sous Windows ou `python3 tools/test-release.py` sous Linux et macOS. Installer au préalable les dépendances de développement avec `composer install`. La suite utilise Python 3, Node.js et PHP 8.2 ou supérieur avec les extensions nécessaires au projet, dont Sodium et ZIP.
 
-Le lanceur exécute les tests JavaScript et PHPUnit, vérifie la syntaxe, les standards WordPress, les traductions et la documentation, puis construit une archive dans un répertoire propre à cette exécution. Il compare ses fichiers avec les sources et contrôle les liens des guides à l'intérieur du ZIP. Le rapport `build/test-runs/<exécution>/report.json` donne le résultat de chaque étape et l’empreinte du paquet contrôlé. Un échec rend un code de sortie non nul. Le ZIP de préproduction en cours de recette reste disponible à son emplacement habituel.
+Le lanceur exécute les tests JavaScript et PHPUnit, vérifie la syntaxe, les standards WordPress, les traductions et la documentation, puis construit les deux ZIP destinés à GitHub et à WordPress.org dans un répertoire propre à cette exécution. Il compare les fichiers aux sources et contrôle les liens des guides dans chaque archive. Le rapport `build/test-runs/<exécution>/report.json` donne le résultat de chaque étape et les empreintes des deux paquets. Un échec rend un code de sortie non nul. Le ZIP de préproduction en cours de recette reste disponible à son emplacement habituel.
 
 Les contrôles WordPress avec base de données, navigateur et deux installations distinctes pour la restauration s’exécutent dans GitHub Actions. La tâche « Quality and security checks » peut aussi être lancée manuellement sur une branche. Avant publication, vérifier le succès de toutes ses tâches pour le commit candidat et effectuer la recette visuelle sur la préproduction.
 
@@ -31,8 +31,10 @@ composer audit
 node --test tests/admin.test.cjs
 python3 tools/translation-catalogs.py --check
 python3 tools/check-release-docs.py
-php tools/build.php v1.0.0-rc.2
+python3 tools/test-release.py --suite packaging
 ```
+
+La commande de construction utilise la version de `filewarden.php`. Pour vérifier uniquement les deux paquets sous Windows, utiliser également le lanceur Python avec `--suite packaging`. Les sources PHP contrôlées par PHPCS doivent rester en LF, comme le prévoit `.gitattributes`.
 
 Vérifier aussi la syntaxe des fichiers PHP/JS modifiés. Le contrôle documentaire valide les liens locaux des guides courants et la cohérence version/en-têtes/notes ; il ne vérifie ni les liens Web distants, ni les résultats humains de la liste.
 

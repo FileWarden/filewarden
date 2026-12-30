@@ -176,6 +176,7 @@ jobs:
           - {version: '1.0.1', schema: '9'}
           - {version: '1.1.0', schema: '9'}
           - {version: '1.2.0', schema: '9'}
+          - {version: '1.2.1', schema: '9'}
     services:
       mysql:
         image: mysql:8.0
@@ -282,7 +283,7 @@ jobs:
           FILEWARDEN_SECURITY_FIXTURE="$FILEWARDEN_ACCEPTANCE_DIR/security-http-fixture.json" python3 tests/security-http.py
       - name: Preserve the exact ZIP installed and tested
         uses: actions/upload-artifact@v4
-        if: success() && matrix.wordpress == '6.8' && matrix.previous.version == '1.2.0'
+        if: success() && matrix.wordpress == '6.8' && matrix.previous.version == '1.2.1'
         with:
           name: filewarden-tested-candidate
           path: build/filewarden-*.zip

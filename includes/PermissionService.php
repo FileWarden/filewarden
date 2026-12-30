@@ -29,6 +29,23 @@ final class PermissionService {
 	}
 
 	/**
+	 * Share folder rows between access checks and paths for one read-only batch.
+	 * Discard the lookup before fetching another batch. Never store decisions.
+	 *
+	 * @return \Closure Folder lookup bound to the original source.
+	 */
+	public function listing_folder_lookup(): \Closure {
+		$lookup  = $this->folder_lookup;
+		$folders = array();
+		return static function ( $id ) use ( $lookup, &$folders ) {
+			if ( ! array_key_exists( $id, $folders ) ) {
+				$folders[ $id ] = $lookup( $id );
+			}
+			return $folders[ $id ];
+		};
+	}
+
+	/**
 	 * Evaluate the object and every ancestor policy.
 	 *
 	 * @param array $record object value.

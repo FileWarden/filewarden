@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.2
+
+### Library
+
+- Reuse folder data within a single listing batch to speed up browsing and search in the admin Library. Keep per-document access checks, inherited and retained restrictions, sorting and pagination.
+- Read folders again for the next batch. Access decisions are never cached.
+
+### Maintenance
+
+- Keep PHP sources checked by WordPress Coding Standards in LF on Windows. Use the current plugin version in the documented packaging command.
+- Test shared folder reads, refreshed permissions, the folder access dialog and permanent document links after moving a file.
+- Include upgrades from 1.2.1 in the test matrix. No database schema or storage migration is required.
+
 ## 1.2.1
 
 ### Library

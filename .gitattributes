@@ -1,0 +1,5 @@
+# Keep the PHP sources checked by WordPress Coding Standards in LF on every OS.
+/filewarden.php text eol=lf
+/includes/**/*.php text eol=lf
+# The generated English PO catalog is validated byte for byte.
+/languages/*.po text eol=lf

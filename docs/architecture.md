@@ -32,6 +32,8 @@ Le JS améliore les formulaires et interfaces existants ; le serveur reste autor
 
 ### Bibliothèque et accès aux dossiers
 
+Pour chaque lot de 100 documents au maximum, la Bibliothèque relit une seule fois chaque dossier rencontré. Le contrôle individuel vérifie toujours la règle du document, les restrictions conservées et toute la chaîne des parents avant le filtrage ou le comptage. Le chemin affiché provient des mêmes données. Le lot suivant repart de la base. Aucune décision d’accès n’est mémorisée et les autres opérations conservent leurs lectures indépendantes.
+
 « Comprendre l’accès » utilise le chemin déjà autorisé pour le fil d’Ariane. Le tableau d’un dossier public distingue les règles publiques explicites des niveaux qui héritent. Un parent restreint conserve la priorité même si un descendant a une règle publique. L’affichage ne participe jamais à la décision d’autorisation.
 
 La modale « Créer un sous-dossier » indique le parent courant et propose l’héritage. Le formulaire envoie la même opération que la page de création. Le serveur vérifie la session, le jeton du formulaire, les capacités et l’accès au parent avant l’enregistrement audité. La modale exige un parent non nul. Après confirmation, elle affiche le parent actualisé et la nouvelle carte. En cas de réponse incertaine, elle bloque le renvoi et invite à vérifier le parent. Sans JavaScript, le lien ouvre la page de création avec le sélecteur de parent.

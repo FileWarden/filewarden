@@ -35,6 +35,34 @@ final class PermissionTest extends TestCase {
 		self::assertTrue( $service->can_read( $doc, $this->user( array( 'subscriber', 'editor' ) ) ) );
 	}
 
+	public function test_listing_reuses_only_folder_data_and_refreshes_the_next_batch(): void {
+		$parent = array( 'type' => 'roles', 'roles' => array( 'editor' ) );
+		$reads  = array();
+		$source = new PermissionService(
+			static function ( $id ) use ( &$reads, &$parent ) {
+				$reads[] = $id;
+				return array( 'parent_id' => $id - 1, 'policy' => 1 === $id ? $parent : array( 'type' => 'inherit' ) );
+			}
+		);
+		$editor = $this->user( array( 'editor' ) );
+		$reader = $this->user( array( 'subscriber' ) );
+		$doc    = array( 'folder_id' => 2, 'policy' => array( 'type' => 'public' ) );
+		$deny   = array( 'type' => 'roles', 'roles' => array( 'subscriber' ) );
+		$batch  = new PermissionService( $source->listing_folder_lookup() );
+		self::assertTrue( $batch->can_read( $doc, $editor ) );
+		self::assertFalse( $batch->can_read( $doc, $reader ) );
+		self::assertFalse( $batch->can_read( array( 'policy' => $deny ) + $doc, $editor ) );
+		self::assertFalse( $batch->can_read( array( 'retained_rules' => array( $deny ) ) + $doc, $editor ) );
+		self::assertSame( array( 2, 1 ), $reads );
+
+		$parent = $deny;
+		$next   = new PermissionService( $source->listing_folder_lookup() );
+		self::assertFalse( $next->can_read( $doc, $editor ) );
+		self::assertTrue( $next->can_read( $doc, $reader ) );
+		self::assertFalse( $source->can_read( $doc, $editor ) );
+		self::assertSame( array( 2, 1, 2, 1, 2, 1 ), $reads );
+	}
+
 	public function test_read_override_is_explicit_not_role_name(): void {
 		$service = new PermissionService( fn() => null );
 		$doc = array( 'policy' => array( 'type' => 'roles', 'roles' => array( 'subscriber' ) ) );

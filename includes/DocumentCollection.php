@@ -50,6 +50,16 @@ final class DocumentCollection {
 	 * @return string|null Known logical path.
 	 */
 	public static function path( Repository $repository, $folder ) {
+		return self::path_from_lookup( array( $repository, 'folder' ), $folder );
+	}
+
+	/** Resolve a logical path using the same source as the authorized listing.
+	 *
+	 * @param callable $lookup Folder lookup.
+	 * @param int      $folder Folder ID.
+	 * @return string|null Known logical path.
+	 */
+	public static function path_from_lookup( callable $lookup, $folder ) {
 		if ( 0 === $folder ) {
 			return __( 'Documents to classify', 'filewarden' ); }
 		$names = array();
@@ -58,7 +68,7 @@ final class DocumentCollection {
 			if ( isset( $seen[ $folder ] ) || count( $seen ) >= 100 ) {
 				return null; }
 			$seen[ $folder ] = true;
-			$row             = $repository->folder( $folder );
+			$row             = $lookup( $folder );
 			if ( ! $row ) {
 				return null; }
 			array_unshift( $names, $row['name'] );

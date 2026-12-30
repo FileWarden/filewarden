@@ -8,9 +8,11 @@ module.exports = async ({ page, context, base, fixture, name }) => {
     const inspector = page.locator('.fw-inspector');
     const navigate = async link => {
         const target = await link.getAttribute('href');
-        if (['rights','move','copy','trash','restore','delete_folder'].includes(new URL(target).searchParams.get('panel'))) {
+        if (['rights','folder_rights','move','copy','trash','restore','delete_folder'].includes(new URL(target).searchParams.get('panel'))) {
+            const current = page.url();
             await link.click();
-            await page.locator('dialog.fw-action-dialog .fw-inspector form').waitFor();
+            await page.locator('dialog.fw-action-dialog[open] .fw-inspector form').waitFor();
+            assert.equal(page.url(), current);
             return;
         }
         await Promise.all([page.waitForURL(target), link.click()]);
@@ -71,7 +73,12 @@ module.exports = async ({ page, context, base, fixture, name }) => {
     await inspector.getByRole('button', { name: 'Confirm copy' }).click();
     assert.equal(new URLSearchParams((await copyRequest).postData()).get('name'), copyName);
     await page.waitForURL(/result=success/);
-    const permanentURL = await page.getByRole('link', { name: copyName, exact: true }).getAttribute('href');
+    // The details link follows the folder. The content URL follows the document.
+    const copy = page.locator('.filewarden-documents tbody tr').filter({ hasText: copyName });
+    const content = copy.locator('a.button[data-filewarden-preview]');
+    const permanentURL = await content.getAttribute('href');
+    assert.equal(new URL(permanentURL).searchParams.get('action'), 'filewarden_content');
+    assert.equal(new URL(permanentURL).searchParams.get('document'), await copy.locator('[data-document-selection]').getAttribute('value'));
     await openAction(copyName, 'Move');
     await inspector.locator('#fw-destination').selectOption(String(fixture.public_folder_id));
     await inspector.getByRole('button', { name: 'Review destination' }).click();
@@ -79,7 +86,7 @@ module.exports = async ({ page, context, base, fixture, name }) => {
     await page.waitForURL(/result=success/);
     assert.equal(new URL(page.url()).searchParams.get('folder_id'), String(fixture.public_folder_id));
     await page.goto(base + '/wp-admin/admin.php?page=filewarden&folder_id=' + fixture.public_folder_id + '&search=' + encodeURIComponent(copyName));
-    assert.equal(await page.getByRole('link', { name: copyName, exact: true }).getAttribute('href'), permanentURL);
+    assert.equal(await content.getAttribute('href'), permanentURL);
     await openAction(copyName, 'Move to trash');
     await inspector.getByRole('button', { name: 'Move to trash' }).click();
     await page.waitForURL(/result=success/);

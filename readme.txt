@@ -3,7 +3,7 @@ Contributors: mikatchu
 Tags: documents, file management, access control
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -72,6 +72,10 @@ Use private GitHub vulnerability reporting at https://github.com/FileWarden/file
 
 == Changelog ==
 
+= 1.2.2 =
+* Speed up browsing and search in the admin Library by avoiding repeated folder lookups.
+* Keep individual file checks, inherited permissions and existing restrictions unchanged.
+
 = 1.2.1 =
 * Create a subfolder in a dialog and see it in the parent folder after confirmation. The standalone form remains available without JavaScript.
 * Compare explicit and inherited public access across folder levels. Existing permissions are preserved.
@@ -96,6 +100,9 @@ Use private GitHub vulnerability reporting at https://github.com/FileWarden/file
 * First stable release based on RC5, with guided setup and encryption by default in custom private storage.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Back up your database, configuration, keys and files together. No database or storage migration is needed from 1.2.1.
 
 = 1.2.1 =
 Back up your database, configuration, encryption keys and files together. No schema change is required from 1.2.0. Refresh cached admin scripts and styles after updating.

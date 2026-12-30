@@ -30,6 +30,23 @@ fw18_assert(!in_array($hidden['id'],array_column($rows,'uuid'),true),'global sea
 foreach($rows as$row)fw18_assert(!str_contains($row['location'],'Hidden'),'global search leaked parent path');
 $local=LibraryQuery::rows($service,$a,$filters);
 fw18_assert($local!==[]&&array_column($local,'uuid')===array_column(array_values(array_filter($rows,static fn($row)=>(int)$row['folder_id']===$a)),'uuid'),'folder-scoped search differs from the authorized global results');
+// Both files share the same parent. The access check and the displayed path must read it only once.
+global $wpdb;
+$folder_reads = 0;
+$count_folders = static function ( $sql ) use ( &$folder_reads, $wpdb ) {
+    if ( str_starts_with( $sql, 'SELECT' ) && str_contains( $sql, $wpdb->prefix . 'filewarden_folders' ) ) {
+        ++$folder_reads;
+    }
+    return $sql;
+};
+add_filter( 'query', $count_folders );
+try {
+    $shared = LibraryQuery::rows( $service, $b, $filters );
+} finally {
+    remove_filter( 'query', $count_folders );
+}
+fw18_assert( count( $shared ) === 2 && array_unique( array_column( $shared, 'location' ) ) === array( 'Destination ' . $suffix ), 'Incorrect shared folder results' );
+fw18_assert( $folder_reads === 1, 'Repeated folder reads within the same listing batch' );
 fw18_assert(LibraryQuery::rows($service,$private,$filters)===[],'folder-scoped search disclosed documents in a restricted folder');
 fw18_reject(fn()=>LibraryActions::rename($service,'document',$hidden['id'],'leak.txt'),'rename bypassed ACL');
 fw18_reject(fn()=>BackupService::start($service,'backup','disposable backup phrase'),'settings or edit granted full backup');
@@ -38,7 +55,6 @@ $restore=LibraryActions::review($service,$ids,'restore',$a);LibraryActions::bulk
 $filters=LibraryQuery::filters(['scope'=>'all','search'=>$suffix,'type'=>'txt','sort'=>'size_asc']);$rows=LibraryQuery::rows($service,null,$filters);fw18_assert(count($rows)>=4,'combined filters lost files');for($i=1;$i<count($rows);$i++)fw18_assert((int)$rows[$i-1]['size']<=(int)$rows[$i]['size'],'sort order incorrect');
 $capUser=wp_insert_user(['user_login'=>'fw18_readonly_'.$suffix,'user_pass'=>'disposable-test-password','role'=>'subscriber']);$reader=get_userdata($capUser);$reader->add_cap('filewarden_read_all_files');$reader->add_cap('filewarden_manage_settings');wp_set_current_user($capUser);
 fw18_reject(fn()=>LibraryActions::rename($service,'folder',$a,'forbidden'),'global read granted edits');wp_set_current_user(1);
-global $wpdb;
 $oldTimezone=get_option('timezone_string');$originalDate=$repo->document($alpha['id'])['folder_added_at'];
 try{update_option('timezone_string','Europe/Paris');$wpdb->update($wpdb->prefix.'filewarden_documents',['folder_added_at'=>'2026-11-22 23:30:00'],['uuid'=>$alpha['id']]);
  $dated=LibraryQuery::filters(['scope'=>'all','search'=>$repo->document($alpha['id'])['name'],'after'=>'2026-11-23','before'=>'2026-11-23','min_size'=>'1','max_size'=>'1000']);

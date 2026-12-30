@@ -48,7 +48,6 @@ final class LibraryQuery {
 		$table   = $wpdb->prefix . 'filewarden_documents';
 		$last_id = 0;
 		$rows    = array();
-		$paths   = array();
 		do {
 			// The folder and cursor narrow the SQL scan. Authorization still runs on every candidate.
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared -- Only literal NULL clauses are concatenated; database identifiers and values are prepared.
@@ -59,14 +58,17 @@ final class LibraryQuery {
 			if ( $wpdb->last_error ) {
 				throw new \RuntimeException( 'Library unavailable.' );
 			}
-			$batch_size = count( $batch );
+			$batch_size  = count( $batch );
+			$lookup      = $service->permissions->listing_folder_lookup();
+			$permissions = new PermissionService( $lookup );
+			$paths       = array();
 			foreach ( $batch as $row ) {
 				$last_id               = (int) $row['id'];
 				$row['policy']         = json_decode( $row['policy'], true );
 				$row['retained_rules'] = empty( $row['retained_rules'] ) ? array() : json_decode( $row['retained_rules'], true );
 				$visible               = $row;
 				unset( $visible['trashed_at'] );
-				if ( ! $service->permissions->can_read( $visible, $user ) ) {
+				if ( ! $permissions->can_read( $visible, $user ) ) {
 					continue;
 				}
 				$name_matches = '' === $search || false !== stripos( remove_accents( $row['name'] ), $search );
@@ -84,7 +86,7 @@ final class LibraryQuery {
 				}
 				$location = (int) $row['folder_id'];
 				if ( ! array_key_exists( $location, $paths ) ) {
-					$paths[ $location ] = DocumentCollection::path( $service->repository, $location );
+					$paths[ $location ] = DocumentCollection::path_from_lookup( $lookup, $location );
 				}
 				$row['description_match'] = ! $name_matches;
 				$row['location']          = $paths[ $location ];
