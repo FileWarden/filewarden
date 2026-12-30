@@ -13,10 +13,10 @@ const stamp = Date.now();
 const file = (label, text = label, ext = 'txt') => ({
     name: label + '-' + stamp + '.' + ext, mimeType: 'text/plain', buffer: Buffer.from(text + ' ' + stamp + '\n')
 });
-const login = async page => {
+const login = async (page, user = 'fw_admin') => {
     await page.goto(base + '/wp-login.php');
     await page.request.post(base + '/wp-login.php', {
-        form: {log: 'fw_admin', pwd: 'disposable-test-password', testcookie: '1'}, maxRedirects: 0
+        form: {log: user, pwd: 'disposable-test-password', testcookie: '1'}, maxRedirects: 0
     });
 };
 (async () => {
@@ -31,7 +31,8 @@ const login = async page => {
         page.setDefaultNavigationTimeout(60000);
         const shot = async name => {
             if (!process.env.FW_SHOTS) return;
-            await page.screenshot({path: 'build/import/' + locale + '-' + name + '.png'});
+            const dir = process.env.FW_SHOT_DIR || 'build/import';
+            await page.screenshot({path: dir + '/' + locale + '-' + name + '.png'});
         };
         await login(page);
         const dialog = page.locator('.fw-upload-dialog');
@@ -55,7 +56,8 @@ const login = async page => {
             assert.equal(await page.locator('#fw-import-title').textContent(), fr ? 'Ajouter des documents' : 'Add documents');
         };
         const saved = async () => {
-            await page.waitForURL(/fw_operation=import_selection/);
+            await page.waitForURL(url => url.searchParams.get('fw_operation') === 'import_selection' &&
+                url.searchParams.get('folder_id') === String(ids.nested));
             await page.waitForLoadState('domcontentloaded');
             assert.equal(new URL(page.url()).searchParams.get('folder_id'), String(ids.nested));
             assert.equal(await dialog.isVisible(), false);
@@ -122,6 +124,7 @@ const login = async page => {
         assert.match(await rows.nth(3).textContent(), /format/i);
         assert.match(await summary.textContent(), /1 (of|sur) 4/);
         assert.equal(await dialog.isVisible(), true);
+        assert.ok(await dialog.locator('.fw-location-toggle').isDisabled(), 'Partial batch must keep its destination');
         assert.equal(await page.locator('.fw-notice-error').count(),0);
         assert.ok(await submit.isDisabled());
         assert.ok(await rows.first().locator('.fw-queue-remove').isHidden());
@@ -239,6 +242,9 @@ const login = async page => {
         await fallback.waitForURL(/tab=folder/);
         assert.equal(await fallback.locator('#folder-parent').inputValue(),String(ids.nested));
         assert.equal(await fallback.locator('#folder-policy').inputValue(),'inherit');
+        await fallback.locator('.fw-tree-create').click();
+        assert.equal(await fallback.locator('form:has(#fw-name) input[name=folder_id]').inputValue(),'0');
+        assert.equal(await fallback.locator('#folder-policy').inputValue(),'');
         await plain.close();
         console.log('PASS missing nonce refused / no-JS standalone link');
         await page.goto(folder);
@@ -304,6 +310,146 @@ const login = async page => {
         assert.equal(attempts,1);
         assert.equal(new URL(page.url()).searchParams.has('result'),false);
         console.log('PASS subfolder modal, mobile, role validation, nonce rejection, no-JS fallback and lost acknowledgement without replay');
+        const home = base + '/wp-admin/admin.php?page=filewarden';
+        const choose = async (modal, id) => {
+            await modal.locator('.fw-location-toggle').click();
+            await modal.locator('[data-folder-id="' + id + '"]').click();
+            assert.equal(await modal.locator('[name=folder_id]').inputValue(), String(id));
+        };
+        const folderPolicy = sub.locator('[name=policy_type]');
+        await page.goto(home);
+        const center = page.locator('.fw-folder-welcome [data-fw-open-folder]');
+        await center.click();
+        assert.equal(page.url(),home);
+        assert.equal(await sub.locator('.fw-location-text strong').innerText(), fr?'Racine de la bibliothèque':'Library root');
+        assert.equal(await folderPolicy.inputValue(),'');
+        assert.equal(await folderPolicy.locator('[value=inherit]').count(),0);
+        await shot('root-dialog');
+        await sub.locator('.fw-location-toggle').press('Enter');
+        await shot('root-choices');
+        assert.match(await sub.locator('[data-folder-id="'+ids.nested+'"]').getAttribute('aria-label'), /Notices.*Documentation/);
+        await page.keyboard.press('ArrowDown');
+        await page.keyboard.press('Tab');
+        assert.ok(await sub.locator('.fw-location-choices').isHidden());
+        assert.ok(await folderPolicy.evaluate(n=>n===document.activeElement));
+        await sub.locator('.fw-location-toggle').press('Enter');
+        await page.keyboard.press('End');
+        await page.keyboard.press('Escape');
+        assert.ok(await sub.isVisible());
+        assert.ok(await sub.locator('.fw-location-choices').isHidden());
+        await page.keyboard.press('Escape');
+        assert.ok(await center.evaluate(n=>n===document.activeElement));
+        await page.locator('.fw-tree-create').click();
+        await input.fill('Test '+stamp);
+        await choose(sub,ids.nested);
+        assert.equal(await folderPolicy.inputValue(),'inherit');
+        assert.equal(await sub.locator('.fw-location-text small').innerText(),'Documentation');
+        await choose(sub,0);
+        assert.equal(await folderPolicy.inputValue(),'');
+        assert.equal(await folderPolicy.evaluate(n=>n.validity.valid),false);
+        await choose(sub,ids.public);
+        assert.equal(await input.inputValue(),'Test '+stamp);
+        assert.equal(await folderPolicy.inputValue(),'inherit');
+        assert.match(await sub.locator('.fw-location-note').innerText(),/public/);
+        await save.click();
+        await page.waitForURL(/fw_operation=folder/);
+        assert.equal(new URL(page.url()).searchParams.get('folder_id'),String(ids.public));
+        assert.equal(await page.locator('.fw-subfolder-card').filter({hasText:'Test '+stamp}).count(),1);
+        await page.locator('.fw-tree-create').click();
+        assert.equal(await sub.locator('[name=folder_id]').inputValue(),'0');
+        await page.keyboard.press('Escape');
+        await create.click();
+        assert.equal(await sub.locator('[name=folder_id]').inputValue(),String(ids.public));
+        assert.equal(await folderPolicy.inputValue(),'inherit');
+        await choose(sub,ids.child);
+        assert.equal(await sub.locator('[data-folder-id="0"]').count(),0);
+        assert.match(await sub.locator('.fw-location-note').innerText(),/restriction/i);
+        await input.fill('Inherited '+stamp);
+        await save.click();
+        await page.waitForURL(u=>u.searchParams.get('folder_id')===String(ids.child));
+        assert.equal(await page.locator('.fw-subfolder-card').filter({hasText:'Inherited '+stamp}).count(),1);
+        console.log('PASS root, sidebar, contextual parent switching, explicit policy, keyboard, effective restrictions');
+        await page.goto(home);
+        await open.click();
+        const inbox = dialog.locator('.fw-unfiled-badge').first();
+        assert.ok(await inbox.isVisible());
+        assert.equal(await dialog.locator('[name=folder_id]').inputValue(),'0');
+        assert.equal(await dialog.locator('.fw-location-text strong').innerText(),fr?'Documents à classer':'Documents to classify');
+        await shot('classify-mobile');
+        await page.setViewportSize({width:1440,height:980});
+        await shot('classify');
+        await dialog.locator('.fw-location-toggle').click();
+        await shot('classify-choices');
+        await page.keyboard.press('Escape');
+        assert.ok(await dialog.isVisible());
+        const doc=file('Classify');
+        await picker.setInputFiles(doc);
+        await choose(dialog,ids.child);
+        assert.equal(await inbox.isVisible(),false);
+        assert.equal(await rows.count(),1);
+        await choose(dialog,0);
+        await submit.click();
+        await page.waitForURL(/fw_operation=import_selection/);
+        assert.equal(new URL(page.url()).searchParams.get('collection'),'unfiled');
+        assert.equal(new URL(page.url()).searchParams.get('folder_id'),'0');
+        assert.ok(await page.locator('.fw-content').getByText(doc.name,{exact:true}).count()>0);
+        await open.click();
+        assert.equal(await dialog.locator('[name=folder_id]').inputValue(),'0');
+        await choose(dialog,ids.nested);
+        await page.keyboard.press('Escape');
+        await open.click();
+        assert.ok(await inbox.isVisible());
+        assert.equal(await dialog.locator('[name=folder_id]').inputValue(),'0');
+        await choose(dialog,ids.nested);
+        const routed=file('Redirect');
+        await picker.setInputFiles(routed);
+        await submit.click();
+        await saved();
+        assert.equal(new URL(page.url()).searchParams.has('collection'),false);
+        assert.equal(count.get(routed.name),1);
+        assert.ok(await page.locator('.fw-content').getByText(routed.name,{exact:true}).count()>0);
+        await open.click();
+        assert.equal(await dialog.locator('[name=folder_id]').inputValue(),String(ids.nested));
+        await choose(dialog,0);
+        assert.ok(await inbox.isVisible());
+        const unfiled=file('To-file');
+        await picker.setInputFiles(unfiled);
+        await submit.click();
+        await page.waitForURL(u=>u.searchParams.get('collection')==='unfiled' && u.searchParams.get('fw_operation')==='import_selection');
+        assert.equal(count.get(unfiled.name),1);
+        assert.ok(await page.locator('.fw-content').getByText(unfiled.name,{exact:true}).count()>0);
+        console.log('PASS unfiled, alternate folder, reset, receipt and selected destination after upload');
+        // A user with a valid admin form nonce still needs access to the submitted folder.
+        const limited = await browser.newContext({serviceWorkers:'block'});
+        await limited.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+        const restrictedPage = await limited.newPage();
+        await login(restrictedPage, 'fw_limited');
+        await restrictedPage.goto(home);
+        const restrictedModal = restrictedPage.locator('.fw-subfolder-dialog');
+        await restrictedPage.locator('.fw-tree-create').click();
+        await restrictedModal.locator('.fw-location-toggle').click();
+        assert.equal(await restrictedModal.locator('[data-folder-id="'+ids.public+'"]').count(),1);
+        assert.equal(await restrictedModal.locator('[data-folder-id="'+ids.nested+'"]').count(),0);
+        const nonce = await restrictedModal.locator('[name=_wpnonce]').inputValue();
+        const fields = {action:'filewarden_admin',fw_dialog:'1',_wpnonce:nonce,policy_type:'inherit'};
+        const endpoint = base+'/wp-admin/admin-post.php';
+        for (const [id, intent, policy] of [[ids.nested,'0','inherit'],[0,'0','public'],[0,'1','inherit'],[ids.public,'1','public']]) {
+            const refused = await restrictedPage.request.post(endpoint,{form:{
+                ...fields, operation:'folder', name:'Refused '+stamp, folder_id:String(id), fw_root:intent, policy_type:policy
+            }});
+            const outcome = await refused.json();
+            assert.ok(outcome.error && !outcome.saved && !outcome.feedback);
+        }
+        const refusedUpload = await restrictedPage.request.post(endpoint,{multipart:{
+            ...fields, operation:'add_document',source:'upload',fw_queue:'1',folder_id:String(ids.nested),file:file('Refused')
+        }});
+        const refusal = await refusedUpload.json();
+        assert.ok(refusal.error && !refusal.saved && !refusal.feedback);
+        await limited.close();
+        await page.goto(folder);
+        assert.equal(await page.locator('.fw-subfolder-card').filter({hasText:'Refused '+stamp}).count(),0);
+        assert.equal(await page.locator('.fw-content').getByText(file('Refused').name,{exact:true}).count(),0);
+        console.log('PASS filtered choices and server refusal of unauthorized parent, invalid root, inheritance and upload');
         assert.deepEqual(errors,[]);
         console.log('PASS retry only failed file / HTTP and unconfirmed results / lost acknowledgement after a real save / no replay');
     } finally {await browser.close();}

@@ -55,6 +55,77 @@
         const arrange = () => { if (mobile.matches) destination.append(rename); else actions.insertBefore(rename, menu); };
         mobile.addEventListener('change', arrange); arrange();
     });
+    // Keep a single disclosure per document, including when switching to the mobile layout.
+    const table = document.querySelector('.filewarden-documents');
+    if (table) {
+        const mobile = window.matchMedia('(max-width: 782px)');
+        const slots = [];
+        let open = null;
+        const spanVisibleColumns = () => {
+            if (!open) return;
+            const {row, panel} = open;
+            // Hidden mobile cells must not create two empty columns in the table.
+            panel.cells[0].colSpan = Array.from(row.cells).filter(cell => getComputedStyle(cell).display !== 'none').length;
+        };
+        const collapse = () => {
+            if (!open) return;
+            open.button.setAttribute('aria-expanded', 'false');
+            open.button.removeAttribute('aria-controls');
+            open.panel.remove();
+            open = null;
+        };
+        table.querySelectorAll('.fw-document-access').forEach((box, index) => {
+            const link = box.querySelector('a.fw-access-trigger');
+            const template = box.querySelector('template');
+            const row = box.closest('tr');
+            const compact = row.querySelector('.fw-mobile-access');
+            if (!link || !template?.content || !compact) return;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = link.className;
+            button.setAttribute('aria-expanded', 'false');
+            button.append(...link.childNodes);
+            link.replaceWith(button);
+            const cell = box.parentElement;
+            compact.replaceChildren();
+            const position = () => {
+                const focused = document.activeElement === button;
+                (mobile.matches ? compact : cell).append(box);
+                if (focused) button.focus({preventScroll: true});
+            };
+            slots.push(position);
+            if (mobile.matches) position();
+            button.addEventListener('click', () => {
+                const same = open?.button === button;
+                collapse();
+                if (same) return;
+                const panel = document.createElement('tr');
+                panel.className = 'fw-document-access-row';
+                panel.id = 'fw-document-access-' + index;
+                const content = panel.insertCell();
+                content.append(template.content.cloneNode(true));
+                open = {button, panel, row};
+                spanVisibleColumns();
+                row.after(panel);
+                button.setAttribute('aria-controls', panel.id);
+                button.setAttribute('aria-expanded', 'true');
+            });
+        });
+        if (slots.length) {
+            mobile.addEventListener('change', () => {
+                slots.forEach(position => position());
+                spanVisibleColumns();
+            });
+            table.addEventListener('keydown', event => {
+                if (event.key !== 'Escape' || !open || event.defaultPrevented) return;
+                const {button, panel} = open;
+                if (event.target !== button && !panel.contains(event.target)) return;
+                event.preventDefault();
+                collapse();
+                button.focus();
+            });
+        }
+    }
     const bar = document.querySelector('.fw-selection');
     if (!bar) return;
     const boxes = [...document.querySelectorAll('[data-document-selection]')];

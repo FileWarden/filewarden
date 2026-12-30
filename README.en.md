@@ -4,19 +4,18 @@
 <p align="center"><strong>Your files. Your control.</strong><br />Private document management and controlled folder publishing for WordPress.</p>
 
 <p align="center"><a href="README.md">Français</a> · <strong>English</strong><br />
-<a href="https://github.com/FileWarden/filewarden/releases/latest">Download the stable release</a> · <a href="https://filewarden.org/docs/index.en.html">Documentation</a> · <a href="docs/validation/v1.2.2.md">Validation report</a></p>
+<a href="https://github.com/FileWarden/filewarden/releases/latest">Download the stable release</a> · <a href="https://filewarden.org/docs/index.en.html">Documentation</a> · <a href="docs/validation/v1.3.0.md">Validation report</a></p>
 
 FileWarden is an open-source WordPress plugin for organizing private documents, publishing a folder on a page, sharing files through temporary links and collecting files from partners. The files stay on your server. You decide who can read them.
 
-**[Download the installable ZIP](https://github.com/FileWarden/filewarden/releases/latest)** · [What's new in 1.2.2](docs/releases/v1.2.2.md) · [Project guides](https://filewarden.org/docs/index.en.html)
+**[Download the installable ZIP](https://github.com/FileWarden/filewarden/releases/latest)** · [What's new in 1.3.0](docs/releases/v1.3.0.md) · [Project guides](https://filewarden.org/docs/index.en.html)
 
 ## In the Library
 
-Large folders and search results load faster when documents share the same folder tree. FileWarden still checks each document against its own access rules and those of its parent folders.
-
-- **Who can read this folder?** Open the access summary to compare the rules of the current folder and its parents. When role lists overlap, the table shows which conditions an account must meet, including accounts with more than one role. For public folders, the **Everyone** row shows where public access was set and where it was inherited.
-- **Create subfolder** opens a dialog in the current folder. Enter a name, keep inherited permissions or select a more restrictive rule. Once the server confirms creation, the parent folder refreshes to show the new subfolder.
-- **Add documents** opens a dialog in the current folder. Check the destination and permissions, then follow each file’s progress. The folder refreshes when all additions are confirmed. If an outcome is uncertain, check the folder before sending the file again.
+- **Create folder** from the sidebar or Library home screen to start at the root or choose a parent. At the root, choose who can read the folder. **Create subfolder** starts in the current folder and offers to inherit its rules.
+- **Add documents** lets you change the destination without losing your selection. Use the unpublished collection to file documents later. Partial imports keep the same destination. If a confirmation is missing, check the destination before sending a file again.
+- **Who can read this document?** Open its **Effective access** badge to compare folder, retained and file rules. For example, a public file inside a folder restricted to three roles shows “3 roles” and “Limited by folder”. “Multiple conditions” means that more than one role list must be satisfied.
+- **Understand access** below the folder name shows where a rule was set and where it is inherited. FileWarden checks each document individually, including in search results.
 
 ## What you can do
 

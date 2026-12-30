@@ -3,7 +3,7 @@ Contributors: mikatchu
 Tags: documents, file management, access control
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,6 +16,8 @@ FileWarden provides a private document library and shortcode folder publication 
 
 * Optional first-install setup wizard, resumable from Storage and security. New objects in verified custom private folders are encrypted by default.
 * Nested folders, authorized search, sorting, rename and reviewed multi-selection actions.
+* Choose a destination when creating folders or adding documents. Keep files in the unpublished collection until you are ready to file them.
+* Open a document's access badge to compare folder, retained and file rules without leaving the Library.
 * Document details, optional private descriptions (400 characters), exact-content duplicate review and independent copies.
 * File and ancestor access rules applied together; public file rules never override a restricted folder. Administrator global reading does not grant modification rights.
 * Trash and restoration, audit history, optional expiring IP capture and Diagnostics.
@@ -72,6 +74,11 @@ Use private GitHub vulnerability reporting at https://github.com/FileWarden/file
 
 == Changelog ==
 
+= 1.3.0 =
+* Choose the library root or an accessible parent when creating a folder. Subfolders start in the current folder.
+* Choose where to add documents, including the unpublished collection. Keep partial uploads tied to their original destination.
+* Expand a compact access badge to see how folder and file rules work together. Existing permissions and inheritance are unchanged.
+
 = 1.2.2 =
 * Speed up browsing and search in the admin Library by avoiding repeated folder lookups.
 * Keep individual file checks, inherited permissions and existing restrictions unchanged.
@@ -100,6 +107,9 @@ Use private GitHub vulnerability reporting at https://github.com/FileWarden/file
 * First stable release based on RC5, with guided setup and encryption by default in custom private storage.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Back up your database, configuration, keys and files together. No database or storage migration is needed from 1.2.2.
 
 = 1.2.2 =
 Back up your database, configuration, keys and files together. No database or storage migration is needed from 1.2.1.

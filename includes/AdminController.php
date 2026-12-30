@@ -209,12 +209,12 @@ final class AdminController {
 	 * @return mixed Operation result.
 	 */
 	public function submit() {
-		$folder    = 0;
-		$page      = 'filewarden';
-		$created   = null;
-		$operation = '';
-		$queued    = false;
-		$subfolder = false;
+		$folder        = 0;
+		$page          = 'filewarden';
+		$created       = null;
+		$operation     = '';
+		$queued        = false;
+		$folder_dialog = false;
 		try {
 			$this->service->require_capability( 'filewarden_manage_settings' );
 			check_admin_referer( 'filewarden_admin' );
@@ -226,8 +226,8 @@ final class AdminController {
 				}
 				$operation = $source;
 			}
-			$queued    = in_array( $operation, array( 'upload', 'import' ), true ) && isset( $_POST['fw_queue'] ) && '1' === $_POST['fw_queue'];
-			$subfolder = 'folder' === $operation && isset( $_POST['fw_dialog'] ) && '1' === $_POST['fw_dialog'];
+			$queued        = in_array( $operation, array( 'upload', 'import' ), true ) && isset( $_POST['fw_queue'] ) && '1' === $_POST['fw_queue'];
+			$folder_dialog = 'folder' === $operation && isset( $_POST['fw_dialog'] ) && '1' === $_POST['fw_dialog'];
 			if ( 'database_repair' === $operation ) {
 				$page = 'filewarden-settings';
 				DatabaseUpgrade::repair( isset( $_POST['backup_confirmed'] ) && '1' === $_POST['backup_confirmed'] );
@@ -294,13 +294,14 @@ final class AdminController {
 						throw new \InvalidArgumentException( 'Invalid document.' ); }
 					$folder = $this->service->change_policy( 'document', $uuid, $policy );
 				} elseif ( 'folder' === $operation ) {
-					if ( $subfolder && $folder < 1 ) {
+					// Never turn a missing subfolder parent into an implicit root creation.
+					if ( $folder_dialog && ( 0 === $folder ) !== ( isset( $_POST['fw_root'] ) && '1' === $_POST['fw_root'] ) ) {
 						throw new \InvalidArgumentException( 'Missing parent folder.' );
 					}
 					$name  = isset( $_POST['name'] ) && is_string( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
 					$child = $this->service->create_folder( $name, $folder, $policy );
-					// The modal refreshes its parent. The standalone form opens the new folder.
-					if ( ! $subfolder ) {
+					// Show the chosen parent, or open a newly created top-level folder.
+					if ( ! $folder_dialog || 0 === $folder ) {
 						$folder = $child;
 					}
 				} elseif ( 'upload' === $operation ) {
@@ -363,13 +364,14 @@ final class AdminController {
 		} catch ( \Throwable $error ) {
 			$result = 'failed';
 		}
-		if ( $subfolder ) {
+		if ( $folder_dialog ) {
 			nocache_headers();
 			if ( 'success' === $result ) {
 				wp_send_json(
 					array(
-						'saved'    => true,
-						'feedback' => Notice::receipt( 'success', 'folder', $folder ),
+						'saved'     => true,
+						'folder_id' => (string) $folder,
+						'feedback'  => Notice::receipt( 'success', 'folder', $folder ),
 					)
 				);
 			}
@@ -491,7 +493,9 @@ final class AdminController {
 			echo '<label><input type="checkbox" name="roles[]" value="' . esc_attr( $key ) . '"' . checked( in_array( $key, $policy['roles'] ?? array(), true ), true, false ) . '> ' . esc_html( translate_user_role( $role['name'] ) ) . '</label> ';
 		}
 		echo '</fieldset>';
-		if ( 'subfolder' === $prefix ) {
+		if ( in_array( $prefix, array( 'subfolder', 'fw-import' ), true ) ) {
+			$zero = 'fw-import' === $prefix ? __( 'With inheritance, each document follows its folder’s access rules once filed.', 'filewarden' ) : __( 'At the library root, choose who can read the folder.', 'filewarden' );
+			echo '<p class="description fw-location-note" role="status" data-zero="' . esc_attr( $zero ) . '" data-public="' . esc_attr__( 'This folder is public. Inherited access allows reading without an account.', 'filewarden' ) . '" data-private="' . esc_attr__( 'The selected folder’s restrictions apply even if you choose Public.', 'filewarden' ) . '" data-restricted="' . esc_attr__( 'Your rule further restricts access to this public folder’s contents.', 'filewarden' ) . '"></p>';
 			return;
 		}
 		echo '<p class="description">' . esc_html__( 'The most restrictive rules apply: those of the file and its folder. A Public file stays private when its folder is restricted.', 'filewarden' ) . '</p>';
@@ -516,6 +520,33 @@ final class AdminController {
 			echo '<option value="' . esc_attr( $value ) . '"' . selected( $folder, $value, false ) . '>' . esc_html( $name ) . '</option>';
 		}
 		echo '</select>';
+	}
+
+	/**
+	 * A dialog reuses only the folders already authorized for the current tree.
+	 * The server independently checks the selected destination on every write.
+	 *
+	 * @param int  $folder Current folder ID.
+	 * @param bool $import Whether zero refers to unfiled files instead of the library root.
+	 */
+	public function dialog_location( $folder, $import ) {
+		$id    = $import ? 'fw-import-destination' : 'fw-subfolder-parent';
+		$zero  = $import ? __( 'Documents to classify', 'filewarden' ) : __( 'Library root', 'filewarden' );
+		$label = $import ? __( 'Destination folder', 'filewarden' ) : __( 'Location', 'filewarden' );
+		echo '<div class="fw-location" data-initial="' . esc_attr( $folder ) . '" data-zero="' . esc_attr( $zero ) . '" data-parent="' . esc_attr__( 'Parent folder', 'filewarden' ) . '" data-choose="' . esc_attr__( 'Choose an access policy', 'filewarden' ) . '">';
+		echo '<input type="hidden" name="folder_id" value="' . esc_attr( $folder ) . '">';
+		echo '<label id="' . esc_attr( $id ) . '-label" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
+		echo '<button class="fw-location-toggle" type="button" id="' . esc_attr( $id ) . '" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '-choices" aria-labelledby="' . esc_attr( $id ) . '-label ' . esc_attr( $id ) . '">';
+		echo '<span class="fw-action-icon fw-icon-folder-open" aria-hidden="true"></span><span class="fw-location-text"><small></small><strong></strong></span>';
+		if ( $import ) {
+			echo '<span class="fw-unfiled-badge" hidden>' . esc_html__( 'Not published', 'filewarden' ) . '</span>';
+		}
+		echo '<span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></button>';
+		echo '<div class="fw-location-choices" id="' . esc_attr( $id ) . '-choices" role="group" aria-labelledby="' . esc_attr( $id ) . '-label" hidden></div>';
+		if ( $import ) {
+			echo '<p class="fw-location-info" hidden><span class="fw-action-icon fw-icon-info" aria-hidden="true"></span>' . esc_html__( 'These documents will not be published. You can file them later.', 'filewarden' ) . '</p>';
+		}
+		echo '</div>';
 	}
 
 	/**
@@ -593,6 +624,9 @@ final class AdminController {
 			)
 		);
 		$this->form_start( 'add_document', true );
+		if ( $in_dialog ) {
+			$this->dialog_location( $folder, true );
+		}
 		echo '<fieldset class="filewarden-sources"><legend>' . esc_html__( 'Choose a source', 'filewarden' ) . '</legend>';
 		echo '<label><input type="radio" name="source" value="upload"' . checked( ! $title, true, false ) . '><span class="fw-action-icon fw-icon-laptop-minimal" aria-hidden="true"></span>' . esc_html__( 'From my computer', 'filewarden' ) . '</label>';
 		if ( current_user_can( 'upload_files' ) ) {
@@ -618,7 +652,9 @@ final class AdminController {
 		}
 		echo '<ul class="fw-upload-selection" hidden></ul>';
 		if ( $contextual ) {
-			echo '<input type="hidden" name="folder_id" value="' . esc_attr( $folder ) . '">';
+			if ( ! $in_dialog ) {
+				echo '<input type="hidden" name="folder_id" value="' . esc_attr( $folder ) . '">';
+			}
 			$this->policy_controls( $in_dialog ? 'fw-import' : 'document', array( 'type' => 'inherit' ), true );
 		} else {
 			$this->policy_fields( 'document', $folder );
@@ -640,7 +676,7 @@ final class AdminController {
 		if ( $in_dialog ) {
 			echo '<button class="button" type="button" data-fw-cancel-import>' . esc_html__( 'Cancel', 'filewarden' ) . '</button>';
 		}
-		echo '<button class="button button-primary" type="submit" name="filewarden_save"><span class="fw-action-icon fw-icon-file-plus-2" aria-hidden="true"></span>' . esc_html__( 'Add to this folder', 'filewarden' ) . '</button></p>';
+		echo '<button class="button button-primary" type="submit" name="filewarden_save"><span class="fw-action-icon fw-icon-file-plus-2" aria-hidden="true"></span>' . esc_html( $in_dialog ? __( 'Add documents', 'filewarden' ) : __( 'Add to this folder', 'filewarden' ) ) . '</button></p>';
 		echo '</form>';
 	}
 

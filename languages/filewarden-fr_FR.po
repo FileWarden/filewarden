@@ -4657,3 +4657,64 @@ msgstr "Accès en lecture"
 
 msgid "Everyone"
 msgstr "Tout le monde"
+
+msgid "Library root"
+msgstr "Racine de la bibliothèque"
+
+msgid "Location"
+msgstr "Emplacement"
+
+msgid "Creation not confirmed. Check the selected location before trying again."
+msgstr "Création non confirmée. Vérifiez l’emplacement choisi avant de réessayer."
+
+msgid "These documents will not be published. You can file them later."
+msgstr "Ces documents ne seront pas publiés. Vous pourrez les classer plus tard."
+
+msgid "With inheritance, each document follows its folder’s access rules once filed."
+msgstr "Après classement, chaque document en mode héritage suivra les droits de son dossier."
+
+msgid "At the library root, choose who can read the folder."
+msgstr "À la racine, choisissez qui peut consulter ce dossier."
+
+msgid "This folder is public. Inherited access allows reading without an account."
+msgstr "Ce dossier est public. Avec l’héritage, la lecture est possible sans compte."
+
+msgid "The selected folder’s restrictions apply even if you choose Public."
+msgstr "Les restrictions du dossier choisi s’appliquent même si vous sélectionnez « Public »."
+
+msgid "Your rule further restricts access to this public folder’s contents."
+msgstr "Votre règle limite l’accès aux éléments ajoutés dans ce dossier public."
+
+msgid "Document access by level"
+msgstr "Accès au document par niveau"
+
+msgid "Inherited from folder"
+msgstr "Hérité du dossier"
+
+msgid "Signed in"
+msgstr "Connectés"
+
+msgid "Limited by folder"
+msgstr "Limité par le dossier"
+
+msgid "Limited by retained rules"
+msgstr "Limité par les règles conservées"
+
+msgid "Anyone can read this document, even without an account."
+msgstr "Tout le monde peut lire ce document, même sans compte."
+
+msgid "You must be signed in to read this document."
+msgstr "Vous devez être connecté pour lire ce document."
+
+msgid "Any one of the checked roles is enough to read this document."
+msgstr "Un seul des rôles cochés suffit pour lire ce document."
+
+msgid "A role checked in every column that lists roles is enough to read this document."
+msgstr "Pour lire ce document, il suffit d’avoir un rôle coché dans toutes les colonnes qui indiquent des rôles."
+
+#, php-format
+msgid "Retained rule %s"
+msgstr "Règle conservée %s"
+
+msgid "Accounts with global read access can still read this document."
+msgstr "Les comptes disposant du droit de lecture globale conservent l’accès à ce document."

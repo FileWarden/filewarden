@@ -389,6 +389,24 @@
 .fw-workspace .fw-backup-actions [data-backup-download]{order:-1}
 .fw-workspace .fw-backup-actions [data-backup-cancel]{margin-left:auto;color:var(--fw-action-danger);border-color:var(--fw-action-danger);background:var(--fw-brand-white)}
 @media(max-width:782px){.fw-workspace .fw-search-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.fw-workspace .fw-filter-toggle{grid-column:1/-1;justify-self:stretch;justify-content:center}.fw-workspace .fw-selection [data-bulk-trash]{margin-left:0}}
+@media(max-width:420px){
+    .fw-workspace .filewarden-documents>thead>tr>th:nth-child(2),
+    .fw-workspace .filewarden-documents>tbody>tr>td:nth-child(2){width:46px}
+    .fw-workspace .filewarden-documents>thead>tr>th:nth-child(3),
+    .fw-workspace .filewarden-documents>tbody>tr>td:nth-child(3){width:66px}
+    .fw-workspace .filewarden-documents>thead>tr>th,
+    .fw-workspace .filewarden-documents>tbody>tr>td{font-size:11px;padding-inline:3px}
+    .fw-workspace .filewarden-documents .fw-document-header{gap:3px}
+    .fw-workspace .fw-access-trigger{font-size:11px}
+    .fw-workspace .fw-document-access .fw-access-status{flex-wrap:wrap;gap:4px}
+    .fw-workspace .fw-document-access .fw-access-trigger{padding-inline:5px;gap:3px}
+}
+@media(max-width:380px){
+    .fw-workspace .filewarden-documents>thead>tr>th,
+    .fw-workspace .filewarden-documents>tbody>tr>td{box-sizing:border-box}
+    .fw-workspace .fw-document-access .fw-access-trigger{padding-inline:3px;gap:2px}
+    .fw-workspace .fw-document-access .fw-access-trigger [aria-hidden]{width:12px;height:12px;font-size:12px}
+}
 @media(max-width:600px){.fw-workspace .fw-search-main{flex-direction:column;align-items:stretch}.fw-workspace .fw-search-tools,.fw-workspace .fw-filter-groups{grid-template-columns:minmax(0,1fr)}.fw-workspace .fw-filter-groups fieldset+fieldset{border-left:0;border-top:1px solid var(--fw-line);padding:16px 0 0}.fw-workspace .fw-filter-actions{align-items:stretch;flex-direction:column}.fw-workspace .fw-selection{align-items:stretch}.fw-workspace .fw-selection .fw-destination-field{min-width:0;max-width:none;width:100%}.fw-workspace .fw-selection>button{width:100%}.fw-workspace .fw-backup-actions{align-items:stretch;flex-direction:column}.fw-workspace .fw-backup-actions [data-backup-cancel]{margin-left:0}.fw-action-dialog,.filewarden-admin.fw-library-dialog{padding:20px;max-height:calc(100dvh - 24px)}}
 @media(pointer:coarse){.fw-workspace .fw-filter-groups input,.fw-workspace .fw-search-field select,.fw-workspace .fw-destination-field select{min-height:44px}}
 .fw-workspace .fw-backup-components{padding:18px;border:1px solid var(--fw-line);border-radius:10px;margin:0 0 24px;background:var(--fw-control-soft)}
@@ -443,7 +461,29 @@
     width:fit-content;max-width:100%;min-height:36px;list-style:none;border-radius:6px;
 }
 .fw-folder-access summary::-webkit-details-marker{display:none}
-.fw-folder-access summary:focus-visible,.fw-folder-access-table:focus-visible{
+.fw-document-access{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:100%}
+.fw-document-access .fw-access-status{max-width:100%}
+.fw-workspace .fw-document-access .fw-access-trigger{
+    display:inline-flex;align-items:center;gap:5px;max-width:100%;margin:0;padding:5px 9px;
+    border-radius:20px;box-sizing:border-box;font-family:inherit;font-weight:600;
+    text-align:start;text-decoration:none;cursor:pointer;line-height:1.45;overflow-wrap:normal;
+}
+.fw-workspace .fw-access-trigger [aria-hidden]{
+    flex:none;width:14px;height:14px;font-size:14px;line-height:1;
+}
+.fw-workspace .fw-access-trigger:is(:hover,[aria-expanded=true]){background:#dce9ff;color:var(--fw-brand-navy)}
+.fw-access-trigger[aria-expanded=true] .dashicons-arrow-down-alt2{transform:rotate(180deg)}
+.fw-document-access a .dashicons-arrow-down-alt2{display:none}
+.fw-access-limit{color:#855400;font-size:12px;line-height:1.35;font-weight:500;overflow-wrap:normal}
+.fw-workspace .filewarden-documents>tbody>tr.fw-document-access-row>td{width:auto;padding:0 6px 12px}
+.fw-document-access-row .fw-folder-access-body{margin:0;text-align:start}
+.fw-workspace .fw-document-access-row .fw-folder-access-table thead th{background:#f6f9fc}
+.fw-workspace .fw-document-access-row .fw-folder-access-table tbody th{background:white}
+@media(max-width:782px){
+    .fw-workspace .fw-document-access .fw-access-trigger{min-height:36px;padding:5px 7px;gap:4px}
+    .fw-workspace .fw-document-access-row .fw-folder-access-table[role=region] th:first-child{min-width:clamp(80px,26vw,104px);max-width:106px}
+}
+.fw-workspace .fw-access-trigger:focus-visible,.fw-folder-access summary:focus-visible,.fw-folder-access-table:focus-visible{
     outline:2px solid var(--fw-brand-slate);outline-offset:3px;
 }
 .fw-folder-access summary .filewarden-policy{border-radius:20px;padding:5px 11px}
@@ -531,14 +571,21 @@
 .fw-workspace .fw-backup [data-backup-custom-options]>fieldset>legend{font-weight:600;padding:0 8px 0 0}
 .fw-workspace .fw-backup [data-backup-custom-options][hidden],.fw-workspace .fw-backup [data-backup-group][hidden]{display:none}
 /* Six list columns: reserve all four actions before distributing the flexible widths. */
-@media(min-width:783px){.fw-workspace .fw-table-wrap:has(.filewarden-documents){overflow-x:auto}.fw-workspace .filewarden-documents{width:100%;min-width:920px;table-layout:fixed}.fw-workspace .filewarden-documents thead th:first-child{width:28%}.fw-workspace .filewarden-documents thead th:nth-child(2){width:8%}.fw-workspace .filewarden-documents thead th:nth-child(3){width:12%}.fw-workspace .filewarden-documents thead th:nth-child(4){width:14%}.fw-workspace .filewarden-documents thead th:nth-child(5){width:auto;white-space:nowrap}.fw-workspace .filewarden-documents thead th:last-child{width:196px;text-align:right}.fw-workspace .filewarden-documents td:nth-child(5){padding-right:20px}.fw-workspace .filewarden-documents .fw-row-actions{flex-wrap:nowrap}}
-@media(min-width:783px) and (pointer:coarse){.fw-workspace .filewarden-documents{min-width:980px}.fw-workspace .filewarden-documents thead th:last-child{width:218px}}
+@media(min-width:783px){.fw-workspace .fw-table-wrap:has(.filewarden-documents){overflow-x:auto}.fw-workspace .filewarden-documents{width:100%;min-width:920px;table-layout:fixed}.fw-workspace .filewarden-documents>thead>tr>th:first-child{width:auto}.fw-workspace .filewarden-documents>thead>tr>th:nth-child(2){width:8%}.fw-workspace .filewarden-documents>thead>tr>th:nth-child(3){width:12%}.fw-workspace .filewarden-documents>thead>tr>th:nth-child(4){width:13%}.fw-workspace .filewarden-documents>thead>tr>th:nth-child(5){width:clamp(142px,16%,200px);white-space:nowrap}.fw-workspace .filewarden-documents>thead>tr>th:last-child{width:196px;text-align:right}.fw-workspace .filewarden-documents>tbody>tr>td:nth-child(5){padding-inline-end:8px}.fw-workspace .filewarden-documents .fw-row-actions{flex-wrap:nowrap}}
+@media(min-width:783px) and (pointer:coarse){.fw-workspace .filewarden-documents{min-width:980px}.fw-workspace .filewarden-documents>thead>tr>th:last-child{width:218px}}
+@media(min-width:783px) and (pointer:fine){
+    .fw-workspace .filewarden-documents{min-width:830px}
+    .fw-workspace .filewarden-documents>thead>tr>th,
+    .fw-workspace .filewarden-documents>tbody>tr>td:not(:last-child),
+    .fw-workspace .filewarden-documents>tbody>tr>th{padding-inline:8px}
+    .fw-workspace .filewarden-documents .fw-document-name{gap:8px}
+}
 /* The dialog owns scrolling; an inner sticky-panel viewport must not clip Cancel. */
 .fw-action-dialog .fw-inspector{max-height:none;overflow:visible}
 .fw-action-dialog .fw-inspector .fw-cancel{display:block;width:fit-content;max-width:100%;margin:18px auto 4px;padding:2px 4px;text-align:center}
-@media(max-width:782px){.fw-workspace .fw-settings-nav .fw-settings-kicker{font-size:16px}.fw-workspace .filewarden-documents{min-width:0;table-layout:fixed}.fw-workspace .filewarden-documents th,.fw-workspace .filewarden-documents td{padding:12px 5px;overflow-wrap:anywhere}.fw-workspace .filewarden-documents th:nth-child(2),.fw-workspace .filewarden-documents td:nth-child(2){width:55px}.fw-workspace .filewarden-documents th:nth-child(3),.fw-workspace .filewarden-documents td:nth-child(3){width:75px}.fw-workspace .filewarden-documents th:nth-child(4),.fw-workspace .filewarden-documents td:nth-child(4){display:none}.fw-workspace .filewarden-documents th:nth-child(5),.fw-workspace .filewarden-documents td:nth-child(5){display:none}.fw-workspace .filewarden-documents th:last-child,.fw-workspace .filewarden-documents td:last-child{width:42px}.fw-workspace .filewarden-documents .fw-row-actions>.button{display:none}.fw-workspace .filewarden-documents .fw-document-name{flex-wrap:wrap;gap:6px}.fw-workspace .filewarden-documents .fw-document-name img{width:24px;height:29px}.fw-workspace .filewarden-documents .fw-document-name a{flex-basis:100%}.fw-workspace .fw-document-header{gap:7px}}
+@media(max-width:782px){.fw-workspace .fw-settings-nav .fw-settings-kicker{font-size:16px}.fw-workspace .filewarden-documents{min-width:0;table-layout:fixed}.fw-workspace .filewarden-documents>thead>tr>th,.fw-workspace .filewarden-documents>tbody>tr>td{padding:12px 5px;overflow-wrap:anywhere}.fw-workspace .filewarden-documents>thead>tr>th:nth-child(2),.fw-workspace .filewarden-documents>tbody>tr>td:nth-child(2){width:55px}.fw-workspace .filewarden-documents>thead>tr>th:nth-child(3),.fw-workspace .filewarden-documents>tbody>tr>td:nth-child(3){width:75px}.fw-workspace .filewarden-documents>thead>tr>th:nth-child(4),.fw-workspace .filewarden-documents>tbody>tr>td:nth-child(4){display:none}.fw-workspace .filewarden-documents>thead>tr>th:nth-child(5),.fw-workspace .filewarden-documents>tbody>tr>td:nth-child(5){display:none}.fw-workspace .filewarden-documents>thead>tr>th:last-child,.fw-workspace .filewarden-documents>tbody>tr>td:last-child{width:42px}.fw-workspace .filewarden-documents .fw-row-actions>.button{display:none}.fw-workspace .filewarden-documents .fw-document-name{flex-wrap:wrap;gap:6px}.fw-workspace .filewarden-documents .fw-document-name img{width:24px;height:29px}.fw-workspace .filewarden-documents .fw-document-name a{flex-basis:100%}.fw-workspace .fw-document-header{gap:7px}}
 @media(max-width:600px){.fw-workspace .fw-search-main{flex-direction:row;flex-wrap:wrap}.fw-workspace .fw-search-combined{flex-basis:100%}.fw-workspace .fw-search-main>.button{flex:1}.fw-workspace .fw-search-combined .fw-search-field{max-width:48%;padding:0 3px}.fw-workspace .fw-search-combined .fw-search-field select{font-size:11px}.fw-workspace .fw-selection{flex-direction:row;align-items:center}.fw-workspace .fw-selection-count{width:100%}.fw-workspace .fw-selection>button{width:auto;flex:1}.fw-workspace .fw-selection .fw-selection-clear{flex-basis:100%}.fw-workspace .fw-trash-table thead{position:static;width:auto;height:auto;clip-path:none;display:block;overflow:visible}.fw-workspace .fw-trash-table thead tr{margin:0;padding:10px;border:0}.fw-workspace .fw-trash-table thead th:not(:first-child){display:none}}
-@media(max-width:782px){.fw-workspace .fw-mobile-access{display:block;flex-basis:100%;margin-top:5px;font-size:11px;font-weight:400}.fw-workspace .fw-mobile-access summary{cursor:pointer;color:var(--fw-brand-slate)}.fw-workspace .fw-mobile-access p{font-size:11px;margin:6px 0}.fw-workspace .fw-mobile-file-actions{display:block}.fw-workspace .fw-mobile-file-actions .fw-rename{display:flex}.fw-workspace .filewarden-documents th:first-child{width:auto!important}.fw-workspace .fw-document-header{flex-wrap:wrap}.fw-workspace .filewarden-documents th:last-child{font-size:0}.fw-workspace .filewarden-documents th:last-child:after{content:'â‹¯';font-size:16px}}
+@media(max-width:782px){.fw-workspace .fw-mobile-access{display:block;flex-basis:100%;margin-top:5px;font-size:11px;font-weight:400}.fw-workspace .fw-mobile-access summary{cursor:pointer;color:var(--fw-brand-slate)}.fw-workspace .fw-mobile-access p{font-size:11px;margin:6px 0}.fw-workspace .fw-mobile-file-actions{display:block}.fw-workspace .fw-mobile-file-actions .fw-rename{display:flex}.fw-workspace .filewarden-documents>thead>tr>th:first-child{width:auto!important}.fw-workspace .fw-document-header{flex-wrap:wrap}.fw-workspace .filewarden-documents>thead>tr>th:last-child{font-size:0}.fw-workspace .filewarden-documents>thead>tr>th:last-child:after{content:'\22ef';font-size:16px}}
 @media(pointer:coarse){.wp-core-ui .fw-workspace .button.fw-rename-folder,.wp-core-ui .fw-library-dialog .button.fw-dialog-close,.wp-core-ui .fw-action-dialog .fw-inspector .fw-close{width:44px;height:44px;min-height:44px;max-height:44px}.fw-workspace .fw-header-selection{min-height:44px;min-width:30px}}
 /* Private document sheet: natural height, one scrolling container, shared brand tokens. */
 .fw-action-dialog.fw-document-dialog{width:min(720px,calc(100vw - 32px));max-width:720px}
@@ -585,8 +632,43 @@ html:has(.fw-creation-dialog[open]){overflow:hidden}
 .fw-workspace .fw-creation-dialog .fw-editor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 24px 16px;margin:0}
 .fw-creation-dialog .fw-editor-heading>div{min-width:0}
 .fw-workspace .fw-creation-dialog .fw-editor-heading h2{margin:0;font-size:20px;line-height:1.35;outline:0}
-:is(#fw-import-destination,#fw-subfolder-parent){color:var(--fw-brand-slate);margin:6px 0 0;overflow-wrap:anywhere}
-:is(#fw-import-destination,#fw-subfolder-parent) span{vertical-align:middle;margin-right:6px}
+.fw-creation-dialog .fw-location{margin-bottom:18px}
+.fw-creation-dialog .fw-location [hidden]{display:none}
+.fw-creation-dialog .fw-location label{display:block;font-weight:600;margin:0 0 7px}
+.fw-creation-dialog .fw-location button{
+  box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;min-height:44px;
+  cursor:pointer;color:var(--fw-brand-navy);background:var(--fw-brand-white);font:inherit;text-align:start;overflow-wrap:anywhere;
+  border:1px solid var(--fw-line);border-radius:8px
+}
+.fw-creation-dialog .fw-location-toggle:not(:disabled):is(:hover,[aria-expanded=true]){border-color:var(--fw-brand-slate)}
+.fw-creation-dialog .fw-location-toggle:disabled{background:var(--fw-control-soft);cursor:default}
+.fw-creation-dialog .fw-location-toggle:disabled .dashicons-arrow-down-alt2{visibility:hidden}
+.fw-creation-dialog .fw-location-toggle[aria-expanded=true] .dashicons-arrow-down-alt2{transform:rotate(180deg)}
+.fw-creation-dialog .fw-location :is(.dashicons,.fw-action-icon){flex:none;color:var(--fw-brand-slate)}
+.fw-creation-dialog .fw-location-text,.fw-creation-dialog .fw-location-choices button>span:nth-child(2){min-width:0;flex:1}
+.fw-creation-dialog .fw-location-text small{display:block;color:var(--fw-brand-slate);font-size:12px;line-height:1.55}
+.fw-creation-dialog .fw-location-text small:empty{display:none}
+.fw-creation-dialog .fw-location .fw-unfiled-badge{background:var(--fw-recovery-surface);font-size:11px;white-space:nowrap}
+.fw-creation-dialog .fw-location :is(.dashicons-archive,.fw-unfiled-badge){color:var(--fw-recovery-tone)}
+.fw-creation-dialog .fw-location .fw-location-info{display:flex;align-items:flex-start;gap:7px;margin:8px 0 0;color:var(--fw-brand-slate)}
+.fw-creation-dialog .fw-location-info .fw-action-icon{width:16px;height:16px;margin-top:2px}
+.fw-creation-dialog .fw-location-choices{
+  padding:6px;margin-top:6px;border:1px solid var(--fw-line);border-radius:8px;
+  max-height:min(310px,38vh);overflow:auto;scroll-padding:6px;overscroll-behavior:contain
+}
+.fw-creation-dialog .fw-location-choices button{min-height:36px;border:0;padding:7px 8px;padding-inline-start:calc(8px + var(--fw-depth) * 16px)}
+.fw-creation-dialog .fw-location-choices button[aria-pressed=true]{background:var(--fw-control-soft);font-weight:600}
+.fw-creation-dialog .fw-location-choices button:hover{background:var(--fw-control-hover)}
+.fw-creation-dialog .fw-location-choices button[aria-pressed=false] .dashicons-yes-alt{visibility:hidden}
+.fw-creation-dialog .fw-location-choices button:has(.fw-unfiled-badge){background:var(--fw-recovery-surface)}
+.fw-creation-dialog .fw-location-choices button[data-folder-id="0"]{margin-bottom:5px}
+.fw-creation-dialog .fw-location-note{color:var(--fw-brand-slate)}
+@media(pointer:coarse){.fw-creation-dialog .fw-location-choices button{min-height:44px}}
+@media(max-width:480px){
+  .fw-creation-dialog .fw-location-choices button{padding-inline-start:calc(6px + var(--fw-depth) * 9px)}
+  .fw-creation-dialog .fw-location button:has(.fw-unfiled-badge:not([hidden])){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 8px}
+  .fw-creation-dialog .fw-location button:has(.fw-unfiled-badge:not([hidden]))>:last-child{grid-row:1/3;grid-column:3}
+}
 .fw-workspace .fw-creation-dialog .fw-task{box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:0 24px;min-height:0;max-width:none;scroll-padding-bottom:85px}
 .fw-creation-dialog .fw-task form{margin:18px 0 0}
 .fw-creation-dialog .fw-task fieldset{min-width:0}
@@ -730,7 +812,7 @@ html:has(.fw-creation-dialog[open]){overflow:hidden}
 .fw-send-picker [data-results] {margin-bottom:12px}
 .fw-send-shortcut .fw-icon-send {display:inline-block;vertical-align:middle;width:18px;height:18px;background:currentColor;mask:var(--fw-action-icon) center/contain no-repeat}
 @media(min-width:783px) {
-	.fw-workspace .filewarden-documents:has(.fw-send-shortcut) thead th:last-child {width:242px}
+	.fw-workspace .filewarden-documents:has(.fw-send-shortcut)>thead>tr>th:last-child {width:242px}
 }
 
 #fw-send-create :is(select[name=hours],input[name=limit]){height:44px;min-height:44px}.fw-receive dialog label{display:block;margin:12px 0}.fw-receive dialog label[hidden]{display:none}.fw-receive dialog :is(input:not([type=checkbox],[type=hidden]),select,textarea){display:block;width:100%;margin-top:5px;box-sizing:border-box}.fw-receive dialog{max-height:85vh;overflow:auto}

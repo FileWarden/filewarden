@@ -4654,3 +4654,63 @@ msgstr "Read access"
 
 msgid "Everyone"
 msgstr "Everyone"
+
+msgid "Library root"
+msgstr "Library root"
+
+msgid "Location"
+msgstr "Location"
+
+msgid "Creation not confirmed. Check the selected location before trying again."
+msgstr "Creation not confirmed. Check the selected location before trying again."
+
+msgid "These documents will not be published. You can file them later."
+msgstr "These documents will not be published. You can file them later."
+
+msgid "With inheritance, each document follows its folder’s access rules once filed."
+msgstr "With inheritance, each document follows its folder’s access rules once filed."
+
+msgid "At the library root, choose who can read the folder."
+msgstr "At the library root, choose who can read the folder."
+
+msgid "This folder is public. Inherited access allows reading without an account."
+msgstr "This folder is public. Inherited access allows reading without an account."
+
+msgid "The selected folder’s restrictions apply even if you choose Public."
+msgstr "The selected folder’s restrictions apply even if you choose Public."
+
+msgid "Your rule further restricts access to this public folder’s contents."
+msgstr "Your rule further restricts access to this public folder’s contents."
+
+msgid "Document access by level"
+msgstr "Document access by level"
+
+msgid "Inherited from folder"
+msgstr "Inherited from folder"
+
+msgid "Signed in"
+msgstr "Signed in"
+
+msgid "Limited by folder"
+msgstr "Limited by folder"
+
+msgid "Limited by retained rules"
+msgstr "Limited by retained rules"
+
+msgid "Anyone can read this document, even without an account."
+msgstr "Anyone can read this document, even without an account."
+
+msgid "You must be signed in to read this document."
+msgstr "You must be signed in to read this document."
+
+msgid "Any one of the checked roles is enough to read this document."
+msgstr "Any one of the checked roles is enough to read this document."
+
+msgid "A role checked in every column that lists roles is enough to read this document."
+msgstr "A role checked in every column that lists roles is enough to read this document."
+
+msgid "Retained rule %s"
+msgstr "Retained rule %s"
+
+msgid "Accounts with global read access can still read this document."
+msgstr "Accounts with global read access can still read this document."

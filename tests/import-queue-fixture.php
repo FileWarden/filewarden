@@ -15,7 +15,27 @@ $storage    = new StorageService( FILEWARDEN_STORAGE_DIR, array( ABSPATH ), true
 $service    = new DocumentService( $repository, new PermissionService( array( $repository, 'folder' ) ), $storage, new AuditService() );
 $parent     = $service->create_folder( 'Documentation', 0, array( 'type' => 'roles', 'roles' => array( 'administrator' ) ) );
 $nested     = $service->create_folder( 'Notices', $parent, array( 'type' => 'inherit' ) );
-$ids        = array( 'nested' => $nested );
+$ids        = array(
+	'nested' => $nested,
+	'parent' => $parent,
+	'public' => $service->create_folder( 'Guides & Notices', 0, array( 'type' => 'public' ) ),
+	'child'  => $service->create_folder( 'Restricted by parent', $parent, array( 'type' => 'public' ) ),
+);
+// This manager may create and upload, but cannot read the administrator's folders.
+$limited_id = wp_insert_user(
+	array(
+		'user_login' => 'fw_limited',
+		'user_pass'  => 'disposable-test-password',
+		'role'       => 'subscriber',
+	)
+);
+if ( is_wp_error( $limited_id ) ) {
+	exit( 1 );
+}
+$limited = get_user_by( 'id', $limited_id );
+foreach ( array( 'filewarden_manage_settings', 'filewarden_manage_permissions', 'filewarden_upload_files' ) as $cap ) {
+	$limited->add_cap( $cap );
+}
 foreach ( array( 'en_US', 'fr_FR' ) as $lang ) {
 	$media = wp_upload_bits( "FileWarden-$lang.txt", null, "FileWarden demo media $lang\n" );
 	if ( $media['error'] ) {

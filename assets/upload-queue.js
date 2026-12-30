@@ -69,6 +69,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const submit = form.querySelector('[name=filewarden_save]');
         if (!input || !zone || !list || !submit) return;
         const dialog = form.closest('.fw-upload-dialog');
+        const destination = dialog?.querySelector('.fw-location-toggle');
+        // Keep one verified destination for a partial batch, its reviews and its receipts.
+        let target = new URL(messages.folderUrl, location.href);
+        let locked = false;
         const endpoint = new URL(form.getAttribute('action'), document.baseURI).href;
         const shared = form.querySelector('.fw-import-description');
         const mediaId = form.querySelector('#fw-media-id');
@@ -214,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const detail = large ? pair(messages.overLimit, size(item.file.size), size(Number(messages.maxBytes))) : help;
             box.replaceChildren(el('span', '', detail));
             if (item.state === 'unknown') {
-                box.append(link(messages.verifyFolder, messages.folderUrl));
+                box.append(link(messages.verifyFolder, target.href));
             } else if (retryable.has(code)) {
                 const retry = button(messages.retry, () => send([item]));
                 retry.setAttribute('aria-label', messages.retry + ' — ' + item.name);
@@ -250,6 +254,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const controls = [...form.querySelectorAll('input,select,button,textarea')].filter(control => !control.disabled);
             let feedback = '';
             if (dialog) {
+                if (!locked) {
+                    target.searchParams.set('folder_id', fields.get('folder_id'));
+                    if (fields.get('folder_id') === '0') target.searchParams.set('collection', 'unfiled');
+                    else target.searchParams.delete('collection');
+                }
+                fields.set('folder_id', target.searchParams.get('folder_id'));
                 dialog.querySelector('.fw-modal-close').disabled = true;
                 fields.set('fw_dialog', '1');
             }
@@ -300,7 +310,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 busy = false;
                 form.removeAttribute('aria-busy');
                 summary();
-                if (dialog) dialog.querySelector('.fw-modal-close').disabled = false;
+                if (dialog) {
+                    // Closing must refresh the chosen location even after switching sources.
+                    changed ||= selection.some(item => item.state === 'unknown');
+                    locked ||= selection.some(item => ['saved', 'unknown', 'duplicate'].includes(item.state));
+                    destination.disabled = locked;
+                    dialog.querySelector('.fw-modal-close').disabled = false;
+                }
             }
             if (dialog && active().length && active().every(item => item.state === 'saved')) {
                 finish(feedback);
@@ -336,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
         // A normal link remains available when dialogs or the enhanced queue are unavailable.
-        const opener = dialog && document.querySelector('[data-fw-open-import]');
+        const opener = dialog?.dataset.locationReady && document.querySelector('[data-fw-open-import]');
         let changed = false;
         const dirty = () => active().some(item => item.state !== 'saved') ||
             (!shared.hidden && !shared.querySelector('textarea').readOnly && shared.querySelector('textarea').value);
@@ -347,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
         function finish(feedback) {
-            const url = new URL(messages.folderUrl, location.href);
+            const url = new URL(target.href);
             if (url.origin !== location.origin) return;
             if (feedback) {
                 url.searchParams.set('result', 'success');
@@ -362,7 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
         function cancel(event) {
             event.preventDefault();
             if (busy || (dirty() && !window.confirm(messages.discard))) return;
-            if (changed || active().some(item => item.state === 'unknown')) {
+            if (changed) {
                 finish();
                 return;
             }
@@ -371,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
             files = [];
             media = null;
             history.length = 0;
+            locked = false;
             form.reset();
             form.querySelectorAll('details').forEach(node => { node.open = false; });
             form.querySelector('[name=source]:checked')?.dispatchEvent(new Event('change'));

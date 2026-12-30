@@ -1,6 +1,7 @@
 <?php
 namespace FileWarden\Tests;
 
+use FileWarden\DocumentAccess;
 use FileWarden\PermissionService;
 use FileWarden\Policy;
 use PHPUnit\Framework\TestCase;
@@ -14,6 +15,50 @@ final class PermissionTest extends TestCase {
 			public function exists() { return (bool) $this->roles; }
 			public function has_cap( $cap ) { return 'filewarden_read_all_files' === $cap && $this->override; }
 		};
+	}
+
+	public function test_document_disclosure_tracks_the_final_read_decision_and_uses_one_path(): void {
+		$roles = static fn( ...$roles ) => array( 'type' => 'roles', 'roles' => $roles );
+		$folders = array(
+			1 => array( 'name' => 'Parent', 'parent_id' => 0, 'policy' => $roles( 'reader', 'editor' ) ),
+			2 => array( 'name' => 'Child', 'parent_id' => 1, 'policy' => array( 'type' => 'inherit' ) ),
+		);
+		$reads = array();
+		$permissions = new PermissionService(
+			static function ( $id ) use ( &$folders, &$reads ) {
+				$reads[] = $id;
+				return $folders[ $id ] ?? null;
+			}
+		);
+		$row = array( 'folder_id' => 2, 'policy' => array( 'type' => 'public' ) );
+		$reader = $this->user( array( 'reader' ) );
+		$combined = $this->user( array( 'reader', 'council' ) );
+		$global = $this->user( array(), true );
+		foreach ( array( array(), array( $roles( 'council' ) ), array( null ) ) as $retained ) {
+			$row['retained_rules'] = $retained;
+			foreach ( array( $this->user(), $reader, $combined, $global ) as $user ) {
+				$allowed = $permissions->can_read( $row, $user );
+				$reads = array();
+				$path = DocumentAccess::readable_path( $row, $permissions, $user );
+				self::assertSame( array( 2, 1 ), $reads );
+				self::assertSame( $allowed ? array( 'Child', 'Parent' ) : null, null === $path ? null : array_column( $path, 'name' ) );
+			}
+		}
+		$row['retained_rules'] = array();
+		$folders[1]['policy'] = $roles( 'editor' );
+		self::assertNull( DocumentAccess::readable_path( $row, $permissions, $reader ) );
+		$folders[1]['parent_id'] = 2;
+		self::assertNull( DocumentAccess::readable_path( $row, $permissions, $global ) );
+		unset( $folders[1] );
+		self::assertNull( DocumentAccess::readable_path( $row, $permissions, $global ) );
+	}
+
+	public function test_document_disclosure_does_not_expose_unfiled_or_unavailable_records(): void {
+		$permissions = new PermissionService( static fn() => null );
+		$row = array( 'policy' => array( 'type' => 'public' ), 'folder_id' => 0 );
+		foreach ( array( array(), array( 'purging' => 1 ), array( 'trashed_at' => '2025-01-01' ) ) as $flags ) {
+			self::assertNull( DocumentAccess::readable_path( $row + $flags, $permissions, $this->user( array(), true ) ) );
+		}
 	}
 
 	public function test_public_child_cannot_open_private_parent(): void {

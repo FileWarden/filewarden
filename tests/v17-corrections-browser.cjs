@@ -40,7 +40,9 @@ module.exports=async({context,base,name,fixture})=>{
   const frameHandle=await page.locator('.filewarden-publication-frame').elementHandle();
   await page.locator('#fw-publish-folder').selectOption(String(fixture.public_folder_id));await settled();
   await tab('integration').focus();await page.keyboard.press('ArrowRight');assert.equal(await tab('appearance').getAttribute('aria-selected'),'true');
-  assert.equal(await page.locator('.fw-appearance-preset').count(),4);assert.equal(await page.locator('[data-color-picker]').count(),10);
+  const presets=await page.locator('.fw-appearance-preset').evaluateAll(cards=>cards.map(card=>card.dataset.preset).sort());
+  assert.deepEqual(presets,['custom','dark','filewarden','nature','neutral','terracotta']);
+  assert.equal(await page.locator('[data-color-picker]').count(),10);
   const palettes=await page.locator('.fw-appearance-preset').evaluateAll(cards=>cards.map(card=>({width:card.getBoundingClientRect().width,border:getComputedStyle(card.querySelector('.fw-palette>span')).borderTopWidth})));
   assert.ok(palettes.every(card=>card.width<=170&&parseFloat(card.border)>=1));
   const colors=await page.locator('[data-color]').count();assert.equal(colors,10);
@@ -119,7 +121,7 @@ module.exports=async({context,base,name,fixture})=>{
    await mobile.screenshot({path:`build/screenshots/v17-corrections-touch-${name}.png`,fullPage:true});
   }finally{await touch.close();}
   assert.deepEqual(errors,[]);
-  console.log(name+': ten V17 corrections passed: inline note, persistent local tabs/drafts, four templates/all colors, upload/checks, login URL persistence/CSRF/roles/unsafe rejection, preview switches, functional icons, natural compact grid, short subfolders, breadcrumb and no-JS/mobile.');
+  console.log(name+': ten V17 corrections passed: inline note, persistent local tabs/drafts, six palettes/all colors, upload/checks, login URL persistence/CSRF/roles/unsafe rejection, preview switches, functional icons, natural compact grid, short subfolders, breadcrumb and no-JS/mobile.');
  }catch(error){await page.screenshot({path:`build/screenshots/v17-corrections-failure-${name}.png`,fullPage:true}).catch(()=>{});throw error;}
  finally{await guest.close();await page.close();}
 };

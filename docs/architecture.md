@@ -36,7 +36,13 @@ Pour chaque lot de 100 documents au maximum, la Bibliothèque relit une seule fo
 
 « Comprendre l’accès » utilise le chemin déjà autorisé pour le fil d’Ariane. Le tableau d’un dossier public distingue les règles publiques explicites des niveaux qui héritent. Un parent restreint conserve la priorité même si un descendant a une règle publique. L’affichage ne participe jamais à la décision d’autorisation.
 
-La modale « Créer un sous-dossier » indique le parent courant et propose l’héritage. Le formulaire envoie la même opération que la page de création. Le serveur vérifie la session, le jeton du formulaire, les capacités et l’accès au parent avant l’enregistrement audité. La modale exige un parent non nul. Après confirmation, elle affiche le parent actualisé et la nouvelle carte. En cas de réponse incertaine, elle bloque le renvoi et invite à vérifier le parent. Sans JavaScript, le lien ouvre la page de création avec le sélecteur de parent.
+Pour chaque document affiché, `DocumentAccess` collecte le nom et la politique des dossiers parcourus par le contrôle final de `PermissionService::can_read()`. En cas de refus, la ligne et son chemin sont écartés. La pastille et la matrice réutilisent `FolderAccess` et tiennent compte des restrictions conservées lors des déplacements. Le navigateur déplie une seule ligne de détail à la fois, sans requête réseau. Il ne prend aucune décision d’accès.
+
+Depuis l’accueil ou l’arborescence, « Créer un dossier » propose la racine par défaut et permet de choisir un dossier existant. À la racine, le formulaire exige une règle d’accès explicite. « Créer un sous-dossier » présélectionne le dossier courant et propose l’héritage. Ce parcours demande toujours un parent. Après confirmation, la Bibliothèque ouvre le dossier créé à la racine ou affiche la nouvelle carte dans le parent choisi.
+
+Les modales de création et d’import réutilisent l’arborescence visible. Le serveur vérifie la session, le jeton du formulaire, les capacités et l’accès à la destination à chaque écriture. Une création à la racine exige un identifiant nul et une intention explicite dans la requête de la modale. En cas de réponse incertaine, la modale bloque le renvoi et invite à vérifier l’emplacement. Sans JavaScript, les liens ouvrent les formulaires classiques.
+
+Pour un import, la destination zéro désigne la collection non publiée « Documents à classer ». Depuis un dossier, la modale présélectionne celui-ci. L’utilisateur peut changer de destination sans perdre sa sélection. Dès qu’un fichier est enregistré, qu’une réponse est incertaine ou qu’un doublon demande une décision, le lot reste attaché à cette destination. Elle est affichée après confirmation.
 
 ## Maintenir cette référence
 

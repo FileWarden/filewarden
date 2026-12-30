@@ -58,6 +58,7 @@ if ( ! $directory ) {
 	$files[] = 'docs/validation/v1.2.0.md';
 	$files[] = 'docs/validation/v1.2.1.md';
 	$files[] = 'docs/validation/v1.2.2.md';
+	$files[] = 'docs/validation/v1.3.0.md';
 	foreach ( array( 'frontend', 'library', 'publication' ) as $screen ) {
 	    $files[] = 'docs/images/filewarden-' . $screen . '.png';
 	}

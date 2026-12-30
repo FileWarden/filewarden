@@ -38,12 +38,13 @@ module.exports=async({context,base,name,fixture})=>{
   await page.screenshot({path:`build/screenshots/v17-inline-add-${name}.png`,fullPage:true});
   await page.locator('.fw-upload-dialog .fw-modal-close').click();
   await page.locator('.fw-upload-dialog').waitFor({state:'hidden'});
-  await Promise.all([page.waitForNavigation(),page.locator('.fw-tree-create').click({noWaitAfter:true})]);await ready();
+  await page.locator('.fw-tree-create').click();
+  await page.locator('.fw-subfolder-dialog[open]').waitFor();
   assert.equal(await page.locator('form:has(#fw-name) input[name=folder_id]').inputValue(),'0');
   assert.equal(await page.locator('#folder-parent').count(),0);
-  assert.equal(await page.locator('#folder-policy').inputValue(),'');
+  assert.equal(await page.locator('#subfolder-policy').inputValue(),'');
   const folderName='V17 browser '+name+' '+Date.now();
-  await page.locator('#fw-name').fill(folderName);await page.locator('#folder-policy').selectOption('authenticated');
+  await page.locator('#fw-name').fill(folderName);await page.locator('#subfolder-policy').selectOption('authenticated');
   await Promise.all([page.waitForNavigation(),page.locator('form:has(#fw-name) button[type=submit]').click({noWaitAfter:true})]);await ready();
   assert.equal(new URL(page.url()).searchParams.get('result'),'success');
   assert.equal(await page.locator('.fw-folder-heading h2').textContent(),folderName);
@@ -55,7 +56,7 @@ module.exports=async({context,base,name,fixture})=>{
   assert.equal(await page.locator('.fw-table-wrap>p.fw-warning').count(),0);
   await navigate(admin+'filewarden&tab=trash');
   await page.locator('#fw-trash-search').fill('v17-');await page.locator('#fw-trash-folder').selectOption(String(fixture.v17_child_id));
-  await Promise.all([page.waitForNavigation(),page.locator('.fw-trash-filters .fw-search-main button').click({noWaitAfter:true})]);await ready();
+  await Promise.all([page.waitForNavigation(),page.locator('.fw-trash-filters .fw-search-main button[type=submit]').click({noWaitAfter:true})]);await ready();
   assert.equal(await page.locator('tbody .fw-document-name img').count(),2);
   const icons=await page.locator('tbody .fw-document-name img').evaluateAll(images=>images.map(img=>({src:img.src,loaded:img.complete&&img.naturalWidth>0})));
   assert.ok(icons.every(icon=>icon.loaded));assert.ok(icons.some(icon=>icon.src.endsWith('/pdf.svg')));assert.ok(icons.some(icon=>icon.src.endsWith('/png.svg')));

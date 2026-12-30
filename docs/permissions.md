@@ -6,6 +6,12 @@ La pastille compte les rôles qui suffisent à eux seuls quand cette liste décr
 
 Un document ordinaire est accessible seulement si la règle du fichier et toutes les règles applicables de ses dossiers/ancêtres sont satisfaites. Une règle Public n’annule pas une restriction ailleurs dans cette chaîne. Un ancêtre manquant ou un cycle provoque un refus.
 
+## Lire l’accès d’un document
+
+La colonne **Règle du fichier** indique le choix enregistré sur le document. **Accès effectif** tient aussi compte des dossiers et des éventuelles règles conservées. Par exemple, un fichier « Public » dans un dossier réservé à trois rôles affiche « 3 rôles » et la mention « Limité par le dossier ».
+
+Cliquez sur la pastille, ou utilisez Entrée ou Espace, pour comparer les dossiers, les éventuelles restrictions conservées et le fichier. **Hérité** signifie que ce niveau n’ajoute aucune condition. **Plusieurs conditions** invite à vérifier chaque colonne qui impose des rôles. Échap referme le détail. Sur mobile, la pastille apparaît sous le nom du document. Sans JavaScript, le lien ouvre sa fiche.
+
 ## Règles documentaires
 
 | Règle | Signification |

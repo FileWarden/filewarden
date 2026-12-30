@@ -5682,3 +5682,64 @@ msgstr ""
 
 msgid "Everyone"
 msgstr ""
+
+msgid "Library root"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Creation not confirmed. Check the selected location before trying again."
+msgstr ""
+
+msgid "These documents will not be published. You can file them later."
+msgstr ""
+
+msgid "With inheritance, each document follows its folder’s access rules once filed."
+msgstr ""
+
+msgid "At the library root, choose who can read the folder."
+msgstr ""
+
+msgid "This folder is public. Inherited access allows reading without an account."
+msgstr ""
+
+msgid "The selected folder’s restrictions apply even if you choose Public."
+msgstr ""
+
+msgid "Your rule further restricts access to this public folder’s contents."
+msgstr ""
+
+msgid "Document access by level"
+msgstr ""
+
+msgid "Inherited from folder"
+msgstr ""
+
+msgid "Signed in"
+msgstr ""
+
+msgid "Limited by folder"
+msgstr ""
+
+msgid "Limited by retained rules"
+msgstr ""
+
+msgid "Anyone can read this document, even without an account."
+msgstr ""
+
+msgid "You must be signed in to read this document."
+msgstr ""
+
+msgid "Any one of the checked roles is enough to read this document."
+msgstr ""
+
+msgid "A role checked in every column that lists roles is enough to read this document."
+msgstr ""
+
+#, php-format
+msgid "Retained rule %s"
+msgstr ""
+
+msgid "Accounts with global read access can still read this document."
+msgstr ""

@@ -2,6 +2,8 @@
 
 ## À chaque version
 
+La recette de la [Bibliothèque 1.3.0](validation/v1.3.0.md) couvre le choix de l’emplacement, les imports partiels et la lecture des droits. Dans la tâche de première installation, les scénarios `import-queue` et `document-access` utilisent deux installations jetables distinctes. Les tests comparent notamment les droits d’un compte limité et ceux d’un compte cumulant plusieurs rôles. La matrice inclut le passage du ZIP officiel 1.2.2 au candidat sur WordPress 6.8 et sur la version courante.
+
 Depuis la racine du projet, exécuter `.\tools\test-release.ps1` sous Windows ou `python3 tools/test-release.py` sous Linux et macOS. Installer au préalable les dépendances de développement avec `composer install`. La suite utilise Python 3, Node.js et PHP 8.2 ou supérieur avec les extensions nécessaires au projet, dont Sodium et ZIP.
 
 Le lanceur exécute les tests JavaScript et PHPUnit, vérifie la syntaxe, les standards WordPress, les traductions et la documentation, puis construit les deux ZIP destinés à GitHub et à WordPress.org dans un répertoire propre à cette exécution. Il compare les fichiers aux sources et contrôle les liens des guides dans chaque archive. Le rapport `build/test-runs/<exécution>/report.json` donne le résultat de chaque étape et les empreintes des deux paquets. Un échec rend un code de sortie non nul. Le ZIP de préproduction en cours de recette reste disponible à son emplacement habituel.

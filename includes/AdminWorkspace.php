@@ -187,7 +187,7 @@ final class AdminWorkspace {
 			) . '"><span class="dashicons dashicons-archive" aria-hidden="true"></span><span>' . esc_html__( 'Documents to classify', 'filewarden' ) . ( $recovery_count > 0 ? ' <span class="fw-recovery-count" aria-label="' . esc_attr( $recovery_label ) . '">' . esc_html( number_format_i18n( $recovery_count ) ) . '</span>' : '' ) . '</span><small class="fw-unfiled-badge">' . esc_html__( 'Not published', 'filewarden' ) . '</small></a>';
 			$has_folders = $this->tree( 0, array() );
 			if ( isset( $tasks['folder'] ) ) {
-				echo '<a class="fw-tree-create" href="' . esc_url(
+				echo '<a class="fw-tree-create" data-fw-open-folder href="' . esc_url(
 					$this->url(
 						array(
 							'tab'        => 'folder',
@@ -227,7 +227,7 @@ final class AdminWorkspace {
 					$this->search_form();
 					echo '<div class="fw-folder-welcome"><span class="fw-welcome-icon" aria-hidden="true"></span><h2>' . esc_html( $has_folders ? __( 'Open a folder', 'filewarden' ) : __( 'Create your first folder', 'filewarden' ) ) . '</h2><p>' . esc_html__( 'Select a folder in the sidebar to view its documents or create a new folder.', 'filewarden' ) . '</p>';
 					if ( isset( $tasks['folder'] ) ) {
-						echo '<a class="button button-primary" href="' . esc_url( $this->url( array( 'tab' => 'folder' ) ) ) . '"><span class="fw-action-icon fw-icon-folder-plus" aria-hidden="true"></span>' . esc_html__( 'Create folder', 'filewarden' ) . '</a>'; }
+						echo '<a class="button button-primary" data-fw-open-folder href="' . esc_url( $this->url( array( 'tab' => 'folder' ) ) ) . '"><span class="fw-action-icon fw-icon-folder-plus" aria-hidden="true"></span>' . esc_html__( 'Create folder', 'filewarden' ) . '</a>'; }
 					if ( isset( $tasks['add'] ) ) {
 						echo '<a class="button fw-button-accent" data-fw-open-import href="' . esc_url(
 							$this->url(
@@ -255,10 +255,10 @@ final class AdminWorkspace {
 					$this->listing_footer();
 				}
 				if ( isset( $tasks['add'] ) && ( ! $overview || 'all' !== $this->input( 'scope' ) ) ) {
-					$this->import_dialog( $this->folder ? $current['name'] : __( 'Documents to classify', 'filewarden' ) );
+					$this->import_dialog();
 				}
-				if ( $this->folder && isset( $tasks['folder'] ) ) {
-					$this->subfolder_dialog( $current['name'] );
+				if ( isset( $tasks['folder'] ) ) {
+					$this->folder_dialog();
 				}
 			} elseif ( 'add' === $this->tab ) {
 				echo '<section class="fw-task"><h2>' . esc_html__( 'Add documents', 'filewarden' ) . '</h2><p>' . esc_html__( 'Choose a source, then check the destination and access rules.', 'filewarden' ) . '</p>';
@@ -348,13 +348,10 @@ final class AdminWorkspace {
 	/**
 	 * Reuse the contextual form. The link still serves the standalone task without JS.
 	 * Storage checks run on submission, never on a read-only folder listing.
-	 *
-	 * @param string $destination Name of the authorized folder.
 	 */
-	private function import_dialog( $destination ) {
-		echo '<dialog class="fw-upload-dialog fw-creation-dialog" aria-labelledby="fw-import-title" aria-describedby="fw-import-destination">';
-		echo '<header class="fw-editor-heading"><div><h2 id="fw-import-title" tabindex="-1">' . esc_html__( 'Add documents', 'filewarden' ) . '</h2>';
-		echo '<p id="fw-import-destination"><span class="fw-action-icon fw-icon-folder-open" aria-hidden="true"></span>' . esc_html__( 'Destination', 'filewarden' ) . ' · <strong>' . esc_html( $destination ) . '</strong></p></div>';
+	private function import_dialog() {
+		echo '<dialog class="fw-upload-dialog fw-creation-dialog" aria-labelledby="fw-import-title">';
+		echo '<header class="fw-editor-heading"><h2 id="fw-import-title" tabindex="-1">' . esc_html__( 'Add documents', 'filewarden' ) . '</h2>';
 		echo '<button type="button" class="button fw-modal-close" data-fw-cancel-import aria-label="' . esc_attr__( 'Close', 'filewarden' ) . '">×</button></header>';
 		echo '<section class="fw-task">';
 		$this->ui->document_form( $this->folder, true, true );
@@ -367,24 +364,18 @@ final class AdminWorkspace {
 		echo '<p><label for="fw-name">' . esc_html__( 'Folder name', 'filewarden' ) . '</label><input id="fw-name" type="text" name="name" maxlength="255" required></p>';
 	}
 
-	/**
-	 * Keep the current parent explicit without querying the whole tree on every listing.
-	 *
-	 * @param string $parent_name Name of the authorized parent.
-	 */
-	private function subfolder_dialog( $parent_name ) {
-		echo '<dialog class="fw-subfolder-dialog fw-creation-dialog" aria-labelledby="fw-subfolder-title" aria-describedby="fw-subfolder-parent" data-folder-url="' . esc_url( $this->folder_url( $this->folder ) ) . '">';
-		echo '<header class="fw-editor-heading"><div><h2 id="fw-subfolder-title">' . esc_html__( 'Create subfolder', 'filewarden' ) . '</h2>';
-		echo '<p id="fw-subfolder-parent"><span class="fw-action-icon fw-icon-folder-open" aria-hidden="true"></span>' . esc_html__( 'Parent folder', 'filewarden' ) . ' · <strong>' . esc_html( $parent_name ) . '</strong></p></div>';
+	/** Both entry points share a form. Only the general one offers the library root. */
+	private function folder_dialog() {
+		echo '<dialog class="fw-subfolder-dialog fw-creation-dialog" aria-labelledby="fw-subfolder-title" data-folder-url="' . esc_url( $this->folder_url( 0 ) ) . '">';
+		echo '<header class="fw-editor-heading"><h2 id="fw-subfolder-title" data-root="' . esc_attr__( 'Create folder', 'filewarden' ) . '">' . esc_html__( 'Create subfolder', 'filewarden' ) . '</h2>';
 		echo '<button type="button" class="button fw-modal-close" data-fw-cancel-subfolder aria-label="' . esc_attr__( 'Close', 'filewarden' ) . '">×</button></header>';
 		echo '<section class="fw-task">';
 		$this->start_folder_form();
-		echo '<input type="hidden" name="folder_id" value="' . esc_attr( $this->folder ) . '">';
+		$this->ui->dialog_location( $this->folder, false );
 		$this->ui->policy_controls( 'subfolder', array( 'type' => 'inherit' ), true );
-		echo '<p class="description">' . esc_html__( 'By default, the subfolder inherits the parent folder’s access rules. You can restrict access further.', 'filewarden' ) . '</p>';
-		echo '<p role="alert" tabindex="-1" data-unconfirmed="' . esc_attr__( 'Creation not confirmed. Check the parent folder before trying again.', 'filewarden' ) . '" data-forbidden="' . esc_attr__( 'Request refused. Refresh the page and check your session, permissions and server security logs.', 'filewarden' ) . '"></p>';
+		echo '<p role="alert" tabindex="-1" data-unconfirmed="' . esc_attr__( 'Creation not confirmed. Check the selected location before trying again.', 'filewarden' ) . '" data-forbidden="' . esc_attr__( 'Request refused. Refresh the page and check your session, permissions and server security logs.', 'filewarden' ) . '"></p>';
 		echo '<p class="submit"><button type="button" class="button" data-fw-cancel-subfolder>' . esc_html__( 'Cancel', 'filewarden' ) . '</button>';
-		echo '<button class="button button-primary" type="submit"><span class="fw-action-icon fw-icon-folder-plus" aria-hidden="true"></span>' . esc_html__( 'Create subfolder', 'filewarden' ) . '</button></p>';
+		echo '<button class="button button-primary" type="submit"><span class="fw-action-icon fw-icon-folder-plus" aria-hidden="true"></span><span data-fw-create-label>' . esc_html__( 'Create subfolder', 'filewarden' ) . '</span></button></p>';
 		echo '</form></section></dialog>';
 	}
 
@@ -549,9 +540,10 @@ final class AdminWorkspace {
 	 *
 	 * @param int   $parent_id Parent ID.
 	 * @param array $seen Ancestry guard.
+	 * @param bool  $public_path Whether all ancestors allow anonymous reading.
 	 * @return bool Whether a readable child was displayed.
 	 */
-	private function tree( $parent_id, array $seen ) {
+	private function tree( $parent_id, array $seen, $public_path = true ) {
 		if ( count( $seen ) >= 100 || isset( $seen[ $parent_id ] ) ) {
 			return false;
 		}
@@ -569,10 +561,11 @@ final class AdminWorkspace {
 				if ( $parent_id && $this->folder === $parent_id ) {
 					$this->folder_children[ $id ] = $row['name'];
 				}
+				$open = $public_path && Policy::allows( $row['policy'], false, array() );
 				/* translators: %s: authorized folder name. */
 				$toggle_label = sprintf( __( 'Toggle subfolders: %s', 'filewarden' ), $row['name'] );
-				echo '<li class="fw-tree-node' . ( isset( $this->ancestors[ $id ] ) ? ' fw-tree-ancestor' : '' ) . '"><a class="fw-tree-folder" href="' . esc_url( $this->folder_url( $id ) ) . '"' . ( $this->folder === $id ? ' aria-current="location"' : '' ) . '><span class="fw-folder-icon" aria-hidden="true"></span><span>' . esc_html( $row['name'] ) . '</span></a><details open><summary aria-label="' . esc_attr( $toggle_label ) . '"></summary>';
-				$this->tree( $id, $seen );
+				echo '<li class="fw-tree-node' . ( isset( $this->ancestors[ $id ] ) ? ' fw-tree-ancestor' : '' ) . '"><a class="fw-tree-folder" href="' . esc_url( $this->folder_url( $id ) ) . '" data-fw-id="' . esc_attr( $id ) . '" data-fw-parent="' . esc_attr( $parent_id ) . '"' . ( $open ? ' data-fw-public' : '' ) . ( $this->folder === $id ? ' aria-current="location"' : '' ) . '><span class="fw-folder-icon" aria-hidden="true"></span><span>' . esc_html( $row['name'] ) . '</span></a><details open><summary aria-label="' . esc_attr( $toggle_label ) . '"></summary>';
+				$this->tree( $id, $seen, $open );
 				echo '</details></li>';
 			}
 			if ( count( $rows ) < 100 ) {
@@ -627,25 +620,24 @@ final class AdminWorkspace {
 		foreach ( array_slice( $rows, 0, $limit ) as $row ) {
 			$check = $row;
 			unset( $check['trashed_at'] );
-			if ( ! $this->service->permissions->can_read( $check, wp_get_current_user() ) ) {
+			$path = DocumentAccess::readable_path( $check, $this->service->permissions, wp_get_current_user() );
+			if ( null === $path ) {
 				continue;
 			}
 			++$count;
-			$effective = AccessSummary::effective( $row, $this->service->repository );
-			$url       = $this->service->metadata( $row )['detail_url'];
-			$icon      = plugins_url( 'assets/icons/' . Publication::icon( $row['name'] ) . '.svg', FILEWARDEN_PATH . 'filewarden.php' );
+			$details = $this->url(
+				array(
+					'panel'    => 'details',
+					'document' => $row['uuid'],
+				)
+			);
+			$url     = $this->service->metadata( $row )['detail_url'];
+			$icon    = plugins_url( 'assets/icons/' . Publication::icon( $row['name'] ) . '.svg', FILEWARDEN_PATH . 'filewarden.php' );
 			echo '<tr><th scope="row"><div class="fw-document-name"><input type="checkbox" data-document-selection value="' . esc_attr( $row['uuid'] ) . '" aria-label="' . esc_attr( $row['name'] ) . '"><img src="' . esc_url( $icon ) . '" width="38" height="44" alt="">';
 			if ( $trash ) {
 				echo esc_html( $row['name'] );
 			} else {
-				echo '<a class="fw-document-details" href="' . esc_url(
-					$this->url(
-						array(
-							'panel'    => 'details',
-							'document' => $row['uuid'],
-						)
-					)
-				) . '">' . esc_html( $row['name'] ) . '</a>';
+				echo '<a class="fw-document-details" href="' . esc_url( $details ) . '">' . esc_html( $row['name'] ) . '</a>';
 				if ( ! empty( $row['description_match'] ) ) {
 					echo '<small class="fw-description-match">' . esc_html__( 'Description match:', 'filewarden' ) . ' ' . esc_html( wp_trim_words( $row['description'] ?? '', 18 ) ) . '</small>';
 				}
@@ -653,14 +645,19 @@ final class AdminWorkspace {
 			if ( ! $trash && 'all' === $filters['scope'] ) {
 				echo '<small class="fw-document-location">' . esc_html( $row['location'] ) . '</small>';
 			}
-			echo '<details class="fw-mobile-access"><summary>' . esc_html__( 'Access details', 'filewarden' ) . '</summary><p>' . esc_html( AccessSummary::label( $row['policy'] ) ) . '</p><p>' . esc_html( $effective['label'] ) . '</p>' . ( $effective['conflict'] ? '<p>' . esc_html__( 'Not public: restricted by its folder.', 'filewarden' ) . '</p>' : '' ) . '</details>';
-			echo '</div></th><td>' . esc_html( size_format( $row['size'] ) ) . '</td><td class="fw-arrival-date">' . ( empty( $row['folder_added_at'] ) ? '<span aria-label="' . esc_attr__( 'Arrival date unavailable for older documents', 'filewarden' ) . '">—</span>' : '<time datetime="' . esc_attr( str_replace( ' ', 'T', $row['folder_added_at'] ) . 'Z' ) . '">' . esc_html( get_date_from_gmt( $row['folder_added_at'], 'd/m/Y' ) ) . '<small>' . esc_html( get_date_from_gmt( $row['folder_added_at'], 'H:i' ) ) . '</small></time>' ) . '</td><td class="filewarden-rules">' . esc_html( AccessSummary::label( $row['policy'] ) ) . '</td><td><div class="fw-access-status"><span class="filewarden-policy">' . esc_html( $trash ? __( 'Unavailable in trash', 'filewarden' ) : $effective['label'] ) . '</span>';
-			if ( ! empty( $row['retained_rules'] ) ) {
-				echo '<details class="fw-rule-info"><summary aria-label="' . esc_attr__( 'Previous access rules retained', 'filewarden' ) . '"><span class="fw-action-icon fw-icon-info" aria-hidden="true"></span></summary><div class="fw-rule-popup" role="note"><strong>' . esc_html__( 'Previous access rules retained', 'filewarden' ) . '</strong><p>' . esc_html__( 'This file keeps the access rules of its previous location, even after reclassification.', 'filewarden' ) . '</p></div></details>';
+			if ( $path && ! $trash ) {
+				echo '<div class="fw-mobile-access"><a href="' . esc_url( $details ) . '">' . esc_html__( 'Access details', 'filewarden' ) . '</a></div>';
+			} else {
+				$status = $trash ? __( 'Unavailable in trash', 'filewarden' ) : __( 'Not published', 'filewarden' );
+				echo '<details class="fw-mobile-access"><summary>' . esc_html__( 'Access details', 'filewarden' ) . '</summary><p>' . esc_html( AccessSummary::label( $row['policy'] ) ) . '</p><p>' . esc_html( $status ) . '</p></details>';
 			}
-			echo '</div>';
-			if ( $effective['conflict'] ) {
-				echo '<p class="fw-public-warning">' . esc_html__( 'Not public: restricted by its folder.', 'filewarden' ) . '</p>';
+			echo '</div></th><td>' . esc_html( size_format( $row['size'] ) ) . '</td><td class="fw-arrival-date">' . ( empty( $row['folder_added_at'] ) ? '<span aria-label="' . esc_attr__( 'Arrival date unavailable for older documents', 'filewarden' ) . '">—</span>' : '<time datetime="' . esc_attr( str_replace( ' ', 'T', $row['folder_added_at'] ) . 'Z' ) . '">' . esc_html( get_date_from_gmt( $row['folder_added_at'], 'd/m/Y' ) ) . '<small>' . esc_html( get_date_from_gmt( $row['folder_added_at'], 'H:i' ) ) . '</small></time>' ) . '</td><td class="filewarden-rules">' . esc_html( $path && ! $trash ? DocumentAccess::rule_label( $row['policy'] ) : AccessSummary::label( $row['policy'] ) ) . '</td><td>';
+			if ( $path && ! $trash ) {
+				DocumentAccess::render( $row, $path, $details );
+			} else {
+				echo '<div class="fw-access-status"><span class="filewarden-policy">' . esc_html( $status ) . '</span>';
+				DocumentAccess::retained_notice( $row );
+				echo '</div>';
 			}
 			echo '</td><td><div class="fw-row-actions">';
 			if ( ! $trash ) {

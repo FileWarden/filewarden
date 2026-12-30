@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.0
+
+### Library
+
+- Choose where to create a folder from the sidebar or the Library home screen. Start at the root or select an accessible parent. The subfolder dialog starts in the current folder.
+- Change the destination of a document import before sending files, including the unpublished collection. Keep the selected files when switching folders.
+- Expand the effective access badge below a document to compare folder, retained and file rules. Show a role count only when it accurately describes all conditions. Flag public file rules limited by a folder or retained restrictions.
+- Support keyboard navigation, focus return and narrow screens. Keep links to the original forms and document sheet when JavaScript is unavailable.
+
+### Fixes and verification
+
+- Require an explicit root choice and access rule for a top-level folder. Reject a missing or unauthorized parent.
+- Return to the chosen destination after confirmation. Keep partial imports, duplicate reviews and unconfirmed results tied to the same destination.
+- Test both language variants, restricted users and upgrades from 1.2.2. Existing access rules and inheritance are unchanged. No database or storage migration is required.
+
 ## 1.2.2
 
 ### Library

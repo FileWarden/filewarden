@@ -14,7 +14,7 @@ final class FolderAccess {
 	 * Otherwise an account can meet different conditions with different roles.
 	 * This summary is never used to authorize a request.
 	 *
-	 * @param array $rules Validated folder policies, current folder first.
+	 * @param array $rules Validated policies from the access chain.
 	 * @return array Audience, distinct role IDs, and exact count when available.
 	 */
 	public static function summary( array $rules ) {
@@ -56,9 +56,7 @@ final class FolderAccess {
 		$label   = $summary['roles'] ? __( 'Restricted access', 'filewarden' ) : AccessSummary::label( $summary );
 		echo '<details class="filewarden-access fw-folder-access"><summary><span class="filewarden-policy"><span class="' . esc_attr( $icon ) . '" aria-hidden="true"></span>' . esc_html( $label );
 		if ( $summary['roles'] ) {
-			/* translators: %s: number of distinct roles, any of which is sufficient for reading. */
-			$detail = null === $count ? __( 'Multiple conditions', 'filewarden' ) : sprintf( _n( '%s role', '%s roles', $count, 'filewarden' ), number_format_i18n( $count ) );
-			echo ' · ' . esc_html( $detail );
+			echo ' · ' . esc_html( self::role_count( $count ) );
 		}
 		echo '</span><span class="fw-folder-access-toggle"><span>' . esc_html__( 'Understand access', 'filewarden' ) . '</span><span>' . esc_html__( 'Hide details', 'filewarden' ) . '</span><span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></span></summary>';
 		$reason = match ( true ) {
@@ -84,22 +82,40 @@ final class FolderAccess {
 		echo '</div></details>';
 	}
 
-	/** Use the same ordered folder columns for public and role-based access.
+	/** Format an exact role count or indicate that several conditions apply.
+	 *
+	 * @param int|null $count Number of sufficient roles, when known.
+	 * @return string Localized short label.
+	 */
+	public static function role_count( ?int $count ): string {
+		/* translators: %s: number of distinct roles, any of which is sufficient for reading. */
+		return null === $count ? __( 'Multiple conditions', 'filewarden' ) : sprintf( _n( '%s role', '%s roles', $count, 'filewarden' ), number_format_i18n( $count ) );
+	}
+
+	/** Use the same ordered folder columns for folder and document explanations.
 	 *
 	 * @param array $path Authorized folders, starting with the current one.
-	 * @param array $roles Unique role IDs, empty only for a public audience.
+	 * @param array $roles Unique role IDs across all applicable rules.
+	 * @param array $extra Additional named policies for retained rules and the file.
 	 */
-	private static function matrix( array $path, array $roles ) {
+	public static function matrix( array $path, array $roles, array $extra = array() ) {
 		$columns = array_reverse( $path, true );
-		$caption = $roles ? __( 'Folder access by role', 'filewarden' ) : __( 'Public access by folder', 'filewarden' );
+		foreach ( $extra as $column ) {
+			$columns[] = $column;
+		}
+		$caption = $extra ? __( 'Document access by level', 'filewarden' ) : ( $roles ? __( 'Folder access by role', 'filewarden' ) : __( 'Public access by folder', 'filewarden' ) );
 		$heading = $roles ? __( 'WordPress role', 'filewarden' ) : __( 'Read access', 'filewarden' );
-		$deep    = count( $path ) > 2;
+		$deep    = count( $columns ) > 2;
 		if ( $deep ) {
 			echo '<p class="fw-folder-access-hint">' . esc_html__( 'Scroll horizontally to compare the folder levels.', 'filewarden' ) . '</p>';
 		}
 		echo '<div class="fw-folder-access-table"' . ( $deep ? ' tabindex="0" role="region" aria-label="' . esc_attr( $caption ) . '"' : '' ) . '>';
 		echo '<table><caption class="screen-reader-text">' . esc_html( $caption ) . '</caption><thead><tr><th scope="col">' . esc_html( $heading ) . '</th>';
 		foreach ( $columns as $depth => $folder ) {
+			if ( isset( $folder['title'] ) ) {
+				echo '<th scope="col">' . esc_html( $folder['title'] ) . '</th>';
+				continue;
+			}
 			$title = match ( $depth ) {
 				0       => __( 'Current folder', 'filewarden' ),
 				1       => __( 'Parent folder', 'filewarden' ),
@@ -111,10 +127,13 @@ final class FolderAccess {
 		if ( $roles ) {
 			self::role_rows( $columns, $roles );
 		} else {
-			echo '<tr><th scope="row">' . esc_html__( 'Everyone', 'filewarden' ) . '</th>';
+			$authenticated = in_array( 'authenticated', array_column( array_column( $columns, 'policy' ), 'type' ), true );
+			echo '<tr><th scope="row">' . esc_html( $authenticated ? __( 'Authenticated users', 'filewarden' ) : __( 'Everyone', 'filewarden' ) ) . '</th>';
 			foreach ( $columns as $folder ) {
 				if ( 'public' === $folder['policy']['type'] ) {
 					echo '<td><span class="fw-role-yes" aria-hidden="true">✓</span> ' . esc_html__( 'Public', 'filewarden' ) . '</td>';
+				} elseif ( 'authenticated' === $folder['policy']['type'] ) {
+					echo '<td>' . esc_html__( 'Authenticated users', 'filewarden' ) . '</td>';
 				} else {
 					echo '<td>' . esc_html__( 'Inherited', 'filewarden' ) . '</td>';
 				}
